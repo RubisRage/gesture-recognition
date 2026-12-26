@@ -1,0 +1,19 @@
+attempting to launch hw_server
+
+****** Xilinx hw_server v2026.1
+  **** Build date : May 29 2026 at 20:56:35
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+INFO: reset system
+INFO: program PL: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.bit
+INFO: PS initialisation
+INFO: download /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/firmware/gesture_cnn_fir_replay.elf
+INFO: PC = pc: 00104fa4
+
+INFO: PHASE3 BOARD PROGRAMMED: gesture_cnn_fir_replay (UART /dev/ttyUSB1, 921600 baud)

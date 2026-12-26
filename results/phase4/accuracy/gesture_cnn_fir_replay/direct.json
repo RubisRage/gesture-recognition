@@ -1,0 +1,472 @@
+{
+  "schema": "phase4-accuracy-direct-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T00:47:34+00:00",
+  "variant": {
+    "project": "gesture_cnn_fir_replay",
+    "model": "cnn",
+    "filter": "fir",
+    "source": "replay",
+    "variant_id": 1196621844,
+    "expected_variant_id_hex": "0x47530014"
+  },
+  "provenance": {
+    "project": "gesture_cnn_fir_replay",
+    "bitstream": {
+      "path": "results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.bit",
+      "sha256": "807f093aa4808e2df1eb605745461867781668e658d1e54cd1992a5dfc7fc9e6"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_cnn_fir_replay.elf",
+      "sha256": "9773568a2c23f7b088cccf72939f89d72698d8340e007a3719ed5c404951ff2b"
+    },
+    "variant_id": 1196621844,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621844,
+    "model": 0,
+    "filter": 1,
+    "source": 1,
+    "window": 150,
+    "hop": 25,
+    "input_f": 8,
+    "has_ring1": 0,
+    "has_filter": 1,
+    "has_live": 0,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_cnn_fir_replay"
+  },
+  "run": {
+    "mode": "direct_exact_test",
+    "repeat": 1,
+    "flags": 0,
+    "duration_ms": 184055,
+    "note": "2745 frozen protocol windows via DIRECT_INFER repeats=3; shuffled independent pass n=200 seed=20261226"
+  },
+  "board": {
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "info": {
+      "variant_id": 1196621844,
+      "model": 0,
+      "filter": 1,
+      "source": 1,
+      "window": 150,
+      "hop": 25,
+      "input_f": 8,
+      "has_ring1": 0,
+      "has_filter": 1,
+      "has_live": 0,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_cnn_fir_replay"
+    },
+    "n_reconnects": 0
+  },
+  "inputs": {
+    "path": "results/phase4/inputs/cnn_fir_test_q.npz",
+    "file_sha256": "786b506d803b656df92424d343474fa8ca4cd281bc6f9735a602d9dc81563fe6",
+    "content_sha256": "a3580d4b59d785ff14bd671f7764129d78312a4787c94d293e45189358dae09c",
+    "n_windows_total": 2745,
+    "n_windows_run": 2745,
+    "model": "cnn",
+    "condition": "fir",
+    "input_f": 8
+  },
+  "settings": {
+    "repeats": 3,
+    "shuffled_n": 200,
+    "shuffle_seed": 20261226,
+    "limit": 0
+  },
+  "complete": true,
+  "summary": {
+    "metrics": {
+      "accuracy": 0.6098360655737705,
+      "macro_f1": 0.5907691818794331,
+      "per_class": {
+        "circle": {
+          "precision": 0.5825082508250825,
+          "recall": 0.6337522441651705,
+          "f1": 0.6070507308684436,
+          "support": 557
+        },
+        "idle": {
+          "precision": 0.9984051036682615,
+          "recall": 1.0,
+          "f1": 0.9992019154030327,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.64,
+          "recall": 0.4272363150867824,
+          "f1": 0.5124099279423538,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6451612903225806,
+          "f1": 0.43956043956043955,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.3969594594594595,
+          "recall": 0.39429530201342283,
+          "f1": 0.3956228956228956,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          353,
+          0,
+          8,
+          41,
+          155
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          131,
+          0,
+          320,
+          115,
+          183
+        ],
+        [
+          13,
+          1,
+          44,
+          140,
+          19
+        ],
+        [
+          109,
+          0,
+          128,
+          124,
+          235
+        ]
+      ],
+      "n": 2745
+    },
+    "matches_frozen_metrics": true,
+    "reference_metrics": {
+      "accuracy": 0.6098360655737705,
+      "macro_f1": 0.5907691818794331,
+      "per_class": {
+        "circle": {
+          "precision": 0.5825082508250825,
+          "recall": 0.6337522441651705,
+          "f1": 0.6070507308684436,
+          "support": 557
+        },
+        "idle": {
+          "precision": 0.9984051036682615,
+          "recall": 1.0,
+          "f1": 0.9992019154030327,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.64,
+          "recall": 0.4272363150867824,
+          "f1": 0.5124099279423538,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6451612903225806,
+          "f1": 0.43956043956043955,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.3969594594594595,
+          "recall": 0.39429530201342283,
+          "f1": 0.3956228956228956,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          353,
+          0,
+          8,
+          41,
+          155
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          131,
+          0,
+          320,
+          115,
+          183
+        ],
+        [
+          13,
+          1,
+          44,
+          140,
+          19
+        ],
+        [
+          109,
+          0,
+          128,
+          124,
+          235
+        ]
+      ],
+      "n": 2745
+    },
+    "agreement_vs_reference": {
+      "n": 2745,
+      "pred_equal": 2745,
+      "pred_agree_rate": 1.0,
+      "logits_equal": 2745,
+      "logits_agree_rate": 1.0,
+      "max_abs_logit_diff": 0,
+      "n_mismatches": 0,
+      "mismatches_listed": 0,
+      "mismatches": []
+    },
+    "repeat_consistency": {
+      "repeats": 3,
+      "n_windows": 2745,
+      "all_agree": true,
+      "n_disagree": 0,
+      "max_abs_logit_diff_across_repeats": 0
+    },
+    "shuffled_pass": {
+      "n": 200,
+      "seed": 20261226,
+      "repeats": 1,
+      "pred_equal_ref": 200,
+      "logits_equal_ref": 200,
+      "n_in_full_pass": 200,
+      "pred_equal_full_pass": 200,
+      "logits_equal_full_pass": 200,
+      "n_mismatches": 0,
+      "mismatches": []
+    },
+    "result_checks": {
+      "flags_zero_all": true,
+      "variant_id_ok_all": true,
+      "model_field_ok_all": true
+    },
+    "timing_direct": {
+      "note": "DIRECT_INFER core-path timing from the first repeat of each request: uart_rx = request receive time, uart_tx = previous response transmit time (last_tx_us), ring_read = win_prep = 0, total = input_write + core_exec + result_read. Not comparable to the eight-stage live/replay totals.",
+      "stages_us": {
+        "uart_rx": {
+          "n": 2745,
+          "mean": 20200.97340619308,
+          "median": 20201.0,
+          "min": 20194.0,
+          "max": 20206.0,
+          "std": 1.7008578840534294,
+          "p5": 20198.0,
+          "p95": 20204.0
+        },
+        "ring_read": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 2745,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 2745,
+          "mean": 1958.0,
+          "median": 1958.0,
+          "min": 1958.0,
+          "max": 1958.0,
+          "std": 0.0,
+          "p5": 1958.0,
+          "p95": 1958.0
+        },
+        "result_read": {
+          "n": 2745,
+          "mean": 267.55846994535517,
+          "median": 268.0,
+          "min": 267.0,
+          "max": 268.0,
+          "std": 0.49656949714029053,
+          "p5": 267.0,
+          "p95": 268.0
+        },
+        "uart_tx": {
+          "n": 2745,
+          "mean": 5333.875409836066,
+          "median": 5336.0,
+          "min": 238.0,
+          "max": 5336.0,
+          "std": 97.28172033414515,
+          "p5": 5335.0,
+          "p95": 5336.0
+        },
+        "total": {
+          "n": 2745,
+          "mean": 2482.5584699453552,
+          "median": 2483.0,
+          "min": 2482.0,
+          "max": 2483.0,
+          "std": 0.4965694971402904,
+          "p5": 2482.0,
+          "p95": 2483.0
+        }
+      },
+      "host_call_ms": {
+        "n": 2745,
+        "mean": 63.1827333289181,
+        "median": 63.042980000318494,
+        "min": 61.406183001963655,
+        "max": 181.34832800205913,
+        "std": 2.381458118305589,
+        "p5": 61.929300399060594,
+        "p95": 64.38631220007665
+      },
+      "shuffled_host_call_ms": {
+        "n": 200,
+        "mean": 43.25602671020533,
+        "median": 42.69792100058112,
+        "min": 41.10818700064556,
+        "max": 62.98613699982525,
+        "std": 3.4726408950705965,
+        "p5": 41.67005840117781,
+        "p95": 44.88578275013424
+      },
+      "shuffled_stages_us": {
+        "uart_rx": {
+          "n": 200,
+          "mean": 20200.98,
+          "median": 20201.0,
+          "min": 20196.0,
+          "max": 20206.0,
+          "std": 1.5810123339177338,
+          "p5": 20198.0,
+          "p95": 20203.0
+        },
+        "ring_read": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 200,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 200,
+          "mean": 1958.0,
+          "median": 1958.0,
+          "min": 1958.0,
+          "max": 1958.0,
+          "std": 0.0,
+          "p5": 1958.0,
+          "p95": 1958.0
+        },
+        "result_read": {
+          "n": 200,
+          "mean": 267.595,
+          "median": 268.0,
+          "min": 267.0,
+          "max": 268.0,
+          "std": 0.4908920451586071,
+          "p5": 267.0,
+          "p95": 268.0
+        },
+        "uart_tx": {
+          "n": 200,
+          "mean": 1381.275,
+          "median": 1361.0,
+          "min": 1361.0,
+          "max": 5336.0,
+          "std": 280.3434489603779,
+          "p5": 1361.0,
+          "p95": 1362.0
+        },
+        "total": {
+          "n": 200,
+          "mean": 2482.595,
+          "median": 2483.0,
+          "min": 2482.0,
+          "max": 2483.0,
+          "std": 0.4908920451586072,
+          "p5": 2482.0,
+          "p95": 2483.0
+        }
+      }
+    },
+    "artifacts": {
+      "records": "results/phase4/accuracy/gesture_cnn_fir_replay/direct_records.npz",
+      "confusion_png": "results/phase4/accuracy/gesture_cnn_fir_replay/confusion.png"
+    }
+  }
+}

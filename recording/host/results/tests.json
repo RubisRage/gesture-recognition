@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "n_tests": 10,
+  "tests": [
+    {
+      "test": "test_protocol_h_matches_host",
+      "passed": true,
+      "detail": "19 defines checked"
+    },
+    {
+      "test": "test_crc16_reference",
+      "passed": true,
+      "detail": "CRC16-XMODEM('123456789') = 0x31C3"
+    },
+    {
+      "test": "test_framing_roundtrip_and_parser",
+      "passed": true,
+      "detail": "junk=2, badcrc=1"
+    },
+    {
+      "test": "test_struct_sizes_and_unpack",
+      "passed": true,
+      "detail": "5 payload formats OK"
+    },
+    {
+      "test": "test_csv_writer_format",
+      "passed": true,
+      "detail": "header/time/seq/counts roundtrip via ml/data.py"
+    },
+    {
+      "test": "test_validate_gesture_and_idle",
+      "passed": true,
+      "detail": "gesture ok/fail rules, idle rule, saturation, timestamps OK"
+    },
+    {
+      "test": "test_accel_scale_conversion",
+      "passed": true,
+      "detail": "accel x2 with int16 saturation, gyro unchanged, 1 g rest reads 1.0 g after scaling"
+    },
+    {
+      "test": "test_client_ping_and_capture",
+      "passed": true,
+      "detail": "ping OK; capture: 103 samples, 1 announced drop"
+    },
+    {
+      "test": "test_client_abort_and_resync",
+      "passed": true,
+      "detail": "stop sent, stale frames drained, ping OK afterwards"
+    },
+    {
+      "test": "test_delete_clips_and_resume_queue",
+      "passed": true,
+      "detail": "delete by label/file (dry-run, CSV+manifest), resume queue refills exact deficits"
+    }
+  ]
+}

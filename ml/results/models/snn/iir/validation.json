@@ -1,0 +1,265 @@
+{
+  "model": "snn",
+  "condition": "iir",
+  "config_name": "snn_64",
+  "config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "seed": 0,
+  "block": 3,
+  "theta": 0.05,
+  "encoding_mode": "delta",
+  "encoding": {
+    "mode": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+    "time_steps": 50,
+    "theta_i": 19,
+    "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+  },
+  "train_recipe": {
+    "optimizer": "AdamW",
+    "epochs": 150,
+    "patience": 40,
+    "batch": 64,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "class_weight": "weighted",
+    "grad_clip": 5.0,
+    "augment": true,
+    "augment_prob": 0.5,
+    "encoder": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "selection_metric": "validation macro-F1",
+    "quantization": "lecture8_scale128_int16_int32_shift7"
+  },
+  "best_epoch": 102,
+  "epochs_run": 142,
+  "train_time_s": 264.30556201934814,
+  "checkpoint": "ml/results/models/snn/iir/model.pt",
+  "fixed_bundle": "ml/results/models/snn/iir/fixed.npz",
+  "fixed_meta": "ml/results/models/snn/iir/fixed.json",
+  "val_metrics_float": {
+    "accuracy": 0.7589089309282886,
+    "macro_f1": 0.7073621331653306,
+    "per_class": {
+      "circle": {
+        "precision": 0.8311965811965812,
+        "recall": 0.7811244979919679,
+        "f1": 0.8053830227743272,
+        "support": 498
+      },
+      "idle": {
+        "precision": 0.9854280510018215,
+        "recall": 1.0,
+        "f1": 0.9926605504587156,
+        "support": 541
+      },
+      "square": {
+        "precision": 0.7370892018779343,
+        "recall": 0.734789391575663,
+        "f1": 0.7359375,
+        "support": 641
+      },
+      "stroke": {
+        "precision": 0.3,
+        "recall": 0.5827338129496403,
+        "f1": 0.3960880195599022,
+        "support": 139
+      },
+      "triangle": {
+        "precision": 0.7002881844380403,
+        "recall": 0.5352422907488987,
+        "f1": 0.6067415730337079,
+        "support": 454
+      }
+    },
+    "confusion_matrix": [
+      [
+        389,
+        2,
+        45,
+        34,
+        28
+      ],
+      [
+        0,
+        541,
+        0,
+        0,
+        0
+      ],
+      [
+        34,
+        6,
+        471,
+        67,
+        63
+      ],
+      [
+        34,
+        0,
+        11,
+        81,
+        13
+      ],
+      [
+        11,
+        0,
+        112,
+        88,
+        243
+      ]
+    ],
+    "n": 2273
+  },
+  "val_metrics_fixed": {
+    "accuracy": 0.7540695116586009,
+    "macro_f1": 0.7055421124284799,
+    "per_class": {
+      "circle": {
+        "precision": 0.865909090909091,
+        "recall": 0.7650602409638554,
+        "f1": 0.8123667377398721,
+        "support": 498
+      },
+      "idle": {
+        "precision": 0.9872262773722628,
+        "recall": 1.0,
+        "f1": 0.9935720844811754,
+        "support": 541
+      },
+      "square": {
+        "precision": 0.7615658362989324,
+        "recall": 0.6677067082683308,
+        "f1": 0.7115544472152951,
+        "support": 641
+      },
+      "stroke": {
+        "precision": 0.296875,
+        "recall": 0.5467625899280576,
+        "f1": 0.3848101265822785,
+        "support": 139
+      },
+      "triangle": {
+        "precision": 0.6167023554603854,
+        "recall": 0.6343612334801763,
+        "f1": 0.6254071661237784,
+        "support": 454
+      }
+    },
+    "confusion_matrix": [
+      [
+        381,
+        2,
+        39,
+        32,
+        44
+      ],
+      [
+        0,
+        541,
+        0,
+        0,
+        0
+      ],
+      [
+        24,
+        5,
+        428,
+        71,
+        113
+      ],
+      [
+        30,
+        0,
+        11,
+        76,
+        22
+      ],
+      [
+        5,
+        0,
+        84,
+        77,
+        288
+      ]
+    ],
+    "n": 2273
+  },
+  "float_fixed_agreement": 0.9146502419709635,
+  "complexity": {
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "params_deploy": 5317,
+    "dense_synapses": 5184,
+    "neuron_updates_per_step": 133,
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "n_params": 5317,
+  "activity": {
+    "n_windows": 2273,
+    "time_steps": 50,
+    "input_channels": 12,
+    "input_spikes_total": 350549,
+    "input_spike_rate": 0.25703842205601996,
+    "input_sparse_fraction": 0.74296157794398,
+    "mean_spikes_per_window": 154.22305323361198,
+    "std_spikes_per_window": 92.22526867004993,
+    "pos_fraction_of_spikes": 0.5006546873618238,
+    "per_axis_positive_mean": [
+      0.28063352397712277,
+      0.3085525736911571,
+      0.21237131544214694,
+      0.2497228332600088,
+      0.2093796744390673,
+      0.28358996920369556
+    ],
+    "per_axis_negative_mean": [
+      0.24823581170259568,
+      0.3181786185657721,
+      0.23647162340519137,
+      0.2553893532776067,
+      0.20840299164100307,
+      0.273532776066872
+    ],
+    "hidden1_firing_rate": 0.13428783545974482,
+    "hidden2_firing_rate": 0.11446780136383634,
+    "hidden1_sparse_fraction": 0.8657121658325195,
+    "hidden2_sparse_fraction": 0.8855322003364563,
+    "hidden1_total_spikes": 976756,
+    "hidden2_total_spikes": 832593,
+    "synaptic_events_total": 89110485,
+    "synaptic_events_per_window": 39203.908930928286,
+    "dense_synapses": 5184,
+    "neuron_updates_per_window": 6650
+  },
+  "time_steps": 50,
+  "dense_macs_per_window": 259200,
+  "neuron_updates_per_window": 6650,
+  "synaptic_events_per_window": 39203.908930928286,
+  "encoder_ops_per_window": 1500,
+  "total_ops_per_window_dense": 267350,
+  "total_ops_per_window_event": 47353
+}

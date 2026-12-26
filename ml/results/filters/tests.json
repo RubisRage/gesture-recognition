@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "n_tests": 20,
+  "tests": [
+    {
+      "test": "test_fir_coefficient_file",
+      "passed": true,
+      "detail": "55 Q1.15 taps, sum=32768, symmetric, max|c|=11012"
+    },
+    {
+      "test": "test_fir_coe_file",
+      "passed": true,
+      "detail": "fir.coe radix=10, 55 signed ints equal coefficients_q15"
+    },
+    {
+      "test": "test_iir_coefficient_file",
+      "passed": true,
+      "detail": "2 biquads Q2.14, DC num==den per section, max|pole| float 0.732798 q14 0.732794"
+    },
+    {
+      "test": "test_fir_response_spec",
+      "passed": true,
+      "detail": "pb ripple 0.0914 dB, sb atten 45.18 dB, group delay 27 samples"
+    },
+    {
+      "test": "test_iir_response_spec",
+      "passed": true,
+      "detail": "-3 dB at 15 Hz: -3.010 dB, gain at 6.5 Hz: -0.0035 dB, at 40 Hz: -58.69 dB"
+    },
+    {
+      "test": "test_round_half_even_shift",
+      "passed": true,
+      "detail": "half-to-even ties for +/- values, shift=0 identity, array support"
+    },
+    {
+      "test": "test_clamp_int16",
+      "passed": true,
+      "detail": "int16 saturation scalars/arrays"
+    },
+    {
+      "test": "test_fir_fixed_explicit",
+      "passed": true,
+      "detail": "explicit convolution matches vectorized acc; impulse = quantized taps"
+    },
+    {
+      "test": "test_fir_saturation_and_stats",
+      "passed": true,
+      "detail": "worst case saturates 126 samples, max|acc| 1886068520 < worst-case 1886126080 < 2^31; DC gains exact"
+    },
+    {
+      "test": "test_fir_streaming_state",
+      "passed": true,
+      "detail": "block == stream == split == step on 415-sample recording; reset clears state"
+    },
+    {
+      "test": "test_iir_fixed_explicit",
+      "passed": true,
+      "detail": "explicit integer biquad model matches iir_fixed sample-by-sample"
+    },
+    {
+      "test": "test_iir_streaming_state",
+      "passed": true,
+      "detail": "block == stream == split == step on 415-sample recording; reset clears state"
+    },
+    {
+      "test": "test_iir_dc_and_impulse",
+      "passed": true,
+      "detail": "DC constant -> 1000 +/-1 LSB limit cycle, impulse peak 328.0 per 1000 input, tail bounded +/-1 LSB"
+    },
+    {
+      "test": "test_iir_stability_bounds",
+      "passed": true,
+      "detail": "bounded states/accumulators under full-scale stress, zero-input response is a bounded +/-1 LSB limit cycle (no growth), max|y| rails {'alternating': (32767, [4, 8]), 'positive_rail': (32767, [12, 24]), 'negative_rail': (32758, [12, 24])}"
+    },
+    {
+      "test": "test_iir_stats_realistic",
+      "passed": true,
+      "detail": "realistic recording: no saturation, max|acc| sec0/1 = 201106439/203224838, max|S1| = [179902049, 173605263]"
+    },
+    {
+      "test": "test_warm_start_initialization",
+      "passed": true,
+      "detail": "warm start == preload x[0]; y[0] == x[0]; constant input exact from sample 0; reset re-initialises from next recording's first sample; float warm refs match fixed"
+    },
+    {
+      "test": "test_float_references",
+      "passed": true,
+      "detail": "max fixed-vs-float error: FIR 0.727 counts, IIR 1.756 counts"
+    },
+    {
+      "test": "test_physical_roundtrip_and_apply",
+      "passed": true,
+      "detail": "physical<->counts roundtrip exact for int16; apply_filter == count-domain filter"
+    },
+    {
+      "test": "test_data_apply_condition",
+      "passed": true,
+      "detail": "raw/fir/iir finite (N,6); causal (future input does not change past output)"
+    },
+    {
+      "test": "test_filter_info",
+      "passed": true,
+      "detail": "fir delay 0.2596 s, iir max|pole| 0.732794"
+    }
+  ]
+}

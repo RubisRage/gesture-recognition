@@ -1,0 +1,29 @@
+$ source $HOME/tools/xilinx-sdu/2026.1/Vivado/settings64.sh >/dev/null 2>&1 && xsim snap_tb_gesture_live_source -R
+
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:45:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snap_tb_gesture_live_source/xsim_script.tcl
+# xsim {snap_tb_gesture_live_source} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: DBG pre-drain polls=30 rec=5 drops=8 buffered=17 ovf_evt=8
+Time: 3254115 ns  Iteration: 0  Process: /tb_gesture_live_source/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_live_source.vhd
+Note: DBG post-drain polls=30 rec=22 drops=8 lastseq=21
+Time: 3254325 ns  Iteration: 0  Process: /tb_gesture_live_source/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_live_source.vhd
+Note: DBG gap next=30 then=31
+Time: 3461575 ns  Iteration: 0  Process: /tb_gesture_live_source/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_live_source.vhd
+Note: TB_GESTURE_LIVE_SOURCE PASS
+Time: 3602975 ns  Iteration: 0  Process: /tb_gesture_live_source/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_live_source.vhd
+$stop called at time : 3602975 ns : File "/wrk/ci/prod/2026.1/sw/continuous/3336/output/customer/vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" Line 2683
+exit
+INFO: xsimkernel Simulation Memory Usage: 152632 KB (Peak: 209968 KB), Simulation CPU Usage: 1250 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 24 21:45:51 2026...
+
+[exit code 0]

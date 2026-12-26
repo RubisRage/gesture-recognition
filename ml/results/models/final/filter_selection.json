@@ -1,0 +1,41 @@
+{
+  "selected_filter": "fir",
+  "ranking": [
+    "fir",
+    "iir"
+  ],
+  "rule": "docs/03 section 9: recognition quality on the validation split (accuracy and macro-F1 of the fixed-point CNN and SNN) is primary; mean validation macro-F1, then mean validation accuracy; delay and cost are tie-breakers (IIR has 26-46 ms delay and 2.8x fewer multiplies)",
+  "tie_break_applied": false,
+  "validation_evidence": {
+    "fir": {
+      "cnn_val_accuracy_fixed": 0.882534095908491,
+      "cnn_val_macro_f1_fixed": 0.865237703130284,
+      "snn_val_accuracy_fixed": 0.7668279806423229,
+      "snn_val_macro_f1_fixed": 0.7127217083015839,
+      "mean_val_accuracy_fixed": 0.824681038275407,
+      "mean_val_macro_f1_fixed": 0.788979705715934,
+      "group_delay_ms": 259.61538461538464,
+      "multiplies_per_second_6ch": 17472.0
+    },
+    "iir": {
+      "cnn_val_accuracy_fixed": 0.8380994280686318,
+      "cnn_val_macro_f1_fixed": 0.8232109176293229,
+      "snn_val_accuracy_fixed": 0.7540695116586009,
+      "snn_val_macro_f1_fixed": 0.7055421124284799,
+      "mean_val_accuracy_fixed": 0.7960844698636164,
+      "mean_val_macro_f1_fixed": 0.7643765150289014,
+      "group_delay_ms_range": [
+        25.80769230769231,
+        46.153846153846146
+      ],
+      "multiplies_per_second_6ch": 6240.0
+    }
+  },
+  "raw_reference_validation": {
+    "cnn_val_accuracy_fixed": 0.8473383194016718,
+    "cnn_val_macro_f1_fixed": 0.8296168930818659,
+    "snn_val_accuracy_fixed": 0.7712274527056753,
+    "snn_val_macro_f1_fixed": 0.7195192622033123
+  },
+  "test_not_used_for_selection": true
+}

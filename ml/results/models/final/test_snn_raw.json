@@ -1,0 +1,234 @@
+{
+  "model": "snn",
+  "condition": "raw",
+  "config_name": "snn_64",
+  "config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "seed": 0,
+  "encoding": {
+    "mode": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+    "time_steps": 50,
+    "theta_i": 19,
+    "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+  },
+  "test_split": {
+    "users": [
+      "igor"
+    ],
+    "n_windows": 2745,
+    "includes_idle": true
+  },
+  "metrics_float": {
+    "accuracy": 0.5646630236794171,
+    "macro_f1": 0.5226070641777592,
+    "per_class": {
+      "circle": {
+        "precision": 0.49369085173501576,
+        "recall": 0.5619389587073609,
+        "f1": 0.5256087321578505,
+        "support": 557
+      },
+      "idle": {
+        "precision": 0.9983922829581994,
+        "recall": 0.9920127795527156,
+        "f1": 0.9951923076923077,
+        "support": 626
+      },
+      "square": {
+        "precision": 0.5609756097560976,
+        "recall": 0.49132176234979974,
+        "f1": 0.5238434163701068,
+        "support": 749
+      },
+      "stroke": {
+        "precision": 0.18518518518518517,
+        "recall": 0.2995391705069124,
+        "f1": 0.22887323943661972,
+        "support": 217
+      },
+      "triangle": {
+        "precision": 0.3796680497925311,
+        "recall": 0.3070469798657718,
+        "f1": 0.3395176252319109,
+        "support": 596
+      }
+    },
+    "confusion_matrix": [
+      [
+        313,
+        0,
+        43,
+        107,
+        94
+      ],
+      [
+        0,
+        621,
+        0,
+        5,
+        0
+      ],
+      [
+        147,
+        1,
+        368,
+        63,
+        170
+      ],
+      [
+        55,
+        0,
+        62,
+        65,
+        35
+      ],
+      [
+        119,
+        0,
+        183,
+        111,
+        183
+      ]
+    ],
+    "n": 2745
+  },
+  "metrics_fixed": {
+    "accuracy": 0.5577413479052823,
+    "macro_f1": 0.5182033748494957,
+    "per_class": {
+      "circle": {
+        "precision": 0.494488188976378,
+        "recall": 0.5637342908438061,
+        "f1": 0.5268456375838926,
+        "support": 557
+      },
+      "idle": {
+        "precision": 0.9983922829581994,
+        "recall": 0.9920127795527156,
+        "f1": 0.9951923076923077,
+        "support": 626
+      },
+      "square": {
+        "precision": 0.549618320610687,
+        "recall": 0.48064085447263016,
+        "f1": 0.5128205128205128,
+        "support": 749
+      },
+      "stroke": {
+        "precision": 0.18357487922705315,
+        "recall": 0.35023041474654376,
+        "f1": 0.24088748019017434,
+        "support": 217
+      },
+      "triangle": {
+        "precision": 0.3818615751789976,
+        "recall": 0.2684563758389262,
+        "f1": 0.31527093596059114,
+        "support": 596
+      }
+    },
+    "confusion_matrix": [
+      [
+        314,
+        0,
+        55,
+        112,
+        76
+      ],
+      [
+        0,
+        621,
+        0,
+        5,
+        0
+      ],
+      [
+        145,
+        1,
+        360,
+        91,
+        152
+      ],
+      [
+        52,
+        0,
+        58,
+        76,
+        31
+      ],
+      [
+        124,
+        0,
+        182,
+        130,
+        160
+      ]
+    ],
+    "n": 2745
+  },
+  "quantization_gap": {
+    "accuracy": -0.006921675774134828,
+    "macro_f1": -0.004403689328263405
+  },
+  "float_fixed_agreement": 0.9205828779599271,
+  "activity_fixed_test": {
+    "n_windows": 2745,
+    "time_steps": 50,
+    "input_channels": 12,
+    "input_spikes_total": 474914,
+    "input_spike_rate": 0.28835094110503945,
+    "input_sparse_fraction": 0.7116490588949606,
+    "mean_spikes_per_window": 173.01056466302367,
+    "std_spikes_per_window": 87.39223120037757,
+    "pos_fraction_of_spikes": 0.5067275338271772,
+    "per_axis_positive_mean": [
+      0.30227322404371587,
+      0.36659380692167576,
+      0.2318105646630237,
+      0.28947176684881604,
+      0.23704189435336975,
+      0.32619307832422584
+    ],
+    "per_axis_negative_mean": [
+      0.2705792349726776,
+      0.364327868852459,
+      0.2641384335154827,
+      0.29325318761384334,
+      0.2042768670309654,
+      0.3102513661202186
+    ],
+    "hidden1_firing_rate": 0.11736350182149362,
+    "hidden2_firing_rate": 0.10906090619307833,
+    "hidden1_sparse_fraction": 0.8826364874839783,
+    "hidden2_sparse_fraction": 0.8909391164779663,
+    "hidden1_total_spikes": 1030921,
+    "hidden2_total_spikes": 957991,
+    "synaptic_events_total": 101163395,
+    "synaptic_events_per_window": 36853.69581056466,
+    "dense_synapses": 5184,
+    "neuron_updates_per_window": 6650,
+    "encoder_ops_per_window": 1500
+  },
+  "software_cpu_timing_ms_per_window": {
+    "encode_fixed": 0.0053454746805192506,
+    "float": 0.021704178870077126,
+    "fixed": 0.05550453843203677,
+    "note": "software CPU reference (NumPy/PyTorch), NOT FPGA timing"
+  }
+}

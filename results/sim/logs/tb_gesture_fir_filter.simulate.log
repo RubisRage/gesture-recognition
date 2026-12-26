@@ -1,0 +1,26 @@
+$ source $HOME/tools/xilinx-sdu/2026.1/Vivado/settings64.sh >/dev/null 2>&1 && xsim snap_tb_gesture_fir_filter -R
+
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:44:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snap_tb_gesture_fir_filter/xsim_script.tcl
+# xsim {snap_tb_gesture_fir_filter} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: DBG warm done out_count=10 busy_cycles=10919 last_latency=182
+Time: 109456 ns  Iteration: 0  Process: /tb_gesture_fir_filter/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_fir_filter.vhd
+Note: TB_GESTURE_FIR_FILTER PASS
+Time: 409786 ns  Iteration: 0  Process: /tb_gesture_fir_filter/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_fir_filter.vhd
+$stop called at time : 409786 ns
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:55 . Memory (MB): peak = 1417.621 ; gain = 0.000 ; free physical = 15080 ; free virtual = 23421
+exit
+INFO: xsimkernel Simulation Memory Usage: 154668 KB (Peak: 212004 KB), Simulation CPU Usage: 55980 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 24 21:45:32 2026...
+
+[exit code 0]

@@ -1,0 +1,68 @@
+{
+  "description": "Leakage and protocol integrity checks for substep 1.2; see ml/leakage_check.py",
+  "passed": true,
+  "n_checks": 11,
+  "checks": [
+    {
+      "check": "every_recording_accounted_once",
+      "passed": true,
+      "detail": "files=2290 kept=2246 excluded=44 dup_kept=0 unaccounted=0 kept&excluded=0 ghost=0"
+    },
+    {
+      "check": "users_disjoint_and_complete",
+      "passed": true,
+      "detail": "split_by_user={'train': ['john', 'blanka', 'aitor', 'ruben'], 'val': ['chris'], 'test': ['igor']}"
+    },
+    {
+      "check": "recording_split_matches_user_and_label",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "excluded_idle_matches_rule_and_audit",
+      "passed": true,
+      "detail": "rule_excluded=44 saved_excluded=44 audit_excluded=44 converted_excluded=44 recorded_excluded=0 match=True"
+    },
+    {
+      "check": "recorded_train_pool_in_train_only",
+      "passed": true,
+      "detail": "recorded_files=300 users=['aitor', 'ruben'] converted_holdout=966"
+    },
+    {
+      "check": "windows_only_from_kept_recordings",
+      "passed": true,
+      "detail": "windows=9672 violations=0"
+    },
+    {
+      "check": "window_placement_reproducible",
+      "passed": true,
+      "detail": "recordings_checked=2246 mismatches=0"
+    },
+    {
+      "check": "norm_stats_train_only_raw",
+      "passed": true,
+      "detail": "n_recordings=1280 n_samples=257274 max|dmean|=2.66e-14 max|dstd|=1.83e-12"
+    },
+    {
+      "check": "norm_stats_train_only_fir",
+      "passed": true,
+      "detail": "n_recordings=1280 n_samples=257274 max|dmean|=2.51e-14 max|dstd|=7.29e-12"
+    },
+    {
+      "check": "norm_stats_train_only_iir",
+      "passed": true,
+      "detail": "n_recordings=1280 n_samples=257274 max|dmean|=1.62e-14 max|dstd|=5.91e-12"
+    },
+    {
+      "check": "norm_stats_metadata_train_only",
+      "passed": true,
+      "detail": "fit_split=train fit_users=['john', 'blanka', 'aitor', 'ruben']"
+    }
+  ],
+  "artifact_sha256": {
+    "ml/splits.json": "67fea13e4d605c4bc73191cfbb671e9b5eb1c0b9af084e2772897a9f9433fcd0",
+    "ml/norm_stats.json": "3e11daba3639ab0c440a6b291390b6d6d4d45dae143e5cbc1e0f8c0676f22e5b",
+    "ml/results/data/windows.csv": "96cd39d44df94bbfe7f3dfad7062181b717565666bde2d551dac870f8d533e3b",
+    "ml/results/data/window_plan.csv": "483e408d6fb376a8dd3528111f312880451a8e1060ee61615566d0e12ceec6e4"
+  }
+}

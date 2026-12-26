@@ -1,0 +1,5 @@
+=== gesture_snn_iir_live (full) ===
+gesture_snn_iir_live: PASS rc=0
+
+Wrote results/vivado/phase3_vivado_summary.json and .md
+gesture_snn_iir_live           PASS

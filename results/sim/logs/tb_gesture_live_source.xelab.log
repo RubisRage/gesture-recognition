@@ -1,0 +1,46 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/rubisrage/xilinx-sdu/2026.1/Vivado/bin/unwrapped/lnx64.o/xelab -L work -L xpm -L unisims_ver -s snap_tb_gesture_live_source work.tb_gesture_live_source work.glbl 
+Multi-threading is on. Using 10 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package work.gesture_pkg
+Compiling package xpm.vcomponents
+Compiling package vl.vl_types
+Compiling module work.glbl
+Compiling architecture rtl of entity work.imu_controller [\imu_controller(ctrl2_g_val="010...]
+Compiling architecture behavioral of entity work.spi_master [spi_master_default]
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=2,...
+Compiling module xpm.xpm_fifo_rst(COMMON_CLOCK=0)
+Compiling module xpm.xpm_fifo_reg_bit
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=5...
+Compiling module xpm.xpm_counter_updn(RESET_VALUE=1)
+Compiling module xpm.xpm_counter_updn(RESET_VALUE=2)
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=2,INIT...
+Compiling module xpm.xpm_fifo_reg_vec
+Compiling module xpm.xpm_cdc_gray(INIT_SYNC_FF=1,WIDT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=5)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=2,INIT...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=2...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling architecture rtl of entity work.gesture_live_source [\gesture_live_source(poll_inc=1,...]
+Compiling architecture sim of entity work.tb_gesture_live_source
+Built simulation snapshot snap_tb_gesture_live_source
+cture rtl of entity work.gesture_live_source [\gesture_live_source(poll_inc=1,...]
+Compiling architecture sim of entity work.tb_gesture_live_source
+Built simulation snapshot snap_tb_gesture_live_source
+
+[exit code 0]

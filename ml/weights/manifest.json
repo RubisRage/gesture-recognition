@@ -1,0 +1,2654 @@
+{
+  "schema": "gesture-models-manifest-v1",
+  "created_utc": "2026-12-24T16:37:45Z",
+  "phase_step": "1.8",
+  "preprocessing": {
+    "protocol_version": "1.1",
+    "protocol_scope": "protocol v1.1: converted users john/blanka/chris/igor plus own recorded train_pool sessions session_ruben and session_aitor in train only; val chris and test igor unchanged; own_test excluded",
+    "converted_users": [
+      "john",
+      "blanka",
+      "chris",
+      "igor"
+    ],
+    "recorded_train_users": [
+      "aitor",
+      "ruben"
+    ],
+    "fs_hz": 104.0,
+    "window": 150,
+    "hop": 25,
+    "channels": [
+      "gx",
+      "gy",
+      "gz",
+      "ax",
+      "ay",
+      "az"
+    ],
+    "labels": [
+      "circle",
+      "idle",
+      "square",
+      "stroke",
+      "triangle"
+    ],
+    "split_by_user": {
+      "train": [
+        "john",
+        "blanka",
+        "aitor",
+        "ruben"
+      ],
+      "val": [
+        "chris"
+      ],
+      "test": [
+        "igor"
+      ]
+    },
+    "counts_conversion": {
+      "gyro_dps_per_count": 0.0175,
+      "accel_counts_per_g": 8192.0
+    },
+    "normalization": "per-condition train-only mean/std from ml/norm_stats.json; normalize(x, stats) = (x - mean)/std applied to the condition-filtered signal",
+    "norm_stats": {
+      "raw": {
+        "mean": [
+          0.026734920745979596,
+          -2.0725435139190944,
+          -0.7500327471878345,
+          -0.0650498154524092,
+          -0.0513540989874244,
+          -0.45789967564675693
+        ],
+        "std": [
+          71.2002574814453,
+          49.7223466878861,
+          90.20340745227408,
+          0.8625466933220511,
+          0.5508138030799972,
+          0.7230592955451411
+        ],
+        "n_samples": 257274,
+        "n_recordings": 1280,
+        "train_normalized_mean": [
+          8.976939450950337e-17,
+          3.0518026836099686e-15,
+          7.318427455746056e-17,
+          3.3726210167697998e-15,
+          1.326360262097647e-15,
+          7.529414019436443e-15
+        ],
+        "train_normalized_std": [
+          1.0000000000000433,
+          1.000000000000088,
+          1.0000000000000322,
+          0.9999999999999878,
+          1.0000000000000362,
+          1.0000000000000018
+        ],
+        "train_window_z_min": -7.167862529380309,
+        "train_window_z_max": 6.164655404970832
+      },
+      "fir": {
+        "mean": [
+          -0.125012554708189,
+          -1.968516756454264,
+          -0.28878305814035277,
+          -0.06879535050134414,
+          -0.04126285636100762,
+          -0.45734637127057387
+        ],
+        "std": [
+          69.17615234631073,
+          48.80340588459724,
+          88.37295757161853,
+          0.8515517103995163,
+          0.5518134207928923,
+          0.7182276793972402
+        ],
+        "n_samples": 257274,
+        "n_recordings": 1280,
+        "train_normalized_mean": [
+          3.3650104952004656e-17,
+          1.3872678453347405e-15,
+          -7.861112966210767e-17,
+          5.489617310195082e-15,
+          2.834221710970966e-15,
+          -1.4880645343300898e-15
+        ],
+        "train_normalized_std": [
+          1.0000000000000928,
+          0.9999999999999944,
+          0.9999999999999105,
+          1.0000000000000204,
+          1.0000000000000204,
+          1.0000000000000124
+        ],
+        "train_window_z_min": -7.174050130840862,
+        "train_window_z_max": 6.745810272646533
+      },
+      "iir": {
+        "mean": [
+          0.02776292007741504,
+          -2.084690339871103,
+          -0.6795417045640262,
+          -0.06527256860177524,
+          -0.05130645021971954,
+          -0.45795792325709894
+        ],
+        "std": [
+          71.15926640818584,
+          49.60192615197533,
+          90.15648033545894,
+          0.8621182113022176,
+          0.5507109496067553,
+          0.7226071152234251
+        ],
+        "n_samples": 257274,
+        "n_recordings": 1280,
+        "train_normalized_mean": [
+          1.416303133000373e-17,
+          3.1147481424778615e-16,
+          3.092706499505664e-16,
+          -3.0613663923967446e-15,
+          2.4622065213675733e-15,
+          5.0256022652234936e-15
+        ],
+        "train_normalized_std": [
+          1.0000000000000082,
+          0.9999999999999932,
+          1.000000000000026,
+          0.9999999999999786,
+          0.9999999999999949,
+          0.9999999999999997
+        ],
+        "train_window_z_min": -7.170174394752663,
+        "train_window_z_max": 6.200660220281038
+      }
+    },
+    "input_quantization": {
+      "cnn": {
+        "format": "signed int16 Q8.8",
+        "fractional_bits": 8,
+        "scale": 256,
+        "saturation": "[-32768, 32767]",
+        "clip_range_normalized": [
+          -128.0,
+          127.99609375
+        ]
+      },
+      "snn_encoder": {
+        "format": "signed int16 feature scale 128",
+        "fractional_bits": 7,
+        "scale": 128,
+        "saturation": "[-32768, 32767]",
+        "clip_range_normalized": [
+          -256.0,
+          255.9921875
+        ]
+      }
+    },
+    "rotation_augmentation": {
+      "used": "training only",
+      "prob_train_windows": 0.5,
+      "note": "D.rotate_windows with independent SO(3) rotation per window; validation/test unrotated"
+    },
+    "artifact_sha256": {
+      "ml/results/data/windows.csv": "96cd39d44df94bbfe7f3dfad7062181b717565666bde2d551dac870f8d533e3b",
+      "ml/norm_stats.json": "3e11daba3639ab0c440a6b291390b6d6d4d45dae143e5cbc1e0f8c0676f22e5b",
+      "ml/splits.json": "67fea13e4d605c4bc73191cfbb671e9b5eb1c0b9af084e2772897a9f9433fcd0",
+      "ml/data.py": "c84ce9c99f19302b44ab033c305edfaa82691a39be8e891e4d146f1e06cfb53d",
+      "ml/filters.py": "af7139510f267ad925904e0720045ceefa0b2c0cc9446926e9b23ba431c760a9",
+      "ml/window_dataset.py": "62078855304af57b4c6ca030f85dbf616c91b4955c87fbd9156b5287521842f8",
+      "ml/cnn.py": "97be1c357b16c8f129f2e15f5f33664a9daf0171955dffb41c033a4caac7e69c",
+      "ml/snn.py": "d9bec4f6e662936a6eff9a8227fafd23450e8b5d66b8a02ee88ec7c603f20919",
+      "ml/train_cnn.py": "241b9e04af634307179b3a55e8d4019bd7054e2367d59d24717e98448ee08c67",
+      "ml/train_snn.py": "ab8da1c42caf4178c58067b195fca1e442b2455eebcc30b4709874e7b5905480",
+      "ml/coeffs/fir.json": "36369e9d7752ac0769d13800db01a9dd445997620361124d6dad1f65ef56237f",
+      "ml/coeffs/fir.coe": "b88135aa521ae2322db7f930f6f2ce999b9d6d70e51a55ec0f9be8ce303b47bc",
+      "ml/coeffs/iir_sos.json": "870b11b00b6ba74e6583bfb94a1ab187b80e954f3c181fc823440f016fa15eca",
+      "dataset/dataset_recorded/session_aitor/recording_log.json": "4767e39d01ecce69099a1340e2689e5fddb4866df9e89fed18c59a1bc1b2b8df",
+      "dataset/dataset_recorded/session_ruben/recording_log.json": "ce0008dafc0722615586b113d50875caa1ac945daa61a64f18933c3c188fff94"
+    }
+  },
+  "selection_rule": "validation-only: CNN single adapted ds_cnn architecture (64/64/32, global max over 5 temporal bins) over seeds, selected by fixed-point validation macro-F1 (then accuracy, float macro-F1, lower cost, see cnn/<cond>/search.json); SNN single fixed three-layer snn_64 baseline, best checkpoint selected on validation fixed-point macro-F1 (see snn/<cond>/validation.json)",
+  "models": {
+    "cnn_raw": {
+      "family": "cnn",
+      "condition": "raw",
+      "config_name": "ds_cnn",
+      "config": {
+        "conv_ch": 64,
+        "dw_ch": 64,
+        "pw_ch": 32,
+        "kernel": 3,
+        "maxpool": 2,
+        "avg_pool": 15,
+        "avg_bins": 5,
+        "pool": "max"
+      },
+      "seed": 1,
+      "best_epoch": 9,
+      "weights_file": "ml/weights/cnn/raw.npz",
+      "metadata_file": "ml/weights/cnn/raw.json",
+      "golden_file": "ml/weights/golden/cnn_raw.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q is the exact int16 fixed-point input"
+      },
+      "fixed_point": {
+        "kind": "ds_cnn_1d_fixed",
+        "architecture": "ds_cnn_1d",
+        "config": {
+          "conv_ch": 64,
+          "dw_ch": 64,
+          "pw_ch": 32,
+          "kernel": 3,
+          "maxpool": 2,
+          "avg_pool": 15,
+          "avg_bins": 5,
+          "pool": "max"
+        },
+        "input_f": 8,
+        "input_bits": 16,
+        "data_bits": 16,
+        "data_frac": 8,
+        "acc_bits": 24,
+        "acc_frac": 12,
+        "weight_scale": 256,
+        "acc_scale": 4096,
+        "requant_shift": 4,
+        "rounding": "round_half_even",
+        "avg_pool_kernel": 15,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "maxpool": 2,
+        "quantization": {
+          "scheme": "class_q8_8_q12_12_folded_bn",
+          "bn_folded": true,
+          "per_tensor_calibration": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_folded_weight": 9.214620510900488,
+          "max_abs_folded_bias": 4.365490024411585
+        },
+        "blocks": {
+          "conv1": {
+            "w_shape": [
+              64,
+              6,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "weight_tensor": "conv1_w",
+            "bias_tensor": "conv1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "dw": {
+            "w_shape": [
+              64,
+              1,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "weight_tensor": "dw_w",
+            "bias_tensor": "dw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "pw": {
+            "w_shape": [
+              32,
+              64,
+              1
+            ],
+            "b_shape": [
+              32
+            ],
+            "weight_tensor": "pw_w",
+            "bias_tensor": "pw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "head": {
+            "w_shape": [
+              5,
+              32
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "head_w",
+            "bias_tensor": "head_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        }
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 7 / teacher-style folded-batch-norm DS-CNN quantization: Q8.8 data, Q12.12 24-bit accumulator, no calibration",
+        "batch_norm": "folded into conv1, depthwise and pointwise weights/biases at export; classifier has no BN (same as teacher export)",
+        "input": "signed int16 Q8.8 (q = round_half_even(x * 256), saturate int16), represented range [-128, 127.99609375]",
+        "weights": "folded weights quantized to signed int16 Q8.8 (q = round_half_even(w * 256), saturate int16); no per-tensor scale search",
+        "bias": "folded biases quantized to signed int16 Q8.8 (q = round_half_even(b * 256), saturate int16)",
+        "accumulator": "signed 24-bit Q12.12 (scale 4096, int64 storage with saturation clamp [-2^23, 2^23-1]); Q8.8 x Q8.8 products are Q16.16 and are requantized to Q12.12 with round-half-even >>4 before accumulation; biases shift <<4 into Q12.12",
+        "relu": "clamp Q12.12 accumulator >= 0, then requantize to Q8.8 with round-half-even >>4 and saturate int16 [0, 32767]",
+        "pooling": "MaxPool1d over Q8.8 int16 activations; AveragePool1d over 15 samples gives 5 bins using exact integer rounded averages (round-half-even division by 15); global max over the 5 bins is an exact integer maximum (project adaptation from teacher GAP, no division)",
+        "classifier": "global max pooling over the 5 temporal bins first, then 1x1 classifier with Q12.12 accumulator and Q8.8 int16 logits; argmax over int16 logits gives class in LABELS order",
+        "rounding": "round-half-even everywhere (floor-based signed integer implementation); no floating point in inference"
+      },
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.849538055433348,
+        "macro_f1": 0.8316900694184044,
+        "per_class": {
+          "circle": {
+            "precision": 0.9594320486815415,
+            "recall": 0.9497991967871486,
+            "f1": 0.9545913218970736,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.9315673289183223,
+            "recall": 0.6583463338533542,
+            "f1": 0.7714808043875686,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.6009852216748769,
+            "recall": 0.8776978417266187,
+            "f1": 0.7134502923976608,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6419965576592083,
+            "recall": 0.8215859030837004,
+            "f1": 0.7207729468599033,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            473,
+            0,
+            1,
+            13,
+            11
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            422,
+            27,
+            188
+          ],
+          [
+            5,
+            0,
+            3,
+            122,
+            9
+          ],
+          [
+            13,
+            0,
+            27,
+            41,
+            373
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.4337713105847434
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.8473383194016718,
+        "macro_f1": 0.8296168930818659,
+        "per_class": {
+          "circle": {
+            "precision": 0.9536290322580645,
+            "recall": 0.9497991967871486,
+            "f1": 0.9517102615694165,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.9293598233995585,
+            "recall": 0.656786271450858,
+            "f1": 0.7696526508226691,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.6009852216748769,
+            "recall": 0.8776978417266187,
+            "f1": 0.7134502923976608,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6384083044982699,
+            "recall": 0.8127753303964758,
+            "f1": 0.7151162790697675,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            473,
+            0,
+            1,
+            13,
+            11
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            421,
+            27,
+            189
+          ],
+          [
+            5,
+            0,
+            3,
+            122,
+            9
+          ],
+          [
+            16,
+            0,
+            28,
+            41,
+            369
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "validation_float_fixed_agreement": 0.9978002639683238,
+      "training_source": {
+        "checkpoint": "ml/results/models/cnn/raw/ds_cnn_s1.pt",
+        "checkpoint_sha256": "7e2c51d3ee8209d704bacdd15a31028df18eb06484b51efee13f6addfd345154",
+        "train_args": {
+          "condition": null,
+          "all": true,
+          "configs": [
+            "ds_cnn"
+          ],
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "epochs": 80,
+          "batch": 64,
+          "lr": 0.01,
+          "weight_decay": 0.01,
+          "grad_clip": 5.0,
+          "patience": 15,
+          "augment": true,
+          "augment_prob": 0.5,
+          "verbose": true
+        }
+      }
+    },
+    "snn_raw": {
+      "family": "snn",
+      "condition": "raw",
+      "config_name": "snn_64",
+      "config": {
+        "hidden": [
+          64,
+          64
+        ],
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "seed": 0,
+      "best_epoch": 102,
+      "encoding": {
+        "mode": "delta",
+        "block": 3,
+        "theta": 0.05,
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+        "time_steps": 50,
+        "theta_i": 19,
+        "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+      },
+      "weights_file": "ml/weights/snn/raw.npz",
+      "metadata_file": "ml/weights/snn/raw.json",
+      "golden_file": "ml/weights/golden/snn_raw.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "spikes",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q exact int16, spikes exact delta-threshold encoder output"
+      },
+      "fixed_point": {
+        "kind": "snn_fixed_class_scale128",
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "weight_bits": 16,
+        "bias_bits": 16,
+        "weight_scale": 128,
+        "act_bits": 32,
+        "shift": 7,
+        "beta_q": 115,
+        "beta_out_q": 128,
+        "beta_frac": 7,
+        "threshold": 0.3,
+        "threshold_q": [
+          38,
+          38
+        ],
+        "reset": "subtract",
+        "reset_timing": "immediate",
+        "comparison": ">=",
+        "readout": "spike_count",
+        "readout_threshold": 1.0,
+        "readout_threshold_q": 128,
+        "quantization": {
+          "scheme": "lecture8_scale128_int16_weights_int32_accum_shift7",
+          "per_layer_scaling": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_weight": 1.1825342178344727,
+          "max_abs_bias": 0.4626930058002472
+        },
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "layers": [
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              12
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l1_w",
+            "bias_tensor": "l1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              64
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l2_w",
+            "bias_tensor": "l2_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              5,
+              64
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "l3_w",
+            "bias_tensor": "l3_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        ]
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 8 / teacher-style scale-128 integer SNN quantization: int16 weights/biases, int32 accumulators, >>7 LIF arithmetic, no per-layer scaling",
+        "input": "normalized window quantized to signed int16 feature scale 128 (q = round_half_even(x * 128), saturate int16, INPUT_F=7)",
+        "encoder": "project-specific signed delta-threshold over integer block sums: S_k = sum of b int16 samples; d_k = S_k - S_{k-1} (d_0 = S_0); theta_i = round(theta * 128 * b) = 19; spike if d_k > theta_i (channels 0..5) or d_k < -theta_i (channels 6..11); no floating point",
+        "weights": "signed int16 = round_half_even(128 * w), fixed global scale 128 (resolution 1/128, represented range [-256, 255.9921875]); no per-layer scale",
+        "bias": "signed int16 = round_half_even(128 * b), same global scale 128",
+        "currents": "int32 accumulator: sum of active input weights + bias; for binary spikes represented as 128, (128 * w) >> 7 == w exactly",
+        "membrane": "integer LIF update v = ((beta_q * v) >> 7) + current; arithmetic right shift by 7 (floor for signed integers); beta_q = round(beta * 128) = 115 for beta=0.90",
+        "threshold": "integer threshold_q = round(0.30 * 128) = 38; spike when v >= threshold_q",
+        "reset": "immediate subtract reset v <- v - spike * threshold_q for hidden LIF layers and the spike-count output layer",
+        "readout": "spiking spike-count readout: o = ((beta_out_q * o) >> 7) + dense_current, beta_out_q = 128 for beta_out=1.0; s_out = (o >= 128); immediate subtract reset; logits = integer sum of s_out over T=50 steps",
+        "rounding": "floor arithmetic right shift >>7 everywhere; no floating point in inference; note teacher HLS snn_mlp.cpp uses delayed reset and > comparison, while this project keeps immediate subtract reset and >= matching training BPTT and Lecture 8"
+      },
+      "complexity": {
+        "hidden_layers": [
+          64,
+          64
+        ],
+        "params_deploy": 5317,
+        "dense_synapses": 5184,
+        "neuron_updates_per_step": 133,
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.7791465024197096,
+        "macro_f1": 0.727728942627411,
+        "per_class": {
+          "circle": {
+            "precision": 0.8466257668711656,
+            "recall": 0.8313253012048193,
+            "f1": 0.8389057750759878,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.980072463768116,
+            "recall": 1.0,
+            "f1": 0.989935956084172,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7435897435897436,
+            "recall": 0.7238689547581904,
+            "f1": 0.733596837944664,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.35071090047393366,
+            "recall": 0.5323741007194245,
+            "f1": 0.4228571428571429,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.7002518891687658,
+            "recall": 0.6123348017621145,
+            "f1": 0.6533490011750881,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            414,
+            6,
+            28,
+            21,
+            29
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            5,
+            464,
+            65,
+            77
+          ],
+          [
+            34,
+            0,
+            18,
+            74,
+            13
+          ],
+          [
+            11,
+            0,
+            114,
+            51,
+            278
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.7712274527056753,
+        "macro_f1": 0.7195192622033123,
+        "per_class": {
+          "circle": {
+            "precision": 0.8532494758909853,
+            "recall": 0.8172690763052208,
+            "f1": 0.8348717948717949,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9783001808318263,
+            "recall": 1.0,
+            "f1": 0.9890310786106032,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7404458598726115,
+            "recall": 0.7254290171606864,
+            "f1": 0.7328605200945626,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.312,
+            "recall": 0.5611510791366906,
+            "f1": 0.40102827763496146,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.7178082191780822,
+            "recall": 0.5770925110132159,
+            "f1": 0.6398046398046398,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            407,
+            6,
+            23,
+            37,
+            25
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            32,
+            6,
+            465,
+            72,
+            66
+          ],
+          [
+            31,
+            0,
+            18,
+            78,
+            12
+          ],
+          [
+            7,
+            0,
+            122,
+            63,
+            262
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_float_fixed_agreement": 0.9384073911130665,
+      "validation_activity": {
+        "n_windows": 2273,
+        "time_steps": 50,
+        "input_channels": 12,
+        "input_spikes_total": 353536,
+        "input_spike_rate": 0.25922862589822554,
+        "input_sparse_fraction": 0.7407713741017745,
+        "mean_spikes_per_window": 155.53717553893532,
+        "std_spikes_per_window": 92.18522524744945,
+        "pos_fraction_of_spikes": 0.5018781679942071,
+        "per_axis_positive_mean": [
+          0.28139023317201933,
+          0.3111834579850418,
+          0.2144918609766828,
+          0.25400791904971404,
+          0.21370875494940608,
+          0.2864320281566212
+        ],
+        "per_axis_negative_mean": [
+          0.2491684997800264,
+          0.32117025956885176,
+          0.23636603607567092,
+          0.2566739991201056,
+          0.2113418389793225,
+          0.27480862296524416
+        ],
+        "hidden1_firing_rate": 0.12727700175978882,
+        "hidden2_firing_rate": 0.10610921689397272,
+        "hidden1_sparse_fraction": 0.8727229833602905,
+        "hidden2_sparse_fraction": 0.8938907980918884,
+        "hidden1_total_spikes": 925762,
+        "hidden2_total_spikes": 771796,
+        "synaptic_events_total": 85734052,
+        "synaptic_events_per_window": 37718.456665200174,
+        "dense_synapses": 5184,
+        "neuron_updates_per_window": 6650
+      },
+      "training_source": {
+        "checkpoint": "ml/results/models/snn/raw/model.pt",
+        "checkpoint_sha256": "d730be165917f8a5ba7ac63289f51d67bdc48e1ed5cbbf7d9212bdbb57df9f34",
+        "train_args": {
+          "optimizer": "AdamW",
+          "epochs": 150,
+          "patience": 40,
+          "batch": 64,
+          "lr": 0.003,
+          "weight_decay": 0.01,
+          "class_weight": "weighted",
+          "grad_clip": 5.0,
+          "augment": true,
+          "augment_prob": 0.5,
+          "encoder": "delta",
+          "block": 3,
+          "theta": 0.05,
+          "selection_metric": "validation macro-F1",
+          "quantization": "lecture8_scale128_int16_int32_shift7"
+        }
+      }
+    },
+    "cnn_fir": {
+      "family": "cnn",
+      "condition": "fir",
+      "config_name": "ds_cnn",
+      "config": {
+        "conv_ch": 64,
+        "dw_ch": 64,
+        "pw_ch": 32,
+        "kernel": 3,
+        "maxpool": 2,
+        "avg_pool": 15,
+        "avg_bins": 5,
+        "pool": "max"
+      },
+      "seed": 1,
+      "best_epoch": 32,
+      "weights_file": "ml/weights/cnn/fir.npz",
+      "metadata_file": "ml/weights/cnn/fir.json",
+      "golden_file": "ml/weights/golden/cnn_fir.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q is the exact int16 fixed-point input"
+      },
+      "fixed_point": {
+        "kind": "ds_cnn_1d_fixed",
+        "architecture": "ds_cnn_1d",
+        "config": {
+          "conv_ch": 64,
+          "dw_ch": 64,
+          "pw_ch": 32,
+          "kernel": 3,
+          "maxpool": 2,
+          "avg_pool": 15,
+          "avg_bins": 5,
+          "pool": "max"
+        },
+        "input_f": 8,
+        "input_bits": 16,
+        "data_bits": 16,
+        "data_frac": 8,
+        "acc_bits": 24,
+        "acc_frac": 12,
+        "weight_scale": 256,
+        "acc_scale": 4096,
+        "requant_shift": 4,
+        "rounding": "round_half_even",
+        "avg_pool_kernel": 15,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "maxpool": 2,
+        "quantization": {
+          "scheme": "class_q8_8_q12_12_folded_bn",
+          "bn_folded": true,
+          "per_tensor_calibration": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_folded_weight": 8.858271766474445,
+          "max_abs_folded_bias": 3.9162624153599754
+        },
+        "blocks": {
+          "conv1": {
+            "w_shape": [
+              64,
+              6,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "weight_tensor": "conv1_w",
+            "bias_tensor": "conv1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "dw": {
+            "w_shape": [
+              64,
+              1,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "weight_tensor": "dw_w",
+            "bias_tensor": "dw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "pw": {
+            "w_shape": [
+              32,
+              64,
+              1
+            ],
+            "b_shape": [
+              32
+            ],
+            "weight_tensor": "pw_w",
+            "bias_tensor": "pw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "head": {
+            "w_shape": [
+              5,
+              32
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "head_w",
+            "bias_tensor": "head_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        }
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 7 / teacher-style folded-batch-norm DS-CNN quantization: Q8.8 data, Q12.12 24-bit accumulator, no calibration",
+        "batch_norm": "folded into conv1, depthwise and pointwise weights/biases at export; classifier has no BN (same as teacher export)",
+        "input": "signed int16 Q8.8 (q = round_half_even(x * 256), saturate int16), represented range [-128, 127.99609375]",
+        "weights": "folded weights quantized to signed int16 Q8.8 (q = round_half_even(w * 256), saturate int16); no per-tensor scale search",
+        "bias": "folded biases quantized to signed int16 Q8.8 (q = round_half_even(b * 256), saturate int16)",
+        "accumulator": "signed 24-bit Q12.12 (scale 4096, int64 storage with saturation clamp [-2^23, 2^23-1]); Q8.8 x Q8.8 products are Q16.16 and are requantized to Q12.12 with round-half-even >>4 before accumulation; biases shift <<4 into Q12.12",
+        "relu": "clamp Q12.12 accumulator >= 0, then requantize to Q8.8 with round-half-even >>4 and saturate int16 [0, 32767]",
+        "pooling": "MaxPool1d over Q8.8 int16 activations; AveragePool1d over 15 samples gives 5 bins using exact integer rounded averages (round-half-even division by 15); global max over the 5 bins is an exact integer maximum (project adaptation from teacher GAP, no division)",
+        "classifier": "global max pooling over the 5 temporal bins first, then 1x1 classifier with Q12.12 accumulator and Q8.8 int16 logits; argmax over int16 logits gives class in LABELS order",
+        "rounding": "round-half-even everywhere (floor-based signed integer implementation); no floating point in inference"
+      },
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.882534095908491,
+        "macro_f1": 0.8655755813394806,
+        "per_class": {
+          "circle": {
+            "precision": 0.9716024340770791,
+            "recall": 0.9618473895582329,
+            "f1": 0.9667003027245207,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9944852941176471,
+            "recall": 1.0,
+            "f1": 0.9972350230414746,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.815406976744186,
+            "recall": 0.875195007800312,
+            "f1": 0.8442437923250564,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.7218934911242604,
+            "recall": 0.8776978417266187,
+            "f1": 0.7922077922077922,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.7994722955145118,
+            "recall": 0.6674008810572687,
+            "f1": 0.7274909963985594,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            479,
+            0,
+            8,
+            4,
+            7
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            561,
+            18,
+            55
+          ],
+          [
+            2,
+            0,
+            1,
+            122,
+            14
+          ],
+          [
+            8,
+            0,
+            118,
+            25,
+            303
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.32826896268158196
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.882534095908491,
+        "macro_f1": 0.865237703130284,
+        "per_class": {
+          "circle": {
+            "precision": 0.9716024340770791,
+            "recall": 0.9618473895582329,
+            "f1": 0.9667003027245207,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9944852941176471,
+            "recall": 1.0,
+            "f1": 0.9972350230414746,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.815406976744186,
+            "recall": 0.875195007800312,
+            "f1": 0.8442437923250564,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.7176470588235294,
+            "recall": 0.8776978417266187,
+            "f1": 0.7896440129449838,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.8015873015873016,
+            "recall": 0.6674008810572687,
+            "f1": 0.7283653846153846,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            479,
+            0,
+            8,
+            4,
+            7
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            561,
+            19,
+            54
+          ],
+          [
+            2,
+            0,
+            1,
+            122,
+            14
+          ],
+          [
+            8,
+            0,
+            118,
+            25,
+            303
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "validation_float_fixed_agreement": 0.9991201055873296,
+      "training_source": {
+        "checkpoint": "ml/results/models/cnn/fir/ds_cnn_s1.pt",
+        "checkpoint_sha256": "49a4267eb33e48425f3924b9b6fba6480d7ecc13e02ac8bf4750c85a656f92ef",
+        "train_args": {
+          "condition": null,
+          "all": true,
+          "configs": [
+            "ds_cnn"
+          ],
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "epochs": 80,
+          "batch": 64,
+          "lr": 0.01,
+          "weight_decay": 0.01,
+          "grad_clip": 5.0,
+          "patience": 15,
+          "augment": true,
+          "augment_prob": 0.5,
+          "verbose": true
+        }
+      }
+    },
+    "snn_fir": {
+      "family": "snn",
+      "condition": "fir",
+      "config_name": "snn_64",
+      "config": {
+        "hidden": [
+          64,
+          64
+        ],
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "seed": 0,
+      "best_epoch": 92,
+      "encoding": {
+        "mode": "delta",
+        "block": 3,
+        "theta": 0.05,
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+        "time_steps": 50,
+        "theta_i": 19,
+        "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+      },
+      "weights_file": "ml/weights/snn/fir.npz",
+      "metadata_file": "ml/weights/snn/fir.json",
+      "golden_file": "ml/weights/golden/snn_fir.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "spikes",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q exact int16, spikes exact delta-threshold encoder output"
+      },
+      "fixed_point": {
+        "kind": "snn_fixed_class_scale128",
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "weight_bits": 16,
+        "bias_bits": 16,
+        "weight_scale": 128,
+        "act_bits": 32,
+        "shift": 7,
+        "beta_q": 115,
+        "beta_out_q": 128,
+        "beta_frac": 7,
+        "threshold": 0.3,
+        "threshold_q": [
+          38,
+          38
+        ],
+        "reset": "subtract",
+        "reset_timing": "immediate",
+        "comparison": ">=",
+        "readout": "spike_count",
+        "readout_threshold": 1.0,
+        "readout_threshold_q": 128,
+        "quantization": {
+          "scheme": "lecture8_scale128_int16_weights_int32_accum_shift7",
+          "per_layer_scaling": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_weight": 1.1370354890823364,
+          "max_abs_bias": 0.42498496174812317
+        },
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "layers": [
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              12
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l1_w",
+            "bias_tensor": "l1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              64
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l2_w",
+            "bias_tensor": "l2_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              5,
+              64
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "l3_w",
+            "bias_tensor": "l3_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        ]
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 8 / teacher-style scale-128 integer SNN quantization: int16 weights/biases, int32 accumulators, >>7 LIF arithmetic, no per-layer scaling",
+        "input": "normalized window quantized to signed int16 feature scale 128 (q = round_half_even(x * 128), saturate int16, INPUT_F=7)",
+        "encoder": "project-specific signed delta-threshold over integer block sums: S_k = sum of b int16 samples; d_k = S_k - S_{k-1} (d_0 = S_0); theta_i = round(theta * 128 * b) = 19; spike if d_k > theta_i (channels 0..5) or d_k < -theta_i (channels 6..11); no floating point",
+        "weights": "signed int16 = round_half_even(128 * w), fixed global scale 128 (resolution 1/128, represented range [-256, 255.9921875]); no per-layer scale",
+        "bias": "signed int16 = round_half_even(128 * b), same global scale 128",
+        "currents": "int32 accumulator: sum of active input weights + bias; for binary spikes represented as 128, (128 * w) >> 7 == w exactly",
+        "membrane": "integer LIF update v = ((beta_q * v) >> 7) + current; arithmetic right shift by 7 (floor for signed integers); beta_q = round(beta * 128) = 115 for beta=0.90",
+        "threshold": "integer threshold_q = round(0.30 * 128) = 38; spike when v >= threshold_q",
+        "reset": "immediate subtract reset v <- v - spike * threshold_q for hidden LIF layers and the spike-count output layer",
+        "readout": "spiking spike-count readout: o = ((beta_out_q * o) >> 7) + dense_current, beta_out_q = 128 for beta_out=1.0; s_out = (o >= 128); immediate subtract reset; logits = integer sum of s_out over T=50 steps",
+        "rounding": "floor arithmetic right shift >>7 everywhere; no floating point in inference; note teacher HLS snn_mlp.cpp uses delayed reset and > comparison, while this project keeps immediate subtract reset and >= matching training BPTT and Lecture 8"
+      },
+      "complexity": {
+        "hidden_layers": [
+          64,
+          64
+        ],
+        "params_deploy": 5317,
+        "dense_synapses": 5184,
+        "neuron_updates_per_step": 133,
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.7589089309282886,
+        "macro_f1": 0.7098530643693837,
+        "per_class": {
+          "circle": {
+            "precision": 0.8306772908366534,
+            "recall": 0.8373493975903614,
+            "f1": 0.834,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9854280510018215,
+            "recall": 1.0,
+            "f1": 0.9926605504587156,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7842401500938087,
+            "recall": 0.6521060842433697,
+            "f1": 0.7120954003407155,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.3147410358565737,
+            "recall": 0.5683453237410072,
+            "f1": 0.40512820512820513,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6164383561643836,
+            "recall": 0.5947136563876652,
+            "f1": 0.6053811659192825,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            417,
+            1,
+            30,
+            25,
+            25
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            31,
+            6,
+            418,
+            68,
+            118
+          ],
+          [
+            29,
+            0,
+            6,
+            79,
+            25
+          ],
+          [
+            25,
+            1,
+            79,
+            79,
+            270
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.7668279806423229,
+        "macro_f1": 0.7127217083015839,
+        "per_class": {
+          "circle": {
+            "precision": 0.8717391304347826,
+            "recall": 0.8052208835341366,
+            "f1": 0.837160751565762,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9854280510018215,
+            "recall": 1.0,
+            "f1": 0.9926605504587156,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7332339791356185,
+            "recall": 0.7675507020280812,
+            "f1": 0.75,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.311284046692607,
+            "recall": 0.5755395683453237,
+            "f1": 0.40404040404040403,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6815476190476191,
+            "recall": 0.5044052863436124,
+            "f1": 0.579746835443038,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            401,
+            1,
+            42,
+            29,
+            25
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            6,
+            492,
+            63,
+            58
+          ],
+          [
+            22,
+            0,
+            13,
+            80,
+            24
+          ],
+          [
+            15,
+            1,
+            124,
+            85,
+            229
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_float_fixed_agreement": 0.9067311922569292,
+      "validation_activity": {
+        "n_windows": 2273,
+        "time_steps": 50,
+        "input_channels": 12,
+        "input_spikes_total": 342431,
+        "input_spike_rate": 0.25108593635430415,
+        "input_sparse_fraction": 0.7489140636456959,
+        "mean_spikes_per_window": 150.6515618125825,
+        "std_spikes_per_window": 89.43003773041043,
+        "pos_fraction_of_spikes": 0.501341876173594,
+        "per_axis_positive_mean": [
+          0.2745270567531896,
+          0.2984161900571931,
+          0.20674879014518258,
+          0.24543774747030356,
+          0.20743510778706556,
+          0.2779938407391113
+        ],
+        "per_axis_negative_mean": [
+          0.23861856577210735,
+          0.3175626924769028,
+          0.231385833699956,
+          0.2498812142542895,
+          0.19899692036955566,
+          0.26602727672679277
+        ],
+        "hidden1_firing_rate": 0.11204919159700837,
+        "hidden2_firing_rate": 0.12451303343598769,
+        "hidden1_sparse_fraction": 0.8879507780075073,
+        "hidden2_sparse_fraction": 0.8754869699478149,
+        "hidden1_total_spikes": 815001,
+        "hidden2_total_spikes": 905658,
+        "synaptic_events_total": 78603938,
+        "synaptic_events_per_window": 34581.5829300484,
+        "dense_synapses": 5184,
+        "neuron_updates_per_window": 6650
+      },
+      "training_source": {
+        "checkpoint": "ml/results/models/snn/fir/model.pt",
+        "checkpoint_sha256": "0fd13983498f83f28af6893e054200e2b23beb4de6f38b48da8dd5546655c3f3",
+        "train_args": {
+          "optimizer": "AdamW",
+          "epochs": 150,
+          "patience": 40,
+          "batch": 64,
+          "lr": 0.003,
+          "weight_decay": 0.01,
+          "class_weight": "weighted",
+          "grad_clip": 5.0,
+          "augment": true,
+          "augment_prob": 0.5,
+          "encoder": "delta",
+          "block": 3,
+          "theta": 0.05,
+          "selection_metric": "validation macro-F1",
+          "quantization": "lecture8_scale128_int16_int32_shift7"
+        }
+      }
+    },
+    "cnn_iir": {
+      "family": "cnn",
+      "condition": "iir",
+      "config_name": "ds_cnn",
+      "config": {
+        "conv_ch": 64,
+        "dw_ch": 64,
+        "pw_ch": 32,
+        "kernel": 3,
+        "maxpool": 2,
+        "avg_pool": 15,
+        "avg_bins": 5,
+        "pool": "max"
+      },
+      "seed": 0,
+      "best_epoch": 53,
+      "weights_file": "ml/weights/cnn/iir.npz",
+      "metadata_file": "ml/weights/cnn/iir.json",
+      "golden_file": "ml/weights/golden/cnn_iir.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q is the exact int16 fixed-point input"
+      },
+      "fixed_point": {
+        "kind": "ds_cnn_1d_fixed",
+        "architecture": "ds_cnn_1d",
+        "config": {
+          "conv_ch": 64,
+          "dw_ch": 64,
+          "pw_ch": 32,
+          "kernel": 3,
+          "maxpool": 2,
+          "avg_pool": 15,
+          "avg_bins": 5,
+          "pool": "max"
+        },
+        "input_f": 8,
+        "input_bits": 16,
+        "data_bits": 16,
+        "data_frac": 8,
+        "acc_bits": 24,
+        "acc_frac": 12,
+        "weight_scale": 256,
+        "acc_scale": 4096,
+        "requant_shift": 4,
+        "rounding": "round_half_even",
+        "avg_pool_kernel": 15,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "maxpool": 2,
+        "quantization": {
+          "scheme": "class_q8_8_q12_12_folded_bn",
+          "bn_folded": true,
+          "per_tensor_calibration": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_folded_weight": 7.012486761119052,
+          "max_abs_folded_bias": 5.882297234116945
+        },
+        "blocks": {
+          "conv1": {
+            "w_shape": [
+              64,
+              6,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "weight_tensor": "conv1_w",
+            "bias_tensor": "conv1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "dw": {
+            "w_shape": [
+              64,
+              1,
+              3
+            ],
+            "b_shape": [
+              64
+            ],
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "weight_tensor": "dw_w",
+            "bias_tensor": "dw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "pw": {
+            "w_shape": [
+              32,
+              64,
+              1
+            ],
+            "b_shape": [
+              32
+            ],
+            "weight_tensor": "pw_w",
+            "bias_tensor": "pw_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          "head": {
+            "w_shape": [
+              5,
+              32
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "head_w",
+            "bias_tensor": "head_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        }
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 7 / teacher-style folded-batch-norm DS-CNN quantization: Q8.8 data, Q12.12 24-bit accumulator, no calibration",
+        "batch_norm": "folded into conv1, depthwise and pointwise weights/biases at export; classifier has no BN (same as teacher export)",
+        "input": "signed int16 Q8.8 (q = round_half_even(x * 256), saturate int16), represented range [-128, 127.99609375]",
+        "weights": "folded weights quantized to signed int16 Q8.8 (q = round_half_even(w * 256), saturate int16); no per-tensor scale search",
+        "bias": "folded biases quantized to signed int16 Q8.8 (q = round_half_even(b * 256), saturate int16)",
+        "accumulator": "signed 24-bit Q12.12 (scale 4096, int64 storage with saturation clamp [-2^23, 2^23-1]); Q8.8 x Q8.8 products are Q16.16 and are requantized to Q12.12 with round-half-even >>4 before accumulation; biases shift <<4 into Q12.12",
+        "relu": "clamp Q12.12 accumulator >= 0, then requantize to Q8.8 with round-half-even >>4 and saturate int16 [0, 32767]",
+        "pooling": "MaxPool1d over Q8.8 int16 activations; AveragePool1d over 15 samples gives 5 bins using exact integer rounded averages (round-half-even division by 15); global max over the 5 bins is an exact integer maximum (project adaptation from teacher GAP, no division)",
+        "classifier": "global max pooling over the 5 temporal bins first, then 1x1 classifier with Q12.12 accumulator and Q8.8 int16 logits; argmax over int16 logits gives class in LABELS order",
+        "rounding": "round-half-even everywhere (floor-based signed integer implementation); no floating point in inference"
+      },
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.836779586449626,
+        "macro_f1": 0.821123430590595,
+        "per_class": {
+          "circle": {
+            "precision": 0.8970873786407767,
+            "recall": 0.927710843373494,
+            "f1": 0.912142152023692,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.8517034068136272,
+            "recall": 0.6630265210608425,
+            "f1": 0.7456140350877193,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.593607305936073,
+            "recall": 0.935251798561151,
+            "f1": 0.7262569832402235,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6921529175050302,
+            "recall": 0.7577092511013216,
+            "f1": 0.7234490010515248,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            462,
+            0,
+            1,
+            30,
+            5
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            41,
+            2,
+            425,
+            28,
+            145
+          ],
+          [
+            2,
+            0,
+            4,
+            130,
+            3
+          ],
+          [
+            10,
+            0,
+            69,
+            31,
+            344
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.45156298337354306
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.8380994280686318,
+        "macro_f1": 0.8232109176293229,
+        "per_class": {
+          "circle": {
+            "precision": 0.8992248062015504,
+            "recall": 0.9317269076305221,
+            "f1": 0.9151873767258383,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.852,
+            "recall": 0.6645865834633385,
+            "f1": 0.7467134092900964,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.6009174311926605,
+            "recall": 0.9424460431654677,
+            "f1": 0.7338935574229691,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6915322580645161,
+            "recall": 0.7555066079295154,
+            "f1": 0.7221052631578947,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            464,
+            0,
+            1,
+            28,
+            5
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            40,
+            2,
+            426,
+            28,
+            145
+          ],
+          [
+            2,
+            0,
+            3,
+            131,
+            3
+          ],
+          [
+            10,
+            0,
+            70,
+            31,
+            343
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "validation_float_fixed_agreement": 0.9978002639683238,
+      "training_source": {
+        "checkpoint": "ml/results/models/cnn/iir/ds_cnn_s0.pt",
+        "checkpoint_sha256": "e7ec6af44dcea25fd20915853b47ef279467ccd676a4ecdafdeaa4ef626d43fc",
+        "train_args": {
+          "condition": null,
+          "all": true,
+          "configs": [
+            "ds_cnn"
+          ],
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "epochs": 80,
+          "batch": 64,
+          "lr": 0.01,
+          "weight_decay": 0.01,
+          "grad_clip": 5.0,
+          "patience": 15,
+          "augment": true,
+          "augment_prob": 0.5,
+          "verbose": true
+        }
+      }
+    },
+    "snn_iir": {
+      "family": "snn",
+      "condition": "iir",
+      "config_name": "snn_64",
+      "config": {
+        "hidden": [
+          64,
+          64
+        ],
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "seed": 0,
+      "best_epoch": 102,
+      "encoding": {
+        "mode": "delta",
+        "block": 3,
+        "theta": 0.05,
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+        "time_steps": 50,
+        "theta_i": 19,
+        "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+      },
+      "weights_file": "ml/weights/snn/iir.npz",
+      "metadata_file": "ml/weights/snn/iir.json",
+      "golden_file": "ml/weights/golden/snn_iir.npz",
+      "golden": {
+        "n_vectors": 50,
+        "n_per_class": 10,
+        "seed": 0,
+        "fields": [
+          "indices",
+          "window_id",
+          "y",
+          "input_q",
+          "spikes",
+          "logits",
+          "pred"
+        ],
+        "note": "stratified validation windows; input_q exact int16, spikes exact delta-threshold encoder output"
+      },
+      "fixed_point": {
+        "kind": "snn_fixed_class_scale128",
+        "input_f": 7,
+        "input_scale": 128,
+        "input_bits": 16,
+        "weight_bits": 16,
+        "bias_bits": 16,
+        "weight_scale": 128,
+        "act_bits": 32,
+        "shift": 7,
+        "beta_q": 115,
+        "beta_out_q": 128,
+        "beta_frac": 7,
+        "threshold": 0.3,
+        "threshold_q": [
+          38,
+          38
+        ],
+        "reset": "subtract",
+        "reset_timing": "immediate",
+        "comparison": ">=",
+        "readout": "spike_count",
+        "readout_threshold": 1.0,
+        "readout_threshold_q": 128,
+        "quantization": {
+          "scheme": "lecture8_scale128_int16_weights_int32_accum_shift7",
+          "per_layer_scaling": false,
+          "n_saturated_weights": 0,
+          "n_saturated_biases": 0,
+          "max_abs_weight": 1.3315138816833496,
+          "max_abs_bias": 0.4392983317375183
+        },
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "layers": [
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              12
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l1_w",
+            "bias_tensor": "l1_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              64,
+              64
+            ],
+            "b_shape": [
+              64
+            ],
+            "weight_tensor": "l2_w",
+            "bias_tensor": "l2_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          },
+          {
+            "quant_scale": 128,
+            "w_shape": [
+              5,
+              64
+            ],
+            "b_shape": [
+              5
+            ],
+            "weight_tensor": "l3_w",
+            "bias_tensor": "l3_b",
+            "weight_dtype": "int16",
+            "bias_dtype": "int16"
+          }
+        ]
+      },
+      "quantization_rules": {
+        "scheme": "Lecture 8 / teacher-style scale-128 integer SNN quantization: int16 weights/biases, int32 accumulators, >>7 LIF arithmetic, no per-layer scaling",
+        "input": "normalized window quantized to signed int16 feature scale 128 (q = round_half_even(x * 128), saturate int16, INPUT_F=7)",
+        "encoder": "project-specific signed delta-threshold over integer block sums: S_k = sum of b int16 samples; d_k = S_k - S_{k-1} (d_0 = S_0); theta_i = round(theta * 128 * b) = 19; spike if d_k > theta_i (channels 0..5) or d_k < -theta_i (channels 6..11); no floating point",
+        "weights": "signed int16 = round_half_even(128 * w), fixed global scale 128 (resolution 1/128, represented range [-256, 255.9921875]); no per-layer scale",
+        "bias": "signed int16 = round_half_even(128 * b), same global scale 128",
+        "currents": "int32 accumulator: sum of active input weights + bias; for binary spikes represented as 128, (128 * w) >> 7 == w exactly",
+        "membrane": "integer LIF update v = ((beta_q * v) >> 7) + current; arithmetic right shift by 7 (floor for signed integers); beta_q = round(beta * 128) = 115 for beta=0.90",
+        "threshold": "integer threshold_q = round(0.30 * 128) = 38; spike when v >= threshold_q",
+        "reset": "immediate subtract reset v <- v - spike * threshold_q for hidden LIF layers and the spike-count output layer",
+        "readout": "spiking spike-count readout: o = ((beta_out_q * o) >> 7) + dense_current, beta_out_q = 128 for beta_out=1.0; s_out = (o >= 128); immediate subtract reset; logits = integer sum of s_out over T=50 steps",
+        "rounding": "floor arithmetic right shift >>7 everywhere; no floating point in inference; note teacher HLS snn_mlp.cpp uses delayed reset and > comparison, while this project keeps immediate subtract reset and >= matching training BPTT and Lecture 8"
+      },
+      "complexity": {
+        "hidden_layers": [
+          64,
+          64
+        ],
+        "params_deploy": 5317,
+        "dense_synapses": 5184,
+        "neuron_updates_per_step": 133,
+        "beta": 0.9,
+        "beta_out": 1.0,
+        "threshold": 0.3,
+        "reset": "subtract",
+        "readout": "spike_count",
+        "readout_threshold": 1.0
+      },
+      "validation_metrics_float": {
+        "accuracy": 0.7589089309282886,
+        "macro_f1": 0.7073621331653306,
+        "per_class": {
+          "circle": {
+            "precision": 0.8311965811965812,
+            "recall": 0.7811244979919679,
+            "f1": 0.8053830227743272,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9854280510018215,
+            "recall": 1.0,
+            "f1": 0.9926605504587156,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7370892018779343,
+            "recall": 0.734789391575663,
+            "f1": 0.7359375,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.3,
+            "recall": 0.5827338129496403,
+            "f1": 0.3960880195599022,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.7002881844380403,
+            "recall": 0.5352422907488987,
+            "f1": 0.6067415730337079,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            389,
+            2,
+            45,
+            34,
+            28
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            34,
+            6,
+            471,
+            67,
+            63
+          ],
+          [
+            34,
+            0,
+            11,
+            81,
+            13
+          ],
+          [
+            11,
+            0,
+            112,
+            88,
+            243
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_metrics_fixed": {
+        "accuracy": 0.7540695116586009,
+        "macro_f1": 0.7055421124284799,
+        "per_class": {
+          "circle": {
+            "precision": 0.865909090909091,
+            "recall": 0.7650602409638554,
+            "f1": 0.8123667377398721,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.9872262773722628,
+            "recall": 1.0,
+            "f1": 0.9935720844811754,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7615658362989324,
+            "recall": 0.6677067082683308,
+            "f1": 0.7115544472152951,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.296875,
+            "recall": 0.5467625899280576,
+            "f1": 0.3848101265822785,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6167023554603854,
+            "recall": 0.6343612334801763,
+            "f1": 0.6254071661237784,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            2,
+            39,
+            32,
+            44
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            5,
+            428,
+            71,
+            113
+          ],
+          [
+            30,
+            0,
+            11,
+            76,
+            22
+          ],
+          [
+            5,
+            0,
+            84,
+            77,
+            288
+          ]
+        ],
+        "n": 2273
+      },
+      "validation_float_fixed_agreement": 0.9146502419709635,
+      "validation_activity": {
+        "n_windows": 2273,
+        "time_steps": 50,
+        "input_channels": 12,
+        "input_spikes_total": 350549,
+        "input_spike_rate": 0.25703842205601996,
+        "input_sparse_fraction": 0.74296157794398,
+        "mean_spikes_per_window": 154.22305323361198,
+        "std_spikes_per_window": 92.22526867004993,
+        "pos_fraction_of_spikes": 0.5006546873618238,
+        "per_axis_positive_mean": [
+          0.28063352397712277,
+          0.3085525736911571,
+          0.21237131544214694,
+          0.2497228332600088,
+          0.2093796744390673,
+          0.28358996920369556
+        ],
+        "per_axis_negative_mean": [
+          0.24823581170259568,
+          0.3181786185657721,
+          0.23647162340519137,
+          0.2553893532776067,
+          0.20840299164100307,
+          0.273532776066872
+        ],
+        "hidden1_firing_rate": 0.13428783545974482,
+        "hidden2_firing_rate": 0.11446780136383634,
+        "hidden1_sparse_fraction": 0.8657121658325195,
+        "hidden2_sparse_fraction": 0.8855322003364563,
+        "hidden1_total_spikes": 976756,
+        "hidden2_total_spikes": 832593,
+        "synaptic_events_total": 89110485,
+        "synaptic_events_per_window": 39203.908930928286,
+        "dense_synapses": 5184,
+        "neuron_updates_per_window": 6650
+      },
+      "training_source": {
+        "checkpoint": "ml/results/models/snn/iir/model.pt",
+        "checkpoint_sha256": "463b64ba8536d66384912e6a35e651dee90da1915a9f9add93d151e3e4032136",
+        "train_args": {
+          "optimizer": "AdamW",
+          "epochs": 150,
+          "patience": 40,
+          "batch": 64,
+          "lr": 0.003,
+          "weight_decay": 0.01,
+          "class_weight": "weighted",
+          "grad_clip": 5.0,
+          "augment": true,
+          "augment_prob": 0.5,
+          "encoder": "delta",
+          "block": 3,
+          "theta": 0.05,
+          "selection_metric": "validation macro-F1",
+          "quantization": "lecture8_scale128_int16_int32_shift7"
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "ml/weights/cnn/raw.npz",
+      "role": "cnn_weights",
+      "bytes": 7011,
+      "sha256": "a295547390848fb7c7a328a4596958abfd27c767e31948fb211a934c08b8433d"
+    },
+    {
+      "path": "ml/weights/cnn/raw.json",
+      "role": "cnn_metadata",
+      "bytes": 4099,
+      "sha256": "c07d2c1cbd0c2f6c0cdc4ae601991ffac9265c3b7e27f0bdc466dd782f84394b"
+    },
+    {
+      "path": "ml/weights/golden/cnn_raw.npz",
+      "role": "golden_vectors",
+      "bytes": 62445,
+      "sha256": "6a66af8534f7089b5c1a947b838398d4751d3e249c209e7b52738ee7a5b02320"
+    },
+    {
+      "path": "ml/weights/cnn/fir.npz",
+      "role": "cnn_weights",
+      "bytes": 7002,
+      "sha256": "01722f117a60004247549379ac52d00b619a770f1dfdba2df61b6655ab94a54a"
+    },
+    {
+      "path": "ml/weights/cnn/fir.json",
+      "role": "cnn_metadata",
+      "bytes": 4100,
+      "sha256": "23f3065615f416f2b69f54c4a2dff58982a6787fa367030f177640edcc7e1814"
+    },
+    {
+      "path": "ml/weights/golden/cnn_fir.npz",
+      "role": "golden_vectors",
+      "bytes": 61867,
+      "sha256": "7c7e1f09dc1a37780f45cccb203f1ef029694296e6d152949c595b4148af2c76"
+    },
+    {
+      "path": "ml/weights/cnn/iir.npz",
+      "role": "cnn_weights",
+      "bytes": 7075,
+      "sha256": "3f99445187f35676bdffe0782675565cd870f4b0422444f13a55ec16ecd7a50a"
+    },
+    {
+      "path": "ml/weights/cnn/iir.json",
+      "role": "cnn_metadata",
+      "bytes": 4099,
+      "sha256": "8c014de848cef2f8356d11a6a176e22027553ebbc67ece97e714d83ed744e9ed"
+    },
+    {
+      "path": "ml/weights/golden/cnn_iir.npz",
+      "role": "golden_vectors",
+      "bytes": 62539,
+      "sha256": "e25e6afef8e1394ecec11601ca9a54d8ad601d0aefe13486b91fc12e52a6190e"
+    },
+    {
+      "path": "ml/weights/snn/raw.npz",
+      "role": "snn_weights",
+      "bytes": 7913,
+      "sha256": "0ebf5b0bc86080b0150c695d9ef94988782e8d606cc039ef989b956bae612796"
+    },
+    {
+      "path": "ml/weights/snn/raw.json",
+      "role": "snn_metadata",
+      "bytes": 5705,
+      "sha256": "4f228c710ea5db6418f2afeb9f9527fc497d8d5f2b30d70a905851531c2bb825"
+    },
+    {
+      "path": "ml/weights/golden/snn_raw.npz",
+      "role": "golden_vectors",
+      "bytes": 60212,
+      "sha256": "80b1f00070975f0f39736bb81779b2946c9972fe5c8e93fb8f99b8c6eb03e744"
+    },
+    {
+      "path": "ml/weights/snn/fir.npz",
+      "role": "snn_weights",
+      "bytes": 7864,
+      "sha256": "bfd6ccd5dfb73e563dbc4d6f7e9b260dc2361b8c1e8312bb9922674d5280567b"
+    },
+    {
+      "path": "ml/weights/snn/fir.json",
+      "role": "snn_metadata",
+      "bytes": 5701,
+      "sha256": "1b4489ce15aeb98f5aa1dc5cc1d6e0871979d5e80ed492ecac9a1cd20f6306bc"
+    },
+    {
+      "path": "ml/weights/golden/snn_fir.npz",
+      "role": "golden_vectors",
+      "bytes": 59587,
+      "sha256": "21155d6c03ed2ea28c4cbfadb0696dc626780cee76888d27c25d22e0fd1bc9f1"
+    },
+    {
+      "path": "ml/weights/snn/iir.npz",
+      "role": "snn_weights",
+      "bytes": 7894,
+      "sha256": "0b809e500edd77074b033ff2283b3236dec242b88a7fa6cc68dc4231f78a6598"
+    },
+    {
+      "path": "ml/weights/snn/iir.json",
+      "role": "snn_metadata",
+      "bytes": 5702,
+      "sha256": "a52aaf33e2bbe30ecdf258ab4517927f5ad296bdba3565fab238f5b415ee9db7"
+    },
+    {
+      "path": "ml/weights/golden/snn_iir.npz",
+      "role": "golden_vectors",
+      "bytes": 60076,
+      "sha256": "dc0840ed6e3fa9b819f2622c04e642012066a3c54e75b772e5ffb55a4928a72f"
+    }
+  ]
+}

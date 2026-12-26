@@ -1,0 +1,36 @@
+launch gesture_cnn_raw_live (full)
+launch gesture_cnn_fir_live (full)
+launch gesture_cnn_fir_replay (full)
+launch gesture_cnn_iir_live (full)
+launch gesture_cnn_iir_replay (full)
+launch gesture_snn_raw_live (full)
+launch gesture_snn_raw_replay (full)
+launch gesture_snn_fir_live (full)
+launch gesture_snn_fir_replay (full)
+launch gesture_snn_iir_live (full)
+launch gesture_snn_iir_replay (full)
+gesture_cnn_raw_live: PASS
+gesture_cnn_fir_live: PASS
+gesture_cnn_fir_replay: PASS
+gesture_cnn_iir_live: PASS
+gesture_cnn_iir_replay: PASS
+gesture_snn_raw_live: PASS
+gesture_snn_raw_replay: PASS
+gesture_snn_fir_live: PASS
+gesture_snn_fir_replay: PASS
+gesture_snn_iir_live: PASS
+gesture_snn_iir_replay: PASS
+
+Wrote results/vivado/phase3_vivado_summary.json and .md
+gesture_cnn_raw_live           PASS
+gesture_cnn_fir_live           PASS
+gesture_cnn_fir_replay         PASS
+gesture_cnn_iir_live           PASS
+gesture_cnn_iir_replay         PASS
+gesture_snn_raw_live           PASS
+gesture_snn_raw_replay         PASS
+gesture_snn_fir_live           PASS
+gesture_snn_fir_replay         PASS
+gesture_snn_iir_live           PASS
+gesture_snn_iir_replay         PASS
+EXIT=0

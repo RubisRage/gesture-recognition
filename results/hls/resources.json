@@ -1,0 +1,1335 @@
+{
+  "schema": "hls-resources-v1",
+  "generated_at": "2026-12-24T17:42:34+00:00",
+  "protocol": "v1.1",
+  "device": {
+    "part": "xc7z020clg400-1",
+    "lut": 53200,
+    "ff": 106400,
+    "bram_tiles": 140,
+    "ramb18": 280,
+    "dsp": 220
+  },
+  "clock_ns": 10.0,
+  "clock_mhz": 100.0,
+  "notes": {
+    "bram_pnr_summary": "HLS P&R 'BRAM' summary counts RAMB18-equivalent units (RAMB36 x 2 + RAMB18).",
+    "bram_utilization": "Vivado routed utilization 'Block RAM Tile' is in RAMB36 tiles (device has 140 tiles / 280 RAMB18).",
+    "latency_compile": "HLS csynth static latency report (cycles and ns); worst-case bound including control/drain loops.",
+    "latency_cosim": "Measured C/RTL co-simulation Verilog latency from hls_cosim.rpt / lat.rpt; us at 100 MHz = cycles / 100.",
+    "timing": "WNS/TNS/WHS/THS/TPWS from Vivado routed timing report (100 MHz target, 10 ns period, 27% synthesis uncertainty)."
+  },
+  "builds": {
+    "iir_filter": {
+      "kind": "filter",
+      "model": "iir",
+      "condition": null,
+      "top": "iir_filter",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/iir_filter/build_syn/iir_filter.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 6197,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 6196,
+          "latency_ns": 61960,
+          "slack_ns": 0.15,
+          "bram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "dsp": {
+            "raw": "78 (35%)",
+            "count": 78,
+            "percent": 35.0
+          },
+          "ff": {
+            "raw": "6193 (5%)",
+            "count": 6193,
+            "percent": 5.0
+          },
+          "lut": {
+            "raw": "5248 (9%)",
+            "count": 5248,
+            "percent": 9.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ iir_filter                             |     -|              -|         -|     6197|     -|        no|     6196|  6.196e+04|  0.15|     -|  78 (35%)|  6193 (5%)|  5248 (9%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 139.82,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 2137,
+            "ff": 3617,
+            "dsp": 84,
+            "bram": 0,
+            "uram": 0,
+            "srl": 0
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 8.341,
+            "post_route_ns": 9.392
+          },
+          "worst_path_slack_ns": 0.608
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 0.608286,
+          "whs_ns": 0.097518,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 0.608,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 14015,
+          "whs_ns": 0.098,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 14015,
+          "wpws_ns": 4.5,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 3701,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 2137,
+            "available": 53200,
+            "util_percent": 4.02
+          },
+          "lut_as_memory": {
+            "used": 0,
+            "available": 17400,
+            "util_percent": 0.0
+          },
+          "slice_registers": {
+            "used": 3617,
+            "available": 106400,
+            "util_percent": 3.4
+          },
+          "lut_as_shift_register": {
+            "used": 0,
+            "available": null,
+            "util_percent": null
+          },
+          "block_ram_tile": {
+            "used": 0,
+            "available": 140,
+            "util_percent": 0.0
+          },
+          "ramb36": {
+            "used": 0,
+            "available": 140,
+            "util_percent": 0.0
+          },
+          "ramb18": {
+            "used": 0,
+            "available": 280,
+            "util_percent": 0.0
+          },
+          "dsp": {
+            "used": 84,
+            "available": 220,
+            "util_percent": 38.18
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 6196,
+            "ns": 61960,
+            "us_at_100mhz": 61.96,
+            "interval_cycles": 6197
+          },
+          "cosim": {
+            "min_cycles": 16,
+            "avg_cycles": 30,
+            "max_cycles": 32,
+            "interval_min_cycles": 17,
+            "interval_avg_cycles": 31,
+            "interval_max_cycles": 33,
+            "min_us_at_100mhz": 0.16,
+            "avg_us_at_100mhz": 0.3,
+            "max_us_at_100mhz": 0.32
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": false,
+        "csim_golden": {
+          "values": 3780,
+          "mismatches": 0,
+          "framing_errors": 0
+        },
+        "cosim_golden": {
+          "values": 3780,
+          "mismatches": 0,
+          "framing_errors": 0
+        }
+      }
+    },
+    "cnn_accel_raw": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "raw",
+      "top": "cnn_accel_raw",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/cnn_accel/build_raw/cnn_accel_raw.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 200505,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 200504,
+          "latency_ns": 2005000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "66 (23%)",
+            "count": 66,
+            "percent": 23.0
+          },
+          "dsp": {
+            "raw": "74 (33%)",
+            "count": 74,
+            "percent": 33.0
+          },
+          "ff": {
+            "raw": "16904 (15%)",
+            "count": 16904,
+            "percent": 15.0
+          },
+          "lut": {
+            "raw": "13341 (25%)",
+            "count": 13341,
+            "percent": 25.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ cnn_accel_raw                                              |     -|              -|         -|   200505|     -|        no|   200504|  2.005e+06|  0.00|  66 (23%)|  74 (33%)|  16904 (15%)|  13341 (25%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 4803,
+            "ff": 4229,
+            "dsp": 82,
+            "bram": 65,
+            "uram": 0,
+            "srl": 165
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 6.986,
+            "post_route_ns": 8.497
+          },
+          "worst_path_slack_ns": 1.503
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.50293,
+          "whs_ns": 0.090721,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.503,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 12310,
+          "whs_ns": 0.091,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 12310,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 4844,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 4803,
+            "available": 53200,
+            "util_percent": 9.03
+          },
+          "lut_as_memory": {
+            "used": 257,
+            "available": 17400,
+            "util_percent": 1.48
+          },
+          "lut_as_shift_register": {
+            "used": 165,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 4229,
+            "available": 106400,
+            "util_percent": 3.97
+          },
+          "block_ram_tile": {
+            "used": 32.5,
+            "available": 140,
+            "util_percent": 23.21
+          },
+          "ramb36": {
+            "used": 15,
+            "available": 140,
+            "util_percent": 10.71
+          },
+          "ramb18": {
+            "used": 35,
+            "available": 280,
+            "util_percent": 12.5
+          },
+          "dsp": {
+            "used": 82,
+            "available": 220,
+            "util_percent": 37.27
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 200504,
+            "ns": 2005000,
+            "us_at_100mhz": 2005.04,
+            "interval_cycles": 200505
+          },
+          "cosim": {
+            "min_cycles": 195695,
+            "avg_cycles": 195695,
+            "max_cycles": 195695,
+            "interval_min_cycles": 195718,
+            "interval_avg_cycles": 195718,
+            "interval_max_cycles": 195718,
+            "min_us_at_100mhz": 1956.95,
+            "avg_us_at_100mhz": 1956.95,
+            "max_us_at_100mhz": 1956.95
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        }
+      }
+    },
+    "cnn_accel_fir": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "fir",
+      "top": "cnn_accel_fir",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/cnn_accel/build_fir/cnn_accel_fir.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 200505,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 200504,
+          "latency_ns": 2005000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "66 (23%)",
+            "count": 66,
+            "percent": 23.0
+          },
+          "dsp": {
+            "raw": "74 (33%)",
+            "count": 74,
+            "percent": 33.0
+          },
+          "ff": {
+            "raw": "16987 (15%)",
+            "count": 16987,
+            "percent": 15.0
+          },
+          "lut": {
+            "raw": "13347 (25%)",
+            "count": 13347,
+            "percent": 25.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ cnn_accel_fir                                              |     -|              -|         -|   200505|     -|        no|   200504|  2.005e+06|  0.00|  66 (23%)|  74 (33%)|  16987 (15%)|  13347 (25%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 4812,
+            "ff": 4229,
+            "dsp": 82,
+            "bram": 65,
+            "uram": 0,
+            "srl": 165
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 6.986,
+            "post_route_ns": 8.953
+          },
+          "worst_path_slack_ns": 1.047
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.047378,
+          "whs_ns": 0.071227,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.047,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 12309,
+          "whs_ns": 0.071,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 12309,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 4844,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 4812,
+            "available": 53200,
+            "util_percent": 9.05
+          },
+          "lut_as_memory": {
+            "used": 257,
+            "available": 17400,
+            "util_percent": 1.48
+          },
+          "lut_as_shift_register": {
+            "used": 165,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 4229,
+            "available": 106400,
+            "util_percent": 3.97
+          },
+          "block_ram_tile": {
+            "used": 32.5,
+            "available": 140,
+            "util_percent": 23.21
+          },
+          "ramb36": {
+            "used": 15,
+            "available": 140,
+            "util_percent": 10.71
+          },
+          "ramb18": {
+            "used": 35,
+            "available": 280,
+            "util_percent": 12.5
+          },
+          "dsp": {
+            "used": 82,
+            "available": 220,
+            "util_percent": 37.27
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 200504,
+            "ns": 2005000,
+            "us_at_100mhz": 2005.04,
+            "interval_cycles": 200505
+          },
+          "cosim": {
+            "min_cycles": 195695,
+            "avg_cycles": 195695,
+            "max_cycles": 195695,
+            "interval_min_cycles": 195718,
+            "interval_avg_cycles": 195718,
+            "interval_max_cycles": 195718,
+            "min_us_at_100mhz": 1956.95,
+            "avg_us_at_100mhz": 1956.95,
+            "max_us_at_100mhz": 1956.95
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        }
+      }
+    },
+    "cnn_accel_iir": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "iir",
+      "top": "cnn_accel_iir",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/cnn_accel/build_iir/cnn_accel_iir.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 200505,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 200504,
+          "latency_ns": 2005000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "66 (23%)",
+            "count": 66,
+            "percent": 23.0
+          },
+          "dsp": {
+            "raw": "74 (33%)",
+            "count": 74,
+            "percent": 33.0
+          },
+          "ff": {
+            "raw": "16727 (15%)",
+            "count": 16727,
+            "percent": 15.0
+          },
+          "lut": {
+            "raw": "13252 (24%)",
+            "count": 13252,
+            "percent": 24.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ cnn_accel_iir                                              |     -|              -|         -|   200505|     -|        no|   200504|  2.005e+06|  0.00|  66 (23%)|  74 (33%)|  16727 (15%)|  13252 (24%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 4716,
+            "ff": 4185,
+            "dsp": 82,
+            "bram": 65,
+            "uram": 0,
+            "srl": 166
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 6.986,
+            "post_route_ns": 8.446
+          },
+          "worst_path_slack_ns": 1.554
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.554277,
+          "whs_ns": 0.105708,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.554,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 12254,
+          "whs_ns": 0.106,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 12254,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 4801,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 4716,
+            "available": 53200,
+            "util_percent": 8.86
+          },
+          "lut_as_memory": {
+            "used": 258,
+            "available": 17400,
+            "util_percent": 1.48
+          },
+          "lut_as_shift_register": {
+            "used": 166,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 4185,
+            "available": 106400,
+            "util_percent": 3.93
+          },
+          "block_ram_tile": {
+            "used": 32.5,
+            "available": 140,
+            "util_percent": 23.21
+          },
+          "ramb36": {
+            "used": 15,
+            "available": 140,
+            "util_percent": 10.71
+          },
+          "ramb18": {
+            "used": 35,
+            "available": 280,
+            "util_percent": 12.5
+          },
+          "dsp": {
+            "used": 82,
+            "available": 220,
+            "util_percent": 37.27
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 200504,
+            "ns": 2005000,
+            "us_at_100mhz": 2005.04,
+            "interval_cycles": 200505
+          },
+          "cosim": {
+            "min_cycles": 195695,
+            "avg_cycles": 195695,
+            "max_cycles": 195695,
+            "interval_min_cycles": 195718,
+            "interval_avg_cycles": 195718,
+            "interval_max_cycles": 195718,
+            "min_us_at_100mhz": 1956.95,
+            "avg_us_at_100mhz": 1956.95,
+            "max_us_at_100mhz": 1956.95
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        }
+      }
+    },
+    "snn_accel_raw": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "raw",
+      "top": "snn_accel_raw",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/snn_accel/build_raw/snn_accel_raw.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 263387,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 263386,
+          "latency_ns": 2634000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "24 (8%)",
+            "count": 24,
+            "percent": 8.0
+          },
+          "dsp": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "ff": {
+            "raw": "4209 (3%)",
+            "count": 4209,
+            "percent": 3.0
+          },
+          "lut": {
+            "raw": "6792 (12%)",
+            "count": 6792,
+            "percent": 12.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ snn_accel_raw                                                 |     -|              -|         -|   263387|     -|        no|   263386|  2.634e+06|  0.00|  24 (8%)|   -|  4209 (3%)|  6792 (12%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 2574,
+            "ff": 2748,
+            "dsp": 1,
+            "bram": 24,
+            "uram": 0,
+            "srl": 58
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 7.505,
+            "post_route_ns": 8.324
+          },
+          "worst_path_slack_ns": 1.676
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.676318,
+          "whs_ns": 0.097518,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.676,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 7738,
+          "whs_ns": 0.098,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 7738,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 3172,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 2574,
+            "available": 53200,
+            "util_percent": 4.84
+          },
+          "lut_as_memory": {
+            "used": 254,
+            "available": 17400,
+            "util_percent": 1.46
+          },
+          "lut_as_shift_register": {
+            "used": 58,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 2748,
+            "available": 106400,
+            "util_percent": 2.58
+          },
+          "block_ram_tile": {
+            "used": 12,
+            "available": 140,
+            "util_percent": 8.57
+          },
+          "ramb36": {
+            "used": 1,
+            "available": 140,
+            "util_percent": 0.71
+          },
+          "ramb18": {
+            "used": 22,
+            "available": 280,
+            "util_percent": 7.86
+          },
+          "dsp": {
+            "used": 1,
+            "available": 220,
+            "util_percent": 0.45
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 263386,
+            "ns": 2634000,
+            "us_at_100mhz": 2633.86,
+            "interval_cycles": 263387
+          },
+          "cosim": {
+            "min_cycles": 262685,
+            "avg_cycles": 262685,
+            "max_cycles": 262685,
+            "interval_min_cycles": 262801,
+            "interval_avg_cycles": 262801,
+            "interval_max_cycles": 262801,
+            "min_us_at_100mhz": 2626.85,
+            "avg_us_at_100mhz": 2626.85,
+            "max_us_at_100mhz": 2626.85
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        }
+      }
+    },
+    "snn_accel_fir": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "fir",
+      "top": "snn_accel_fir",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/snn_accel/build_fir/snn_accel_fir.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 263387,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 263386,
+          "latency_ns": 2634000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "24 (8%)",
+            "count": 24,
+            "percent": 8.0
+          },
+          "dsp": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "ff": {
+            "raw": "4206 (3%)",
+            "count": 4206,
+            "percent": 3.0
+          },
+          "lut": {
+            "raw": "6792 (12%)",
+            "count": 6792,
+            "percent": 12.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ snn_accel_fir                                                 |     -|              -|         -|   263387|     -|        no|   263386|  2.634e+06|  0.00|  24 (8%)|   -|  4206 (3%)|  6792 (12%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 2572,
+            "ff": 2748,
+            "dsp": 1,
+            "bram": 24,
+            "uram": 0,
+            "srl": 58
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 7.505,
+            "post_route_ns": 8.103
+          },
+          "worst_path_slack_ns": 1.897
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.896779,
+          "whs_ns": 0.070468,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.897,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 7738,
+          "whs_ns": 0.07,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 7738,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 3172,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 2572,
+            "available": 53200,
+            "util_percent": 4.83
+          },
+          "lut_as_memory": {
+            "used": 254,
+            "available": 17400,
+            "util_percent": 1.46
+          },
+          "lut_as_shift_register": {
+            "used": 58,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 2748,
+            "available": 106400,
+            "util_percent": 2.58
+          },
+          "block_ram_tile": {
+            "used": 12,
+            "available": 140,
+            "util_percent": 8.57
+          },
+          "ramb36": {
+            "used": 1,
+            "available": 140,
+            "util_percent": 0.71
+          },
+          "ramb18": {
+            "used": 22,
+            "available": 280,
+            "util_percent": 7.86
+          },
+          "dsp": {
+            "used": 1,
+            "available": 220,
+            "util_percent": 0.45
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 263386,
+            "ns": 2634000,
+            "us_at_100mhz": 2633.86,
+            "interval_cycles": 263387
+          },
+          "cosim": {
+            "min_cycles": 262685,
+            "avg_cycles": 262685,
+            "max_cycles": 262685,
+            "interval_min_cycles": 262801,
+            "interval_avg_cycles": 262801,
+            "interval_max_cycles": 262801,
+            "min_us_at_100mhz": 2626.85,
+            "avg_us_at_100mhz": 2626.85,
+            "max_us_at_100mhz": 2626.85
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        }
+      }
+    },
+    "snn_accel_iir": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "iir",
+      "top": "snn_accel_iir",
+      "device": "xc7z020clg400-1",
+      "clock_period_ns": 10.0,
+      "clock_mhz": 100.0,
+      "ip_package": "hardware/hls/snn_accel/build_iir/snn_accel_iir.zip",
+      "compile": {
+        "present": true,
+        "summary": {
+          "issue_type": "-",
+          "violation_type": "-",
+          "iteration_latency": null,
+          "interval_cycles": 263387,
+          "trip_count": null,
+          "pipelined": "no",
+          "latency_cycles": 263386,
+          "latency_ns": 2634000,
+          "slack_ns": 0,
+          "bram": {
+            "raw": "24 (8%)",
+            "count": 24,
+            "percent": 8.0
+          },
+          "dsp": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "ff": {
+            "raw": "4207 (3%)",
+            "count": 4207,
+            "percent": 3.0
+          },
+          "lut": {
+            "raw": "6791 (12%)",
+            "count": 6791,
+            "percent": 12.0
+          },
+          "uram": {
+            "raw": "-",
+            "count": 0,
+            "percent": null
+          },
+          "raw_row": "|+ snn_accel_iir                                                 |     -|              -|         -|   263387|     -|        no|   263386|  2.634e+06|  0.00|  24 (8%)|   -|  4207 (3%)|  6791 (12%)|    -|"
+        },
+        "violating_rows": [],
+        "estimated_fmax_mhz": 136.99,
+        "errors": []
+      },
+      "implementation": {
+        "syn_report_present": true,
+        "pnr": {
+          "present": true,
+          "resources": {
+            "lut": 2571,
+            "ff": 2745,
+            "dsp": 1,
+            "bram": 24,
+            "uram": 0,
+            "srl": 58
+          },
+          "timing_met": true,
+          "timing": {
+            "target_ns": 10.0,
+            "post_synthesis_ns": 7.505,
+            "post_route_ns": 8.705
+          },
+          "worst_path_slack_ns": 1.295
+        },
+        "impl_log": {
+          "present": true,
+          "wns_ns": 1.295142,
+          "whs_ns": 0.071227,
+          "tpws_ns": 0.0,
+          "unrouted_nets": 0,
+          "timing_met": true
+        },
+        "timing_routed": {
+          "present": true,
+          "wns_ns": 1.295,
+          "tns_ns": 0.0,
+          "tns_failing_endpoints": 0,
+          "tns_total_endpoints": 7733,
+          "whs_ns": 0.071,
+          "ths_ns": 0.0,
+          "ths_failing_endpoints": 0,
+          "ths_total_endpoints": 7733,
+          "wpws_ns": 3.75,
+          "tpws_ns": 0.0,
+          "tpws_failing_endpoints": 0,
+          "tpws_total_endpoints": 3169,
+          "timing_constraints_met": true,
+          "clock_period_ns": 10.0,
+          "clock_frequency_mhz": 100.0
+        },
+        "utilization_routed": {
+          "present": true,
+          "slice_luts": {
+            "used": 2571,
+            "available": 53200,
+            "util_percent": 4.83
+          },
+          "lut_as_memory": {
+            "used": 254,
+            "available": 17400,
+            "util_percent": 1.46
+          },
+          "lut_as_shift_register": {
+            "used": 58,
+            "available": null,
+            "util_percent": null
+          },
+          "slice_registers": {
+            "used": 2745,
+            "available": 106400,
+            "util_percent": 2.58
+          },
+          "block_ram_tile": {
+            "used": 12,
+            "available": 140,
+            "util_percent": 8.57
+          },
+          "ramb36": {
+            "used": 1,
+            "available": 140,
+            "util_percent": 0.71
+          },
+          "ramb18": {
+            "used": 22,
+            "available": 280,
+            "util_percent": 7.86
+          },
+          "dsp": {
+            "used": 1,
+            "available": 220,
+            "util_percent": 0.45
+          }
+        },
+        "latency": {
+          "compile": {
+            "cycles": 263386,
+            "ns": 2634000,
+            "us_at_100mhz": 2633.86,
+            "interval_cycles": 263387
+          },
+          "cosim": {
+            "min_cycles": 262685,
+            "avg_cycles": 262685,
+            "max_cycles": 262685,
+            "interval_min_cycles": 262801,
+            "interval_avg_cycles": 262801,
+            "interval_max_cycles": 262801,
+            "min_us_at_100mhz": 2626.85,
+            "avg_us_at_100mhz": 2626.85,
+            "max_us_at_100mhz": 2626.85
+          }
+        }
+      },
+      "verification": {
+        "csim_pass": true,
+        "cosim_pass": true,
+        "cosim_quick": true,
+        "csim_golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "cosim_golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "phase4-accounting-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T01:48:18+00:00",
+  "variant": {
+    "project": "gesture_snn_raw_live",
+    "model": "snn",
+    "filter": "raw",
+    "source": "live",
+    "variant_id": 1196621825,
+    "expected_variant_id_hex": "0x47530001"
+  },
+  "provenance": {
+    "project": "gesture_snn_raw_live",
+    "bitstream": {
+      "path": "results/vivado/gesture_snn_raw_live/gesture_snn_raw_live.bit",
+      "sha256": "774a83097de227e3b698371723a9b6a2f3f1cb788b62ea0cf29c801f9e536a14"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_snn_raw_live.elf",
+      "sha256": "e12a187cc668320d9b71fed40860e653b8dd6e8e5a915088c8cdc45bd7fd49b4"
+    },
+    "variant_id": 1196621825,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244",
+      "host/phase4_live.py": "be348c20bc4ecda8dcf0ba40f5f81b5c00c15e9086d0696ec1ac01670e05e801",
+      "host/phase4_accounting.py": "c2f8d7f3437a773aaf31c321bf6690b159f1dc339c70ce012c4ce04813e654f0"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621825,
+    "model": 1,
+    "filter": 0,
+    "source": 0,
+    "window": 150,
+    "hop": 25,
+    "input_f": 7,
+    "has_ring1": 0,
+    "has_filter": 0,
+    "has_live": 1,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_snn_raw_live"
+  },
+  "run": {
+    "mode": "unread_overwrite",
+    "repeat": 3,
+    "flags": 0,
+    "duration_ms": 10500,
+    "note": "intentional unread overwrite / 1024-sample retention (live)"
+  },
+  "scenario": "unread_overwrite",
+  "setup": {
+    "datapath_reset_warm": 0,
+    "ctrl": 1,
+    "acquisition_ms": 10500,
+    "elapsed_s": 10.615472468998632,
+    "note": "unread acquisition with the ring reader off: writes wrap ring0 (and ring1 on filtered builds); the oldest slots are overwritten, the last 1024 samples stay contiguous and readable"
+  },
+  "counters_before": {
+    "variant_id": 1196621825,
+    "ctrl": 0,
+    "status": 16,
+    "status_bits": {
+      "src_ready": false,
+      "filter_busy": false,
+      "filter_warm_done": false,
+      "framing_error": false,
+      "live_fifo_empty": true,
+      "live_overflow": false,
+      "live_cfg_done": false,
+      "live_timeout": false,
+      "ring_stall": false,
+      "mbox_ready": false,
+      "mbox_overflow": false,
+      "live_busy": false
+    },
+    "src_count": 111,
+    "src_drop_count": 0,
+    "filter_busy_cycles": 0,
+    "filter_last_latency": 0,
+    "filter_out_count": 0,
+    "filter_err_count": 0,
+    "ring0_write_count": 111,
+    "ring1_write_count": 0,
+    "ring0_wrap_count": 0,
+    "ring1_wrap_count": 0,
+    "debug_cfg": 0
+  },
+  "counters_after": {
+    "variant_id": 1196621825,
+    "ctrl": 0,
+    "status": 16,
+    "status_bits": {
+      "src_ready": false,
+      "filter_busy": false,
+      "filter_warm_done": false,
+      "framing_error": false,
+      "live_fifo_empty": true,
+      "live_overflow": false,
+      "live_cfg_done": false,
+      "live_timeout": false,
+      "ring_stall": false,
+      "mbox_ready": false,
+      "mbox_overflow": false,
+      "live_busy": false
+    },
+    "src_count": 1089,
+    "src_drop_count": 0,
+    "filter_busy_cycles": 0,
+    "filter_last_latency": 0,
+    "filter_out_count": 0,
+    "filter_err_count": 0,
+    "ring0_write_count": 1089,
+    "ring1_write_count": 0,
+    "ring0_wrap_count": 1,
+    "ring1_wrap_count": 0,
+    "debug_cfg": 0
+  },
+  "evidence": {
+    "stopped": {
+      "variant_id": 1196621825,
+      "ctrl": 0,
+      "status": 16,
+      "status_bits": {
+        "src_ready": false,
+        "filter_busy": false,
+        "filter_warm_done": false,
+        "framing_error": false,
+        "live_fifo_empty": true,
+        "live_overflow": false,
+        "live_cfg_done": false,
+        "live_timeout": false,
+        "ring_stall": false,
+        "mbox_ready": false,
+        "mbox_overflow": false,
+        "live_busy": false
+      },
+      "src_count": 1089,
+      "src_drop_count": 0,
+      "filter_busy_cycles": 0,
+      "filter_last_latency": 0,
+      "filter_out_count": 0,
+      "filter_err_count": 0,
+      "ring0_write_count": 1089,
+      "ring1_write_count": 0,
+      "ring0_wrap_count": 1,
+      "ring1_wrap_count": 0,
+      "debug_cfg": 0
+    },
+    "src_count": 1089,
+    "ring0_write_count": 1089,
+    "expected_wrap": 1,
+    "old_slots_valid_ring0": 0,
+    "old_slots_valid_ring1": null,
+    "expected_old_slots_valid": 0,
+    "retained_start": 65,
+    "retained_count": 1024,
+    "retained_valid_ring0": 1024,
+    "retained_valid_ring1": null,
+    "first_retained_seq": 65,
+    "last_retained_seq": 1088,
+    "raw_channel_means": [
+      -8.1611328125,
+      11.1923828125,
+      -52.4775390625,
+      -101.2734375,
+      -467.3115234375,
+      -8199.427734375
+    ],
+    "filter_retained_check": {
+      "applicable": false,
+      "note": "not applicable (raw build)"
+    },
+    "direct_pred_on_retained_window": {
+      "window_offset_in_retained": 100,
+      "pred": 1,
+      "logits": [
+        2,
+        25,
+        0,
+        13,
+        5
+      ]
+    }
+  },
+  "checks": {
+    "post_ctrl_zero": true,
+    "no_overflow_sticky": true,
+    "no_framing_error": true,
+    "src_count_eq_ring0_writes": true,
+    "src_drop_zero": true,
+    "samples_ge_1040": true,
+    "ring0_wrap_eq_expected": true,
+    "raw_filter_counts_zero": true,
+    "raw_ring1_zero": true,
+    "ring0_old_slots_overwritten": true,
+    "ring0_retained_count": true,
+    "ring0_retained_seqs_contiguous": true,
+    "sensor_gravity_on_az": true,
+    "sensor_gyro_small": true,
+    "direct_window_variant_id": true,
+    "direct_window_model": true,
+    "direct_window_matches_software": true,
+    "status_variant_id": true,
+    "status_ctrl_zero_after": true,
+    "status_ring_stall_clear_after": true,
+    "status_sticky_clear_after": true
+  },
+  "violations": [],
+  "violations_count": 0,
+  "failed_checks": [],
+  "host_wall_s": 11.129404138999234,
+  "ok": true
+}

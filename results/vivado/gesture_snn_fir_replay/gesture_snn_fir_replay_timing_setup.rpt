@@ -1,0 +1,1093 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Thu Dec 24 21:47:13 2026
+| Host         : yoga running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 10 -nworst 1 -file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_snn_fir_replay/gesture_snn_fir_replay_timing_setup.rpt
+| Design       : design_1_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.278ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.475ns  (logic 5.489ns (64.770%)  route 2.986ns (35.230%))
+  Logic Levels:           21  (CARRY4=17 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.640ns = ( 12.640 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.065 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.065    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1_n_3
+    SLICE_X44Y74         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.399 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.399    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_42
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.461    12.640    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[29]/C
+                         clock pessimism              0.129    12.769    <hidden>
+                         clock uncertainty           -0.154    12.615    <hidden>
+    SLICE_X44Y74         FDRE (Setup_fdre_C_D)        0.062    12.677    design_1_i/model_core/U0/v_6_reg_380_reg[29]
+  -------------------------------------------------------------------
+                         required time                         12.677    <hidden>
+                         arrival time                         -11.399    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.278    <hidden>
+
+Slack (MET) :             1.299ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.454ns  (logic 5.468ns (64.682%)  route 2.986ns (35.318%))
+  Logic Levels:           21  (CARRY4=17 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.640ns = ( 12.640 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.065 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.065    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1_n_3
+    SLICE_X44Y74         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.378 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.378    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_40
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.461    12.640    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[31]/C
+                         clock pessimism              0.129    12.769    <hidden>
+                         clock uncertainty           -0.154    12.615    <hidden>
+    SLICE_X44Y74         FDRE (Setup_fdre_C_D)        0.062    12.677    design_1_i/model_core/U0/v_6_reg_380_reg[31]
+  -------------------------------------------------------------------
+                         required time                         12.677    <hidden>
+                         arrival time                         -11.378    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.299    <hidden>
+
+Slack (MET) :             1.373ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.380ns  (logic 5.394ns (64.370%)  route 2.986ns (35.630%))
+  Logic Levels:           21  (CARRY4=17 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.640ns = ( 12.640 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.065 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.065    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1_n_3
+    SLICE_X44Y74         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    11.304 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1/O[2]
+                         net (fo=1, routed)           0.000    11.304    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_41
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.461    12.640    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[30]/C
+                         clock pessimism              0.129    12.769    <hidden>
+                         clock uncertainty           -0.154    12.615    <hidden>
+    SLICE_X44Y74         FDRE (Setup_fdre_C_D)        0.062    12.677    design_1_i/model_core/U0/v_6_reg_380_reg[30]
+  -------------------------------------------------------------------
+                         required time                         12.677    <hidden>
+                         arrival time                         -11.304    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.373    <hidden>
+
+Slack (MET) :             1.389ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.364ns  (logic 5.378ns (64.302%)  route 2.986ns (35.698%))
+  Logic Levels:           21  (CARRY4=17 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.640ns = ( 12.640 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.065 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.065    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1_n_3
+    SLICE_X44Y74         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    11.288 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1/O[0]
+                         net (fo=1, routed)           0.000    11.288    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_43
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.461    12.640    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y74         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[28]/C
+                         clock pessimism              0.129    12.769    <hidden>
+                         clock uncertainty           -0.154    12.615    <hidden>
+    SLICE_X44Y74         FDRE (Setup_fdre_C_D)        0.062    12.677    design_1_i/model_core/U0/v_6_reg_380_reg[28]
+  -------------------------------------------------------------------
+                         required time                         12.677    <hidden>
+                         arrival time                         -11.288    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.389    <hidden>
+
+Slack (MET) :             1.394ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.361ns  (logic 5.375ns (64.289%)  route 2.986ns (35.711%))
+  Logic Levels:           20  (CARRY4=16 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.153ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.642ns = ( 12.642 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.285 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.285    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_46
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.463    12.642    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[25]/C
+                         clock pessimism              0.129    12.771    <hidden>
+                         clock uncertainty           -0.154    12.617    <hidden>
+    SLICE_X44Y73         FDRE (Setup_fdre_C_D)        0.062    12.679    design_1_i/model_core/U0/v_6_reg_380_reg[25]
+  -------------------------------------------------------------------
+                         required time                         12.679    <hidden>
+                         arrival time                         -11.285    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.394    <hidden>
+
+Slack (MET) :             1.415ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.340ns  (logic 5.354ns (64.199%)  route 2.986ns (35.801%))
+  Logic Levels:           20  (CARRY4=16 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.153ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.642ns = ( 12.642 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.264 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.264    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_44
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.463    12.642    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[27]/C
+                         clock pessimism              0.129    12.771    <hidden>
+                         clock uncertainty           -0.154    12.617    <hidden>
+    SLICE_X44Y73         FDRE (Setup_fdre_C_D)        0.062    12.679    design_1_i/model_core/U0/v_6_reg_380_reg[27]
+  -------------------------------------------------------------------
+                         required time                         12.679    <hidden>
+                         arrival time                         -11.264    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.415    <hidden>
+
+Slack (MET) :             1.489ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.266ns  (logic 5.280ns (63.879%)  route 2.986ns (36.121%))
+  Logic Levels:           20  (CARRY4=16 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.153ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.642ns = ( 12.642 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    11.190 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/O[2]
+                         net (fo=1, routed)           0.000    11.190    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_45
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.463    12.642    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[26]/C
+                         clock pessimism              0.129    12.771    <hidden>
+                         clock uncertainty           -0.154    12.617    <hidden>
+    SLICE_X44Y73         FDRE (Setup_fdre_C_D)        0.062    12.679    design_1_i/model_core/U0/v_6_reg_380_reg[26]
+  -------------------------------------------------------------------
+                         required time                         12.679    <hidden>
+                         arrival time                         -11.190    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.489    <hidden>
+
+Slack (MET) :             1.505ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.250ns  (logic 5.264ns (63.809%)  route 2.986ns (36.191%))
+  Logic Levels:           20  (CARRY4=16 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.153ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.642ns = ( 12.642 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.951 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.951    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1_n_3
+    SLICE_X44Y73         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    11.174 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1/O[0]
+                         net (fo=1, routed)           0.000    11.174    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_47
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.463    12.642    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y73         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[24]/C
+                         clock pessimism              0.129    12.771    <hidden>
+                         clock uncertainty           -0.154    12.617    <hidden>
+    SLICE_X44Y73         FDRE (Setup_fdre_C_D)        0.062    12.679    design_1_i/model_core/U0/v_6_reg_380_reg[24]
+  -------------------------------------------------------------------
+                         required time                         12.679    <hidden>
+                         arrival time                         -11.174    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.505    <hidden>
+
+Slack (MET) :             1.509ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.247ns  (logic 5.261ns (63.796%)  route 2.986ns (36.204%))
+  Logic Levels:           19  (CARRY4=15 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.152ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.643ns = ( 12.643 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.171 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.171    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_50
+    SLICE_X44Y72         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.464    12.643    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y72         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[21]/C
+                         clock pessimism              0.129    12.772    <hidden>
+                         clock uncertainty           -0.154    12.618    <hidden>
+    SLICE_X44Y72         FDRE (Setup_fdre_C_D)        0.062    12.680    design_1_i/model_core/U0/v_6_reg_380_reg[21]
+  -------------------------------------------------------------------
+                         required time                         12.680    <hidden>
+                         arrival time                         -11.171    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.509    <hidden>
+
+Slack (MET) :             1.530ns  (required time - arrival time)
+  Source:                 design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/model_core/U0/v_6_reg_380_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.226ns  (logic 5.240ns (63.703%)  route 2.986ns (36.297%))
+  Logic Levels:           19  (CARRY4=15 LUT2=3 LUT6=1)
+  Clock Path Skew:        -0.152ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.643ns = ( 12.643 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.924ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.630     2.924    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/ap_clk
+    SLICE_X51Y67         FDRE                                         r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     3.380 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[1]/Q
+                         net (fo=4, routed)           0.668     4.048    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_acc_10_out[1]
+    SLICE_X45Y67         LUT2 (Prop_lut2_I1_O)        0.124     4.172 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4/O
+                         net (fo=1, routed)           0.000     4.172    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[3]_i_4_n_3
+    SLICE_X45Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.722 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.722    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[3]_i_1_n_3
+    SLICE_X45Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.836 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.836    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1_n_3
+    SLICE_X45Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.950 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.950    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1_n_3
+    SLICE_X45Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.064 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.064    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1_n_3
+    SLICE_X45Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.178 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.178    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1_n_3
+    SLICE_X45Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.292 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.292    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1_n_3
+    SLICE_X45Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348     5.640 f  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1/O[1]
+                         net (fo=3, routed)           0.772     6.412    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/decayed_reg_872_reg[30][25]
+    SLICE_X48Y73         LUT2 (Prop_lut2_I0_O)        0.303     6.715 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11/O
+                         net (fo=1, routed)           0.000     6.715    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_11_n_3
+    SLICE_X48Y73         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.265 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.265    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2_n_3
+    SLICE_X48Y74         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     7.558 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1/CO[0]
+                         net (fo=34, routed)          0.755     8.313    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/CO[0]
+    SLICE_X46Y75         LUT2 (Prop_lut2_I0_O)        0.399     8.712 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9/O
+                         net (fo=32, routed)          0.791     9.503    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[31]_i_9_n_3
+    SLICE_X44Y67         LUT6 (Prop_lut6_I2_O)        0.328     9.831 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.831    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_8_n_3
+    SLICE_X44Y67         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.381 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.381    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1_n_3
+    SLICE_X44Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.495 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.495    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1_n_3
+    SLICE_X44Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.609 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.609    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1_n_3
+    SLICE_X44Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.723 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.723    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1_n_3
+    SLICE_X44Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.837 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.837    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1_n_3
+    SLICE_X44Y72         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.150 r  design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.150    design_1_i/model_core/U0/grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530_n_48
+    SLICE_X44Y72         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11985, routed)       1.464    12.643    design_1_i/model_core/U0/ap_clk
+    SLICE_X44Y72         FDRE                                         r  design_1_i/model_core/U0/v_6_reg_380_reg[23]/C
+                         clock pessimism              0.129    12.772    <hidden>
+                         clock uncertainty           -0.154    12.618    <hidden>
+    SLICE_X44Y72         FDRE (Setup_fdre_C_D)        0.062    12.680    design_1_i/model_core/U0/v_6_reg_380_reg[23]
+  -------------------------------------------------------------------
+                         required time                         12.680    <hidden>
+                         arrival time                         -11.150    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.530    <hidden>
+
+
+
+

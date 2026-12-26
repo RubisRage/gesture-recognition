@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "n_tests": 7,
+  "tests": [
+    {
+      "test": "test_framing_matches_recorder",
+      "passed": true,
+      "detail": "request/response bytes identical to recorder; parser junk/CRC handling OK"
+    },
+    {
+      "test": "test_protocol_header_parity",
+      "passed": true,
+      "detail": "87 defines + 12 status bits + 12 variant IDs match C header"
+    },
+    {
+      "test": "test_norm_constants_up_to_date",
+      "passed": true,
+      "detail": "norm_constants.h matches ml/norm_stats.json via gen_firmware_assets.py --check"
+    },
+    {
+      "test": "test_preprocessing_c_vs_python_bit_exact",
+      "passed": true,
+      "detail": "192 windows bit-exact across 3 conditions x input_f 7/8"
+    },
+    {
+      "test": "test_snn_encoder_reference_matches_golden",
+      "passed": true,
+      "detail": "150 golden SNN vectors, 90000 spike bits match extractor"
+    },
+    {
+      "test": "test_struct_pack_unpack_roundtrips",
+      "passed": true,
+      "detail": "result/live_pred/mailbox/ring/summary/direct/mailbox sample codecs round-trip"
+    },
+    {
+      "test": "test_client_flows_with_fake_board",
+      "passed": true,
+      "detail": "ping/info/registers/direct/live(auto+stop)/replay(2 chunks)/ring flows OK"
+    }
+  ]
+}

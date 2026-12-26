@@ -1,0 +1,323 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Thu Dec 24 18:34:07 CET 2026
+    * Version:         2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:         build_fir
+    * Solution:        hls
+    * Product family:  zynq
+    * Target device:   xc7z020-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  10 ns
+    * C-Synthesis target clock:    10 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  default
+    * config_export -vivado_phys_opt:       auto
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              2572
+FF:               2748
+DSP:              1
+BRAM:             24
+URAM:             0
+SRL:              58
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 10.000      |
+| Post-Synthesis | 7.505       |
+| Post-Route     | 8.103       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++-----------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                                        | LUT | FF | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++-----------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                                        |     |    |     |      |      | 58  |        |      |         |          |        |
+|   (inst)                                                                    |     |    |     |      |      | 1   |        |      |         |          |        |
+|   control_s_axi_U                                                           |     |    |     |      |      |     |        |      |         |          |        |
+|     (control_s_axi_U)                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|   enc_mask_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   gmem_m_axi_U                                                              |     |    |     |      |      | 37  |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_111_10_VITIS_LOOP_113_11_fu_514     |     |    |     |      |      | 7   |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_111_10_VITIS_LOOP_113_11_fu_514) |     |    |     |      |      | 7   |        |      |         |          |        |
+|     L2_W_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|     snn_fir_weights_L2_B_U                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530                       |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530)                   |     |    |     |      |      |     |        |      |         |          |        |
+|     L3_W_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_162_14_fu_541                       |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_162_14_fu_541)                   |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_31_1_fu_390                         |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_31_1_fu_390)                     |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_37_2_fu_433                         |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_44_3_fu_445                         |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_58_5_fu_453                         |     |    |     |      |      | 5   |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_58_5_fu_453)                     |     |    |     |      |      | 5   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_accel_fir_Pipeline_VITIS_LOOP_89_8_VITIS_LOOP_91_9_fu_498         |     |    |     |      |      | 8   |        |      |         |          |        |
+|     (grp_snn_accel_fir_Pipeline_VITIS_LOOP_89_8_VITIS_LOOP_91_9_fu_498)     |     |    |     |      |      | 8   |        |      |         |          |        |
+|     L1_W_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                |     |    |     |      |      |     |        |      |         |          |        |
+|     snn_fir_weights_L1_B_U                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   logits_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_0_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_0_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_0_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_1_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_1_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_1_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_2_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_2_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_2_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_3_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_3_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_3_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_4_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_4_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_4_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_5_0_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_5_1_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZZ13snn_accel_firPKsPiPtS1_S1_E3img_5_2_U                               |     |    |     |      |      |     |        |      |         |          |        |
+|   snn_fir_weights_L3_B_U                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|   spk1_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|   spk2_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|   v1_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|   v2_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|   vo_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
++-----------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 4.83%  | OK     |
+| FD                                                        | 50%       | 2.58%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 1.46%  | OK     |
+| MUXF7                                                     | 15%       | 0.13%  | OK     |
+| DSP                                                       | 80%       | 0.45%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 8.57%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 4.51%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 2      | REVIEW |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 97     | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.74   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was met
++-------+-------+------------------------------------------------------------------------+-----------------------+--------------+------------+----------------+----------------+--------------+
+| Path  | SLACK | STARTPOINT PIN                                                         | ENDPOINT PIN          | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |       |                                                                        |                       |              |            |                |          DELAY |        DELAY |
++-------+-------+------------------------------------------------------------------------+-----------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | 1.897 | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]/C | v_6_reg_380_reg[29]/D |           20 |         34 |          8.128 |          5.208 |        2.920 |
+| Path2 | 1.905 | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]/C | v_6_reg_380_reg[31]/D |           20 |         34 |          8.120 |          5.200 |        2.920 |
+| Path3 | 1.981 | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]/C | v_6_reg_380_reg[30]/D |           20 |         34 |          8.044 |          5.124 |        2.920 |
+| Path4 | 2.001 | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]/C | v_6_reg_380_reg[28]/D |           20 |         34 |          8.024 |          5.104 |        2.920 |
+| Path5 | 2.014 | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]/C | v_6_reg_380_reg[25]/D |           19 |         34 |          8.011 |          5.091 |        2.920 |
++-------+-------+------------------------------------------------------------------------+-----------------------+--------------+------------+----------------+----------------+--------------+
+
+    +-----------------------------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                                       | Primitive Type       |
+    +-----------------------------------------------------------------------------------+----------------------+
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]              | FLOP_LATCH.flop.FDRE |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[7]_i_4              | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1          | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[31]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_9     | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_5            | LUT.others.LUT3      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1       | CARRY.others.CARRY4  |
+    | v_6_reg_380_reg[29]                                                               | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                                       | Primitive Type       |
+    +-----------------------------------------------------------------------------------+----------------------+
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]              | FLOP_LATCH.flop.FDRE |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[7]_i_4              | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1          | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[31]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_9     | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_5            | LUT.others.LUT3      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1       | CARRY.others.CARRY4  |
+    | v_6_reg_380_reg[31]                                                               | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                                       | Primitive Type       |
+    +-----------------------------------------------------------------------------------+----------------------+
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]              | FLOP_LATCH.flop.FDRE |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[7]_i_4              | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1          | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[31]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_9     | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_5            | LUT.others.LUT3      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1       | CARRY.others.CARRY4  |
+    | v_6_reg_380_reg[30]                                                               | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------+----------------------+
+    | Path4 Cells                                                                       | Primitive Type       |
+    +-----------------------------------------------------------------------------------+----------------------+
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]              | FLOP_LATCH.flop.FDRE |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[7]_i_4              | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1          | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[31]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_9     | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_5            | LUT.others.LUT3      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[31]_i_1       | CARRY.others.CARRY4  |
+    | v_6_reg_380_reg[28]                                                               | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------+----------------------+
+    | Path5 Cells                                                                       | Primitive Type       |
+    +-----------------------------------------------------------------------------------+----------------------+
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/acc_fu_52_reg[5]              | FLOP_LATCH.flop.FDRE |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877[7]_i_4              | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[7]_i_1          | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[11]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[15]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[19]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[23]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[27]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_reg_877_reg[31]_i_1         | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883[0]_i_9     | LUT.others.LUT2      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_2 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/icmp_ln145_reg_883_reg[0]_i_1 | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380[3]_i_5            | LUT.others.LUT3      |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[3]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[7]_i_1        | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[11]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[15]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[19]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[23]_i_1       | CARRY.others.CARRY4  |
+    | grp_snn_accel_fir_Pipeline_VITIS_LOOP_135_13_fu_530/v_6_reg_380_reg[27]_i_1       | CARRY.others.CARRY4  |
+    | v_6_reg_380_reg[25]                                                               | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------+----------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-----------------------------------------------------------------------+
+| Report Type              | Report Location                                                       |
++--------------------------+-----------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/snn_accel_fir_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/snn_accel_fir_failfast_routed.rpt                 |
+| power                    | impl/verilog/report/snn_accel_fir_power_routed.rpt                    |
+| status                   | impl/verilog/report/snn_accel_fir_status_routed.rpt                   |
+| timing                   | impl/verilog/report/snn_accel_fir_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/snn_accel_fir_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/snn_accel_fir_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/snn_accel_fir_utilization_hierarchical_routed.rpt |
++--------------------------+-----------------------------------------------------------------------+
+
+

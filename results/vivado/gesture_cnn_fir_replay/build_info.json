@@ -1,0 +1,106 @@
+{
+  "spec": {
+    "project": "gesture_cnn_fir_replay",
+    "model": "cnn",
+    "filter": "fir",
+    "source": "replay",
+    "has_ring1": false,
+    "expected_variant_id": 1196621844,
+    "expected_variant_id_hex": "0x47530014"
+  },
+  "stage": "full",
+  "result_dir": "results/vivado/gesture_cnn_fir_replay",
+  "log": "results/vivado/logs/gesture_cnn_fir_replay_full.log",
+  "log_meta": {
+    "log_exists": true,
+    "bd_validated": true,
+    "bd_project": "gesture_cnn_fir_replay",
+    "bd_model": "cnn",
+    "bd_filter": "fir",
+    "bd_source": "replay",
+    "bd_has_ring1": false,
+    "build_done_line": {
+      "project": "gesture_cnn_fir_replay",
+      "wns": "1.590",
+      "whs": "0.020"
+    },
+    "errors": []
+  },
+  "address_map": {
+    "segments": {
+      "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_model_core_Reg": {
+        "offset": "0x43C00000",
+        "range": "0x10000"
+      },
+      "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+        "offset": "0x40004000",
+        "range": "0x4000"
+      },
+      "/processing_system7_0/Data/SEG_u_pl_reg0": {
+        "offset": "0x43C10000",
+        "range": "0x1000"
+      }
+    },
+    "check": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "artifacts": {
+    "required": [
+      "gesture_cnn_fir_replay_address_map.txt",
+      "gesture_cnn_fir_replay_synth_utilization.rpt",
+      "gesture_cnn_fir_replay_synth_utilization_hierarchical.rpt",
+      "gesture_cnn_fir_replay_synth_timing_summary.rpt",
+      "gesture_cnn_fir_replay.bit",
+      "gesture_cnn_fir_replay.xsa",
+      "gesture_cnn_fir_replay_utilization.rpt",
+      "gesture_cnn_fir_replay_utilization_hierarchical.rpt",
+      "gesture_cnn_fir_replay_timing_summary.rpt",
+      "gesture_cnn_fir_replay_timing_setup.rpt",
+      "gesture_cnn_fir_replay_timing_hold.rpt",
+      "gesture_cnn_fir_replay_timing_slack.txt",
+      "gesture_cnn_fir_replay_clock_utilization.rpt",
+      "gesture_cnn_fir_replay_route_status.rpt",
+      "gesture_cnn_fir_replay_drc.rpt",
+      "gesture_cnn_fir_replay_power.rpt"
+    ],
+    "missing": [],
+    "empty": []
+  },
+  "timing": {
+    "wns_ns": 1.59,
+    "whs_ns": 0.02,
+    "timing_met": true
+  },
+  "utilization": {
+    "lut": 10916,
+    "ff": 11855,
+    "bram": 39,
+    "dsp": 80,
+    "io": 0,
+    "bufg": 1
+  },
+  "xsa_entries": 25,
+  "xsa_has_bit": true,
+  "fir_mif": {
+    "path": "results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.mif",
+    "exists": true,
+    "check": "PASS"
+  },
+  "fir_coe": {
+    "exists": true,
+    "matches_derived": true
+  },
+  "errors": [],
+  "pass": true,
+  "return_code": 0
+}

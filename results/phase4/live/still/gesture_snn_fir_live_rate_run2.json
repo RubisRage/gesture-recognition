@@ -1,0 +1,4091 @@
+{
+  "schema": "phase4-live-still-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T01:30:33+00:00",
+  "variant": {
+    "project": "gesture_snn_fir_live",
+    "model": "snn",
+    "filter": "fir",
+    "source": "live",
+    "variant_id": 1196621829,
+    "expected_variant_id_hex": "0x47530005"
+  },
+  "provenance": {
+    "project": "gesture_snn_fir_live",
+    "bitstream": {
+      "path": "results/vivado/gesture_snn_fir_live/gesture_snn_fir_live.bit",
+      "sha256": "3b2a9b0eb5c66776e274d0c6a482dca71039e76af3fb901d489d4298e66b28d0"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_snn_fir_live.elf",
+      "sha256": "d4657d64b885806630769183da2f50178b746de1cbef7d2c98bf04a6cae38f6f"
+    },
+    "variant_id": 1196621829,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244",
+      "host/phase4_live.py": "be348c20bc4ecda8dcf0ba40f5f81b5c00c15e9086d0696ec1ac01670e05e801"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621829,
+    "model": 1,
+    "filter": 1,
+    "source": 0,
+    "window": 150,
+    "hop": 25,
+    "input_f": 7,
+    "has_ring1": 1,
+    "has_filter": 1,
+    "has_live": 1,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_snn_fir_live"
+  },
+  "run": {
+    "mode": "rate",
+    "repeat": 2,
+    "flags": 6,
+    "duration_ms": 30000,
+    "note": "still-board live rate run (include_window=False); board at rest, no active gesture"
+  },
+  "ack": {
+    "variant_id": 1196621829,
+    "model": 1,
+    "filter": 1,
+    "source": 0,
+    "flags": 6,
+    "window": 150,
+    "hop": 25,
+    "input_f": 7
+  },
+  "counters_before": {
+    "variant_id": 1196621829,
+    "ctrl": 4,
+    "status": 16,
+    "status_bits": {
+      "src_ready": false,
+      "filter_busy": false,
+      "filter_warm_done": false,
+      "framing_error": false,
+      "live_fifo_empty": true,
+      "live_overflow": false,
+      "live_cfg_done": false,
+      "live_timeout": false,
+      "ring_stall": false,
+      "mbox_ready": false,
+      "mbox_overflow": false,
+      "live_busy": false
+    },
+    "src_count": 0,
+    "src_drop_count": 0,
+    "filter_busy_cycles": 0,
+    "filter_last_latency": 0,
+    "filter_out_count": 0,
+    "filter_err_count": 0,
+    "ring0_write_count": 0,
+    "ring1_write_count": 0,
+    "ring0_wrap_count": 0,
+    "ring1_wrap_count": 0,
+    "debug_cfg": 0,
+    "scratch": 0
+  },
+  "counters_after": {
+    "variant_id": 1196621829,
+    "ctrl": 0,
+    "status": 16,
+    "status_bits": {
+      "src_ready": false,
+      "filter_busy": false,
+      "filter_warm_done": false,
+      "framing_error": false,
+      "live_fifo_empty": true,
+      "live_overflow": false,
+      "live_cfg_done": false,
+      "live_timeout": false,
+      "ring_stall": false,
+      "mbox_ready": false,
+      "mbox_overflow": false,
+      "live_busy": false
+    },
+    "src_count": 3104,
+    "src_drop_count": 0,
+    "filter_busy_cycles": 577104,
+    "filter_last_latency": 182,
+    "filter_out_count": 3104,
+    "filter_err_count": 0,
+    "ring0_write_count": 3104,
+    "ring1_write_count": 3104,
+    "ring0_wrap_count": 3,
+    "ring1_wrap_count": 3,
+    "debug_cfg": 0,
+    "scratch": 0
+  },
+  "reset_check": {
+    "after_datapath_reset": {
+      "filter_busy_cycles": 0,
+      "filter_last_latency": 0,
+      "ring0_write_count": 0,
+      "ring1_write_count": 0
+    },
+    "warm_arg": 1
+  },
+  "summary": {
+    "variant_id": 1196621829,
+    "duration_ms": 30000,
+    "elapsed_ms": 30000,
+    "stop_reason": 0,
+    "n_samples_written": 3104,
+    "n_samples_read": 3104,
+    "n_missing": 0,
+    "n_pending_unread": 0,
+    "n_gap_events": 0,
+    "n_windows_used": 119,
+    "n_windows_rejected": 0,
+    "n_predictions": 119,
+    "ring0_wrap_count": 3,
+    "ring1_wrap_count": 3,
+    "ring1_write_count": 3104,
+    "src_count": 3104,
+    "src_drop_count": 0,
+    "filter_out_count": 3104,
+    "filter_err_count": 0,
+    "status_final": 16,
+    "ctrl_final": 0,
+    "first_seq_read": 0,
+    "last_seq_read": 3103,
+    "reserved": 0
+  },
+  "reconciliation": {
+    "n_samples_written": 3104,
+    "n_samples_read": 3104,
+    "n_pending_unread": 0,
+    "expected_windows_from_read": 119,
+    "n_predictions": 119,
+    "expected_ring0_wrap": 3,
+    "elapsed_ms": 30000,
+    "duration_ms_requested": 30000,
+    "sample_rate_hz": 103.46666666666667,
+    "sample_period_ms_mean": 9.664948453608247,
+    "include_window": false
+  },
+  "checks": {
+    "ack_variant_id": true,
+    "ack_model": true,
+    "ack_filter": true,
+    "ack_source": true,
+    "ack_flags": true,
+    "ack_window_hop_input_f": true,
+    "summary_variant_id": true,
+    "summary_duration_ms_requested": true,
+    "stop_reason_duration": true,
+    "elapsed_ms_ge_duration_minus_500": true,
+    "read_plus_pending_eq_written": true,
+    "pending_unread_le_1": true,
+    "missing_zero": true,
+    "gap_events_zero": true,
+    "windows_rejected_zero": true,
+    "src_count_eq_samples": true,
+    "src_drop_zero": true,
+    "windows_used_eq_expected": true,
+    "predictions_eq_windows_used": true,
+    "predictions_eq_expected": true,
+    "ring0_wrap_eq_expected": true,
+    "ctrl_final_zero": true,
+    "sample_rate_plausible": true,
+    "has_windows": true,
+    "filter_out_eq_samples": true,
+    "filter_err_zero": true,
+    "ring1_write_eq_samples": true,
+    "ring1_wrap_eq_expected": true,
+    "status_variant_id": true,
+    "status_sticky_clear": true,
+    "status_ring_stall_clear": true,
+    "status_ring0_write_eq_summary": true,
+    "status_src_count_eq_summary": true,
+    "status_src_drop_eq_summary": true,
+    "status_filter_out_eq_summary": true,
+    "status_filter_err_eq_summary": true,
+    "status_ring1_write_eq_summary": true,
+    "pred_records_clean": true,
+    "reset_clears_filter_counters": true,
+    "reset_last_latency_zero": true,
+    "t_us_monotonic": true,
+    "host_rx_t_monotonic": true,
+    "prediction_period_plausible": true,
+    "first_prediction_delay_plausible": true
+  },
+  "violations_count": 0,
+  "violations": [],
+  "timing": {
+    "stats_us": {
+      "uart_rx": {
+        "n": 119,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      },
+      "ring_read": {
+        "n": 119,
+        "mean": 55.26890756302521,
+        "median": 53.0,
+        "min": 53.0,
+        "max": 323.0,
+        "std": 24.64664481196686,
+        "p5": 53.0,
+        "p95": 53.0
+      },
+      "win_prep": {
+        "n": 119,
+        "mean": 398.78991596638656,
+        "median": 398.0,
+        "min": 395.0,
+        "max": 403.0,
+        "std": 2.097913928187048,
+        "p5": 396.0,
+        "p95": 402.0
+      },
+      "input_write": {
+        "n": 119,
+        "mean": 257.0,
+        "median": 257.0,
+        "min": 257.0,
+        "max": 257.0,
+        "std": 0.0,
+        "p5": 257.0,
+        "p95": 257.0
+      },
+      "core_exec": {
+        "n": 119,
+        "mean": 2628.0,
+        "median": 2628.0,
+        "min": 2628.0,
+        "max": 2628.0,
+        "std": 0.0,
+        "p5": 2628.0,
+        "p95": 2628.0
+      },
+      "result_read": {
+        "n": 119,
+        "mean": 280.97478991596637,
+        "median": 281.0,
+        "min": 280.0,
+        "max": 281.0,
+        "std": 0.1567626731611566,
+        "p5": 281.0,
+        "p95": 281.0
+      },
+      "uart_tx": {
+        "n": 119,
+        "mean": 1692.5966386554621,
+        "median": 1707.0,
+        "min": 8.0,
+        "max": 1707.0,
+        "std": 155.08004543751932,
+        "p5": 1706.0,
+        "p95": 1707.0
+      },
+      "total": {
+        "n": 119,
+        "mean": 3620.0336134453783,
+        "median": 3617.0,
+        "min": 3614.0,
+        "max": 3890.0,
+        "std": 24.939231277064486,
+        "p5": 3615.0,
+        "p95": 3621.0
+      }
+    },
+    "note": {
+      "stages": [
+        "uart_rx",
+        "ring_read",
+        "win_prep",
+        "input_write",
+        "core_exec",
+        "result_read",
+        "uart_tx",
+        "total"
+      ],
+      "uart_rx": "0 in live mode (PL-paced source; no host UART RX per window)",
+      "ring_read": "accumulated ring-read time of the samples consumed since the previous window (150 samples for window 0, 25 samples per subsequent window)",
+      "win_prep": "firmware normalization/preprocess of the 150x6 window into q_cm",
+      "input_write": "PS writes + guard words to the core input BRAM",
+      "core_exec": "HLS CNN/SNN core execution (poll until done)",
+      "result_read": "result/activity/encoder readback and guard/window integrity checks",
+      "uart_tx": "firmware last_tx_us at result time = transmission time of the previous frame (first window uses the previous command reply); rate frames carry no q window (216 B)",
+      "total": "ring_read + win_prep + input_write + core_exec + result_read (excludes uart_tx)",
+      "include_window": false
+    }
+  },
+  "rate": {
+    "n_windows": 119,
+    "first_prediction_t_us": 1452964,
+    "first_prediction_host_s": 1.4779203789985331,
+    "t_us_monotonic": true,
+    "host_rx_t_monotonic": true,
+    "prediction_period_us": {
+      "n": 118,
+      "mean": 241559.61016949153,
+      "median": 241560.0,
+      "min": 241554.0,
+      "max": 241566.0,
+      "std": 2.94593629415823,
+      "p5": 241555.0,
+      "p95": 241564.0
+    },
+    "host_arrival_period_ms": {
+      "n": 118,
+      "mean": 241.50961638135135,
+      "median": 245.88941500041983,
+      "min": 222.28100199936307,
+      "max": 267.62827900165576,
+      "std": 10.555543564713354,
+      "p5": 225.12341130077402,
+      "p95": 247.61233360204642
+    },
+    "prediction_rate_hz_from_t_us": 4.139764918888323,
+    "prediction_rate_hz_span": 4.139764918888323,
+    "prediction_period_plausible": true,
+    "first_prediction_delay_plausible": true,
+    "sample_rate_hz": 103.46666666666667,
+    "sample_period_ms_mean": 9.664948453608247
+  },
+  "classes": {
+    "prediction_counts": {
+      "idle": 119
+    },
+    "prediction_counts_all_classes": {
+      "circle": 0,
+      "idle": 119,
+      "square": 0,
+      "stroke": 0,
+      "triangle": 0
+    },
+    "idle_count": 119,
+    "idle_fraction": 1.0,
+    "idle_dominant": true,
+    "n_exceptions": 0,
+    "exceptions": [],
+    "exceptions_truncated": false
+  },
+  "filter": {
+    "applicable": true,
+    "clock_mhz": 100.0,
+    "busy_cycles_before": 0,
+    "busy_cycles_after": 577104,
+    "busy_cycles_delta_before_to_after": 577104,
+    "last_latency_cycles": 182,
+    "busy_us_total": 5771.04,
+    "busy_cycles_per_sample": 185.92268041237114,
+    "busy_us_per_sample": 1.8592268041237112,
+    "busy_cycles_per_window": 4849.6134453781515,
+    "busy_us_per_window": 48.496134453781515,
+    "last_latency_us": 1.82,
+    "note": "FILTER_BUSY_CYCLES is a 100 MHz cycle counter incremented while the PL filter is busy; FILTER_LAST_LATENCY is the cycle count of the last processed sample (the first sample after reset also includes warm-up preload).  The live run start applies DATAPATH_RESET, which resets the filter counters (verified by the post-run reset check), so the after-run value is the total for this run only."
+  },
+  "host_elapsed_s": 30.016960203000053,
+  "host_call_wall_s": 30.01697512100145,
+  "ring_window": {
+    "read": false,
+    "start_seq": 2080,
+    "count": 1024
+  },
+  "predictions": [
+    {
+      "window_index": 0,
+      "window_start_seq": 0,
+      "t_us": 1452964,
+      "host_rx_t_s": 1.4779203789985331,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 323,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 8,
+        "total": 3890
+      }
+    },
+    {
+      "window_index": 1,
+      "window_start_seq": 25,
+      "t_us": 1694524,
+      "host_rx_t_s": 1.7241434399984428,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 2,
+      "window_start_seq": 50,
+      "t_us": 1936080,
+      "host_rx_t_s": 1.9713820119977754,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 3,
+      "window_start_seq": 75,
+      "t_us": 2177639,
+      "host_rx_t_s": 2.198047781999776,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 4,
+      "window_start_seq": 100,
+      "t_us": 2419199,
+      "host_rx_t_s": 2.444480523998209,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 5,
+      "window_start_seq": 125,
+      "t_us": 2660762,
+      "host_rx_t_s": 2.6898178739975265,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 6,
+      "window_start_seq": 150,
+      "t_us": 2902321,
+      "host_rx_t_s": 2.9159357699973043,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 7,
+      "window_start_seq": 175,
+      "t_us": 3143881,
+      "host_rx_t_s": 3.1622608180005045,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 8,
+      "window_start_seq": 200,
+      "t_us": 3385441,
+      "host_rx_t_s": 3.4092471990006743,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 280,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 9,
+      "window_start_seq": 225,
+      "t_us": 3626997,
+      "host_rx_t_s": 3.634626566999941,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 280,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 10,
+      "window_start_seq": 250,
+      "t_us": 3868560,
+      "host_rx_t_s": 3.9018704099980823,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 280,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 11,
+      "window_start_seq": 275,
+      "t_us": 4110120,
+      "host_rx_t_s": 4.1473451829988335,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 12,
+      "window_start_seq": 300,
+      "t_us": 4351680,
+      "host_rx_t_s": 4.372970819000329,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 13,
+      "window_start_seq": 325,
+      "t_us": 4593236,
+      "host_rx_t_s": 4.620142768999358,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 14,
+      "window_start_seq": 350,
+      "t_us": 4834795,
+      "host_rx_t_s": 4.8660489119974955,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 15,
+      "window_start_seq": 375,
+      "t_us": 5076359,
+      "host_rx_t_s": 5.0910865099976945,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 16,
+      "window_start_seq": 400,
+      "t_us": 5317915,
+      "host_rx_t_s": 5.338588222999533,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 17,
+      "window_start_seq": 425,
+      "t_us": 5559474,
+      "host_rx_t_s": 5.5838116129998525,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 18,
+      "window_start_seq": 450,
+      "t_us": 5801032,
+      "host_rx_t_s": 5.809223623000435,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 19,
+      "window_start_seq": 475,
+      "t_us": 6042592,
+      "host_rx_t_s": 6.055646696000622,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 20,
+      "window_start_seq": 500,
+      "t_us": 6284152,
+      "host_rx_t_s": 6.303228085998853,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 21,
+      "window_start_seq": 525,
+      "t_us": 6525715,
+      "host_rx_t_s": 6.549469033998321,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 400,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 22,
+      "window_start_seq": 550,
+      "t_us": 6767272,
+      "host_rx_t_s": 6.7953617370003485,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 23,
+      "window_start_seq": 575,
+      "t_us": 7008831,
+      "host_rx_t_s": 7.042528371999651,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 24,
+      "window_start_seq": 600,
+      "t_us": 7250392,
+      "host_rx_t_s": 7.268249024000397,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 25,
+      "window_start_seq": 625,
+      "t_us": 7491951,
+      "host_rx_t_s": 7.513891094000428,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 26,
+      "window_start_seq": 650,
+      "t_us": 7733509,
+      "host_rx_t_s": 7.760224645000562,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 27,
+      "window_start_seq": 675,
+      "t_us": 7975073,
+      "host_rx_t_s": 7.986959753998235,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 400,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 28,
+      "window_start_seq": 700,
+      "t_us": 8216629,
+      "host_rx_t_s": 8.233623568998155,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 29,
+      "window_start_seq": 725,
+      "t_us": 8458193,
+      "host_rx_t_s": 8.479610668000532,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 30,
+      "window_start_seq": 750,
+      "t_us": 8699748,
+      "host_rx_t_s": 8.704789143997914,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 31,
+      "window_start_seq": 775,
+      "t_us": 8941309,
+      "host_rx_t_s": 8.97241742299957,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 32,
+      "window_start_seq": 800,
+      "t_us": 9182871,
+      "host_rx_t_s": 9.219553083999926,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 33,
+      "window_start_seq": 825,
+      "t_us": 9424428,
+      "host_rx_t_s": 9.445578038998065,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 34,
+      "window_start_seq": 850,
+      "t_us": 9665988,
+      "host_rx_t_s": 9.691438101999665,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 35,
+      "window_start_seq": 875,
+      "t_us": 9907550,
+      "host_rx_t_s": 9.938075752997975,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 36,
+      "window_start_seq": 900,
+      "t_us": 10149110,
+      "host_rx_t_s": 10.165043507997325,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 37,
+      "window_start_seq": 925,
+      "t_us": 10390666,
+      "host_rx_t_s": 10.410894305998227,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 38,
+      "window_start_seq": 950,
+      "t_us": 10632226,
+      "host_rx_t_s": 10.655958382998506,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 39,
+      "window_start_seq": 975,
+      "t_us": 10873784,
+      "host_rx_t_s": 10.882659609000257,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 40,
+      "window_start_seq": 1000,
+      "t_us": 11115345,
+      "host_rx_t_s": 11.12830553099775,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 41,
+      "window_start_seq": 1025,
+      "t_us": 11356908,
+      "host_rx_t_s": 11.376013611999952,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 42,
+      "window_start_seq": 1050,
+      "t_us": 11598468,
+      "host_rx_t_s": 11.622921251000662,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 43,
+      "window_start_seq": 1075,
+      "t_us": 11840024,
+      "host_rx_t_s": 11.870036995998817,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 44,
+      "window_start_seq": 1100,
+      "t_us": 12081587,
+      "host_rx_t_s": 12.097033297999587,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 45,
+      "window_start_seq": 1125,
+      "t_us": 12323147,
+      "host_rx_t_s": 12.343827565000538,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 46,
+      "window_start_seq": 1150,
+      "t_us": 12564701,
+      "host_rx_t_s": 12.59003285200015,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 47,
+      "window_start_seq": 1175,
+      "t_us": 12806264,
+      "host_rx_t_s": 12.835551610998664,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 48,
+      "window_start_seq": 1200,
+      "t_us": 13047821,
+      "host_rx_t_s": 13.060638031998678,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 49,
+      "window_start_seq": 1225,
+      "t_us": 13289386,
+      "host_rx_t_s": 13.308233469000697,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 50,
+      "window_start_seq": 1250,
+      "t_us": 13530940,
+      "host_rx_t_s": 13.55569886900048,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 51,
+      "window_start_seq": 1275,
+      "t_us": 13772504,
+      "host_rx_t_s": 13.801600557999336,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 400,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 52,
+      "window_start_seq": 1300,
+      "t_us": 14014060,
+      "host_rx_t_s": 14.048418573998788,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 53,
+      "window_start_seq": 1325,
+      "t_us": 14255620,
+      "host_rx_t_s": 14.274364622997382,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 54,
+      "window_start_seq": 1350,
+      "t_us": 14497179,
+      "host_rx_t_s": 14.520870091000688,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 55,
+      "window_start_seq": 1375,
+      "t_us": 14738737,
+      "host_rx_t_s": 14.767938889999641,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 56,
+      "window_start_seq": 1400,
+      "t_us": 14980298,
+      "host_rx_t_s": 14.99454882200007,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 57,
+      "window_start_seq": 1425,
+      "t_us": 15221858,
+      "host_rx_t_s": 15.241585701998702,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 58,
+      "window_start_seq": 1450,
+      "t_us": 15463418,
+      "host_rx_t_s": 15.486907071997848,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 59,
+      "window_start_seq": 1475,
+      "t_us": 15704982,
+      "host_rx_t_s": 15.732309756000177,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 60,
+      "window_start_seq": 1500,
+      "t_us": 15946537,
+      "host_rx_t_s": 15.958670038999117,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 61,
+      "window_start_seq": 1525,
+      "t_us": 16188100,
+      "host_rx_t_s": 16.205346304999694,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 62,
+      "window_start_seq": 1550,
+      "t_us": 16429654,
+      "host_rx_t_s": 16.452612271998078,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 395,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3614
+      }
+    },
+    {
+      "window_index": 63,
+      "window_start_seq": 1575,
+      "t_us": 16671216,
+      "host_rx_t_s": 16.698591476997535,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 64,
+      "window_start_seq": 1600,
+      "t_us": 16912776,
+      "host_rx_t_s": 16.944090597997274,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 65,
+      "window_start_seq": 1625,
+      "t_us": 17154339,
+      "host_rx_t_s": 17.169764097998268,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 66,
+      "window_start_seq": 1650,
+      "t_us": 17395894,
+      "host_rx_t_s": 17.417156565999903,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 67,
+      "window_start_seq": 1675,
+      "t_us": 17637458,
+      "host_rx_t_s": 17.662380231999123,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 68,
+      "window_start_seq": 1700,
+      "t_us": 17879019,
+      "host_rx_t_s": 17.88806892699722,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 69,
+      "window_start_seq": 1725,
+      "t_us": 18120577,
+      "host_rx_t_s": 18.134783418998268,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 70,
+      "window_start_seq": 1750,
+      "t_us": 18362133,
+      "host_rx_t_s": 18.38079292799739,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 71,
+      "window_start_seq": 1775,
+      "t_us": 18603696,
+      "host_rx_t_s": 18.60771808299978,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 72,
+      "window_start_seq": 1800,
+      "t_us": 18845257,
+      "host_rx_t_s": 18.875140244999784,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 73,
+      "window_start_seq": 1825,
+      "t_us": 19086812,
+      "host_rx_t_s": 19.12226049899982,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 74,
+      "window_start_seq": 1850,
+      "t_us": 19328372,
+      "host_rx_t_s": 19.34766177599886,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 75,
+      "window_start_seq": 1875,
+      "t_us": 19569932,
+      "host_rx_t_s": 19.594901348998974,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 76,
+      "window_start_seq": 1900,
+      "t_us": 19811497,
+      "host_rx_t_s": 19.84060985099859,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 403,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3622
+      }
+    },
+    {
+      "window_index": 77,
+      "window_start_seq": 1925,
+      "t_us": 20053056,
+      "host_rx_t_s": 20.065827030997752,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 403,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3622
+      }
+    },
+    {
+      "window_index": 78,
+      "window_start_seq": 1950,
+      "t_us": 20294615,
+      "host_rx_t_s": 20.312230347997684,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 79,
+      "window_start_seq": 1975,
+      "t_us": 20536170,
+      "host_rx_t_s": 20.55754953900032,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 80,
+      "window_start_seq": 2000,
+      "t_us": 20777734,
+      "host_rx_t_s": 20.8040220820003,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 81,
+      "window_start_seq": 2025,
+      "t_us": 21019290,
+      "host_rx_t_s": 21.02880501999971,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 82,
+      "window_start_seq": 2050,
+      "t_us": 21260849,
+      "host_rx_t_s": 21.296156576998328,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 83,
+      "window_start_seq": 2075,
+      "t_us": 21502408,
+      "host_rx_t_s": 21.521286515999236,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 84,
+      "window_start_seq": 2100,
+      "t_us": 21743969,
+      "host_rx_t_s": 21.76869550899937,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 85,
+      "window_start_seq": 2125,
+      "t_us": 21985528,
+      "host_rx_t_s": 22.014826611997705,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 86,
+      "window_start_seq": 2150,
+      "t_us": 22227092,
+      "host_rx_t_s": 22.240432288999727,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 87,
+      "window_start_seq": 2175,
+      "t_us": 22468647,
+      "host_rx_t_s": 22.48609024399775,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 88,
+      "window_start_seq": 2200,
+      "t_us": 22710206,
+      "host_rx_t_s": 22.732298298000387,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 89,
+      "window_start_seq": 2225,
+      "t_us": 22951766,
+      "host_rx_t_s": 22.979014968997944,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 90,
+      "window_start_seq": 2250,
+      "t_us": 23193324,
+      "host_rx_t_s": 23.203927602000476,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 396,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3615
+      }
+    },
+    {
+      "window_index": 91,
+      "window_start_seq": 2275,
+      "t_us": 23434890,
+      "host_rx_t_s": 23.449067998997634,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 402,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3621
+      }
+    },
+    {
+      "window_index": 92,
+      "window_start_seq": 2300,
+      "t_us": 23676444,
+      "host_rx_t_s": 23.713716572998237,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 93,
+      "window_start_seq": 2325,
+      "t_us": 23918005,
+      "host_rx_t_s": 23.939144251999096,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 94,
+      "window_start_seq": 2350,
+      "t_us": 24159568,
+      "host_rx_t_s": 24.184758335999504,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 95,
+      "window_start_seq": 2375,
+      "t_us": 24401123,
+      "host_rx_t_s": 24.431414152000798,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 96,
+      "window_start_seq": 2400,
+      "t_us": 24642688,
+      "host_rx_t_s": 24.65696015699723,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 97,
+      "window_start_seq": 2425,
+      "t_us": 24884243,
+      "host_rx_t_s": 24.902852356997755,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 98,
+      "window_start_seq": 2450,
+      "t_us": 25125806,
+      "host_rx_t_s": 25.149410475998593,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 99,
+      "window_start_seq": 2475,
+      "t_us": 25367363,
+      "host_rx_t_s": 25.395297105998907,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 100,
+      "window_start_seq": 2500,
+      "t_us": 25608926,
+      "host_rx_t_s": 25.619426106997707,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 101,
+      "window_start_seq": 2525,
+      "t_us": 25850482,
+      "host_rx_t_s": 25.86375797800065,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 102,
+      "window_start_seq": 2550,
+      "t_us": 26092041,
+      "host_rx_t_s": 26.110218461999466,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 103,
+      "window_start_seq": 2575,
+      "t_us": 26333603,
+      "host_rx_t_s": 26.356146135000017,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 400,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3619
+      }
+    },
+    {
+      "window_index": 104,
+      "window_start_seq": 2600,
+      "t_us": 26575161,
+      "host_rx_t_s": 26.60261112399894,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 105,
+      "window_start_seq": 2625,
+      "t_us": 26816720,
+      "host_rx_t_s": 26.84860606899747,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 106,
+      "window_start_seq": 2650,
+      "t_us": 27058283,
+      "host_rx_t_s": 27.074269935998018,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 107,
+      "window_start_seq": 2675,
+      "t_us": 27299841,
+      "host_rx_t_s": 27.321510521000164,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 108,
+      "window_start_seq": 2700,
+      "t_us": 27541400,
+      "host_rx_t_s": 27.567907089000073,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 109,
+      "window_start_seq": 2725,
+      "t_us": 27782960,
+      "host_rx_t_s": 27.812152411999705,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 399,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3618
+      }
+    },
+    {
+      "window_index": 110,
+      "window_start_seq": 2750,
+      "t_us": 28024517,
+      "host_rx_t_s": 28.034433413999068,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 111,
+      "window_start_seq": 2775,
+      "t_us": 28266077,
+      "host_rx_t_s": 28.279174298997532,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 112,
+      "window_start_seq": 2800,
+      "t_us": 28507641,
+      "host_rx_t_s": 28.52372042799834,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 113,
+      "window_start_seq": 2825,
+      "t_us": 28749200,
+      "host_rx_t_s": 28.769056979999732,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 114,
+      "window_start_seq": 2850,
+      "t_us": 28990761,
+      "host_rx_t_s": 29.014615484997194,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    },
+    {
+      "window_index": 115,
+      "window_start_seq": 2875,
+      "t_us": 29232316,
+      "host_rx_t_s": 29.258796694997727,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 398,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1706,
+        "total": 3617
+      }
+    },
+    {
+      "window_index": 116,
+      "window_start_seq": 2900,
+      "t_us": 29473875,
+      "host_rx_t_s": 29.504415205999976,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 117,
+      "window_start_seq": 2925,
+      "t_us": 29715436,
+      "host_rx_t_s": 29.73008870999911,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 397,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3616
+      }
+    },
+    {
+      "window_index": 118,
+      "window_start_seq": 2950,
+      "t_us": 29956998,
+      "host_rx_t_s": 29.976055111997994,
+      "pred": 1,
+      "logits": [
+        10,
+        37,
+        2,
+        24,
+        4
+      ],
+      "activity": [
+        2,
+        357,
+        395,
+        77
+      ],
+      "flags": 0,
+      "timing_named": {
+        "uart_rx": 0,
+        "ring_read": 53,
+        "win_prep": 401,
+        "input_write": 257,
+        "core_exec": 2628,
+        "result_read": 281,
+        "uart_tx": 1707,
+        "total": 3620
+      }
+    }
+  ],
+  "ok": true,
+  "failed_checks": []
+}

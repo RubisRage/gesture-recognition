@@ -1,0 +1,99 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/rubisrage/xilinx-sdu/2026.1/Vivado/bin/unwrapped/lnx64.o/xelab -L work -L xpm -L unisims_ver -L fir_compiler_v7_2_27 -s snap_tb_gesture_core_fir_live work.tb_gesture_core_fir_live work.glbl 
+Multi-threading is on. Using 10 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-9145] library name 'fir_compiler_v7_2_27' of instantiated unit conflicts with the name of another visible identifier [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/sim/work/tests/tb_gesture_core_fir_live/d_fir_0_0.vhd:200]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package ieee.std_logic_textio
+Compiling package std.env
+Compiling package work.gesture_pkg
+Compiling package xpm.vcomponents
+Compiling package xbip_utils_v3_0_16.xbip_utils_v3_0_16_pkg
+Compiling package fir_compiler_v7_2_27.fir_compiler_v7_2_27_viv_comp
+Compiling package fir_compiler_v7_2_27.globals_pkg
+Compiling package ieee.math_real
+Compiling package axi_utils_v2_0_12.global_util_pkg
+Compiling package axi_utils_v2_0_12.axi_utils_comps
+Compiling package unisim.vcomponents
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package vl.vl_types
+Compiling module work.glbl
+Compiling architecture rtl of entity work.imu_controller [\imu_controller(ctrl2_g_val="010...]
+Compiling architecture behavioral of entity work.spi_master [spi_master_default]
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=2,...
+Compiling module xpm.xpm_fifo_rst(COMMON_CLOCK=0)
+Compiling module xpm.xpm_fifo_reg_bit
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=5...
+Compiling module xpm.xpm_counter_updn(RESET_VALUE=1)
+Compiling module xpm.xpm_counter_updn(RESET_VALUE=2)
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=2,INIT...
+Compiling module xpm.xpm_fifo_reg_vec
+Compiling module xpm.xpm_cdc_gray(INIT_SYNC_FF=1,WIDT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=5)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=2,INIT...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=2...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling architecture rtl of entity work.gesture_live_source [\gesture_live_source(poll_inc=1,...]
+Compiling architecture rtl of entity work.gesture_fir_filter [gesture_fir_filter_default]
+Compiling architecture rtl of entity work.gesture_axi_ctrl [gesture_axi_ctrl_default]
+Compiling architecture rtl of entity work.gesture_ring_writer [gesture_ring_writer_default]
+Compiling architecture rtl of entity work.gesture_pl_core [\gesture_pl_core(variant_id="010...]
+Compiling architecture xilinx of entity axi_utils_v2_0_12.glb_srl_fifo [\glb_srl_fifo(width=16,has_ifx=t...]
+Compiling architecture xilinx of entity axi_utils_v2_0_12.glb_ifx_slave [\glb_ifx_slave(width=16,has_ifx=...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=1,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=2,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=3,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=5,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=4,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.dpt_mem [\dpt_mem(c_xdevicefamily="zynq",...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.filt_mem [\filt_mem(c_xdevicefamily="zynq"...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.sp_mem [\sp_mem(c_xdevicefamily="zynq",c...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.filt_mem [\filt_mem(c_xdevicefamily="zynq"...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.cntrl_delay [\cntrl_delay(c_delay_len=0,c_mem...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=6,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.buff [\buff(c_xdevicefamily="zynq",c_d...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=0,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=0,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=0,c_xdevicefa...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(mask="11111111111111111...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.calc [\calc(c_xdevicefamily="zynq",c_p...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.addsub_mult_accum [\addsub_mult_accum(c_xdevicefami...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=1,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=0,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=1,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=4,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=0,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=2,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=5,c_xdevicefa...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.delay [\delay(c_delay_len=8,c_xdevicefa...]
+Compiling architecture xilinx of entity axi_utils_v2_0_12.glb_srl_fifo [\glb_srl_fifo(width=17,has_uvpro...]
+Compiling architecture xilinx of entity axi_utils_v2_0_12.glb_ifx_master [\glb_ifx_master(width=17)\]
+Compiling architecture synth of entity fir_compiler_v7_2_27.single_rate [\single_rate(c_xdevicefamily="zy...]
+Compiling architecture synth of entity fir_compiler_v7_2_27.fir_compiler_v7_2_27_viv [\fir_compiler_v7_2_27_viv(c_xdev...]
+Compiling architecture xilinx of entity fir_compiler_v7_2_27.fir_compiler_v7_2_27 [\fir_compiler_v7_2_27(c_xdevicef...]
+Compiling architecture d_fir_0_0_arch of entity work.d_fir_0_0 [d_fir_0_0_default]
+Compiling architecture sim of entity work.tb_gesture_core_fir_live
+Built simulation snapshot snap_tb_gesture_core_fir_live
+_v7_2_27(c_xdevicef...]
+Compiling architecture d_fir_0_0_arch of entity work.d_fir_0_0 [d_fir_0_0_default]
+Compiling architecture sim of entity work.tb_gesture_core_fir_live
+Built simulation snapshot snap_tb_gesture_core_fir_live
+
+[exit code 0]

@@ -1,0 +1,26 @@
+$ source $HOME/tools/xilinx-sdu/2026.1/Vivado/settings64.sh >/dev/null 2>&1 && xsim snap_tb_gesture_core_fir_live -R
+
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:47:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snap_tb_gesture_core_fir_live/xsim_script.tcl
+# xsim {snap_tb_gesture_core_fir_live} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: DBG live fork counts src=6 ring1=6 ring0=6 out=6 ring1_writes=24 ring0_writes=24
+Time: 678145 ns  Iteration: 0  Process: /tb_gesture_core_fir_live/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_live.vhd
+Note: TB_GESTURE_CORE_FIR_LIVE PASS
+Time: 678305 ns  Iteration: 0  Process: /tb_gesture_core_fir_live/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_live.vhd
+$stop called at time : 678305 ns : File "/wrk/ci/prod/2026.1/sw/continuous/3336/output/customer/vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" Line 2683
+run: Time (s): cpu = 00:00:00.02 ; elapsed = 00:02:18 . Memory (MB): peak = 1417.621 ; gain = 0.000 ; free physical = 3964 ; free virtual = 12572
+exit
+INFO: xsimkernel Simulation Memory Usage: 221336 KB (Peak: 286872 KB), Simulation CPU Usage: 124010 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 24 21:49:26 2026...
+
+[exit code 0]

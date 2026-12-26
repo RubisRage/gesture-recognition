@@ -1,0 +1,1211 @@
+{
+  "dataset": "dataset/dataset_converted (v2 converter)",
+  "manifest": {
+    "files_in": 2000,
+    "kept": 1990,
+    "skipped": 10,
+    "skipped_status_counts": {
+      "skipped: 103 samples < 104": 2,
+      "skipped: 12 samples < 104": 1,
+      "skipped: 16 samples < 104": 1,
+      "skipped: 13 samples < 104": 1,
+      "skipped: 51 samples < 104": 1,
+      "skipped: 83 samples < 104": 1,
+      "skipped: 96 samples < 104": 1,
+      "skipped: 80 samples < 104": 1,
+      "skipped: 66 samples < 104": 1
+    },
+    "dropped_rows": 1
+  },
+  "files_on_disk": 1990,
+  "missing_from_disk": [],
+  "extra_on_disk": [],
+  "counts": {
+    "per_user_label": {
+      "john": {
+        "circle": 97,
+        "idle": 100,
+        "square": 98,
+        "stroke": 100,
+        "triangle": 100
+      },
+      "blanka": {
+        "circle": 100,
+        "idle": 100,
+        "square": 100,
+        "stroke": 100,
+        "triangle": 100
+      },
+      "chris": {
+        "circle": 100,
+        "idle": 100,
+        "square": 100,
+        "stroke": 99,
+        "triangle": 98
+      },
+      "igor": {
+        "circle": 100,
+        "idle": 99,
+        "square": 100,
+        "stroke": 99,
+        "triangle": 100
+      }
+    },
+    "matches_meta": 1
+  },
+  "rows": {
+    "total": 509118,
+    "per_clip_min": 108,
+    "per_clip_median": 241.0,
+    "per_clip_max": 636,
+    "total_duration_s": 4876.04
+  },
+  "duration_s": {
+    "min": 1.028805,
+    "median": 2.3076,
+    "mean": 2.450269,
+    "max": 6.105525,
+    "p05": 1.561957,
+    "p95": 3.894075
+  },
+  "time_column": {
+    "format": "synthetic, time = seq * 9615 us",
+    "header_interval_s": 0.009615,
+    "unique_diffs_s": [
+      0.009615
+    ],
+    "n_unique_diffs": 1,
+    "max_deviation_from_9615us_s": 0.0,
+    "note": "real acquisition rate ~102 Hz per converter notes; not recoverable from timestamps"
+  },
+  "seq": {
+    "contiguous_all": 1,
+    "files_with_gaps": 0
+  },
+  "units": {
+    "accel_counts_per_g": 8192.0,
+    "accel_full_scale_g": 4.0,
+    "gyro_dps_per_count": 0.0175,
+    "gyro_full_scale_dps": 500.0,
+    "source": "meta.json (converter v2): gyro rescaled from +-250 dps to +-500 dps"
+  },
+  "channel_order_in_csv": [
+    "gx",
+    "gy",
+    "gz",
+    "ax",
+    "ay",
+    "az"
+  ],
+  "channel_stats": {
+    "gx": {
+      "min": -16382,
+      "max": 16382,
+      "mean": 19.724,
+      "std": 3986.749,
+      "p0.1": -16382.0,
+      "p1": -13284.0,
+      "p50": 7.0,
+      "p99": 12731.66,
+      "p99.9": 16382.0,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.0
+    },
+    "gy": {
+      "min": -16382,
+      "max": 16382,
+      "mean": -256.842,
+      "std": 2848.603,
+      "p0.1": -16380.0,
+      "p1": -9945.66,
+      "p50": 8.0,
+      "p99": 8882.0,
+      "p99.9": 14928.883,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.0
+    },
+    "gz": {
+      "min": -16382,
+      "max": 16382,
+      "mean": -95.228,
+      "std": 4440.576,
+      "p0.1": -16382.0,
+      "p1": -15308.98,
+      "p50": -23.0,
+      "p99": 15839.83,
+      "p99.9": 16382.0,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.0
+    },
+    "ax": {
+      "min": -32764,
+      "max": 32750,
+      "mean": -2566.868,
+      "std": 6690.009,
+      "p0.1": -27298.532,
+      "p1": -17696.0,
+      "p50": -3020.0,
+      "p99": 20135.66,
+      "p99.9": 31542.766,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.001218
+    },
+    "ay": {
+      "min": -32764,
+      "max": 13919,
+      "mean": -62.609,
+      "std": 4808.108,
+      "p0.1": -22799.766,
+      "p1": -13375.83,
+      "p50": 18.0,
+      "p99": 7847.0,
+      "p99.9": 8535.0,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.000102
+    },
+    "az": {
+      "min": -32750,
+      "max": 32764,
+      "mean": -2581.19,
+      "std": 5339.233,
+      "p0.1": -24639.064,
+      "p1": -16341.0,
+      "p50": -2434.0,
+      "p99": 10644.83,
+      "p99.9": 19700.766,
+      "frac_at_int16_limit": 0.0,
+      "frac_abs_ge_32000": 0.000145
+    }
+  },
+  "structure": {
+    "heuristic": "active sample = |gyro| > 15 dps (audit only); quiet margins = samples before first / after last active sample",
+    "by_label": {
+      "circle": {
+        "active_frac_q05": 0.702,
+        "active_frac_median": 0.888,
+        "active_frac_q95": 1.0,
+        "quiet_start_median_samples": 15.0,
+        "quiet_start_p90_samples": 50.4,
+        "quiet_end_median_samples": 0.0,
+        "quiet_end_p90_samples": 5.4,
+        "quiet_end_max_samples": 342
+      },
+      "idle": {
+        "active_frac_q05": 0.0,
+        "active_frac_median": 0.0,
+        "active_frac_q95": 0.339,
+        "quiet_start_median_samples": 254.0,
+        "quiet_start_p90_samples": 359.4,
+        "quiet_end_median_samples": 258.0,
+        "quiet_end_p90_samples": 361.2,
+        "quiet_end_max_samples": 635
+      },
+      "square": {
+        "active_frac_q05": 0.69,
+        "active_frac_median": 0.817,
+        "active_frac_q95": 0.964,
+        "quiet_start_median_samples": 33.5,
+        "quiet_start_p90_samples": 61.0,
+        "quiet_end_median_samples": 1.0,
+        "quiet_end_p90_samples": 17.0,
+        "quiet_end_max_samples": 115
+      },
+      "stroke": {
+        "active_frac_q05": 0.358,
+        "active_frac_median": 0.641,
+        "active_frac_q95": 0.937,
+        "quiet_start_median_samples": 44.0,
+        "quiet_start_p90_samples": 80.0,
+        "quiet_end_median_samples": 8.5,
+        "quiet_end_p90_samples": 83.9,
+        "quiet_end_max_samples": 384
+      },
+      "triangle": {
+        "active_frac_q05": 0.677,
+        "active_frac_median": 0.796,
+        "active_frac_q95": 0.941,
+        "quiet_start_median_samples": 36.0,
+        "quiet_start_p90_samples": 55.0,
+        "quiet_end_median_samples": 0.0,
+        "quiet_end_p90_samples": 21.0,
+        "quiet_end_max_samples": 188
+      }
+    },
+    "gesture_clips": {
+      "n": 1591,
+      "active_frac_min": 0.214,
+      "active_frac_q05": 0.467,
+      "active_frac_median": 0.799,
+      "active_frac_lt_0.5": 89,
+      "quiet_start_zero": 245,
+      "quiet_end_zero": 855,
+      "quiet_end_ge_104": 30,
+      "quiet_end_ge_208": 6,
+      "quiet_end_max_samples": 384
+    },
+    "idle_clips": {
+      "n": 399,
+      "gyro_rms_gt_10": 31,
+      "gyro_rms_gt_20": 22,
+      "gyro_rms_gt_50": 9,
+      "gyro_rms_gt_100": 2,
+      "gyro_rms_gt_20_by_user": {
+        "john": 6,
+        "blanka": 1,
+        "chris": 1,
+        "igor": 14
+      },
+      "active_frac_gt_0.05": 44,
+      "active_frac_gt_0.05_by_user": {
+        "john": 11,
+        "blanka": 4,
+        "chris": 3,
+        "igor": 26
+      },
+      "active_frac_quantiles": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "0.9": 0.065,
+        "0.95": 0.339,
+        "0.99": 0.616,
+        "1.0": 0.99
+      },
+      "flagged_count": 44,
+      "flagged_file": "ml/results/dataset/idle_contaminated.csv"
+    }
+  },
+  "saturation": {
+    "accel_abs_max_observed": 32764,
+    "int16_limit_hits": 0,
+    "sample_counts_at_or_above": {
+      "32000": 746,
+      "32500": 625,
+      "32600": 588,
+      "32700": 541,
+      "32764": 156
+    },
+    "accel_samples_ge_32000_per_channel": {
+      "ax": 620,
+      "ay": 52,
+      "az": 74
+    },
+    "clips_with_accel_ge_32000": 136,
+    "clips_with_accel_ge_32000_by_label": {
+      "circle": 40,
+      "idle": 0,
+      "square": 80,
+      "stroke": 11,
+      "triangle": 5
+    },
+    "clips_with_accel_eq_32764": 31,
+    "samples_at_32764": 156,
+    "note": "accel full scale +-4 g = +-32768 counts; |accel| repeatedly reaches 32764 in fast gestures (clipping at acquisition)"
+  },
+  "channel_correlation": {
+    "gx": {
+      "gx": 1.0,
+      "gy": -0.0079,
+      "gz": -0.0608,
+      "ax": 0.0696,
+      "ay": 0.0459,
+      "az": -0.0305
+    },
+    "gy": {
+      "gx": -0.0079,
+      "gy": 1.0,
+      "gz": -0.0556,
+      "ax": 0.0373,
+      "ay": 0.031,
+      "az": -0.0558
+    },
+    "gz": {
+      "gx": -0.0608,
+      "gy": -0.0556,
+      "gz": 1.0,
+      "ax": 0.0476,
+      "ay": 0.0109,
+      "az": 0.0565
+    },
+    "ax": {
+      "gx": 0.0696,
+      "gy": 0.0373,
+      "gz": 0.0476,
+      "ax": 1.0,
+      "ay": 0.0194,
+      "az": 0.0186
+    },
+    "ay": {
+      "gx": 0.0459,
+      "gy": 0.031,
+      "gz": 0.0109,
+      "ax": 0.0194,
+      "ay": 1.0,
+      "az": 0.217
+    },
+    "az": {
+      "gx": -0.0305,
+      "gy": -0.0558,
+      "gz": 0.0565,
+      "ax": 0.0186,
+      "ay": 0.217,
+      "az": 1.0
+    }
+  },
+  "activity": {
+    "by_label_median": {
+      "circle": {
+        "gyro_rms_dps": 155.45,
+        "accel_dyn_rms_g": 0.895
+      },
+      "idle": {
+        "gyro_rms_dps": 2.704,
+        "accel_dyn_rms_g": 0.0232
+      },
+      "square": {
+        "gyro_rms_dps": 110.82,
+        "accel_dyn_rms_g": 0.8513
+      },
+      "stroke": {
+        "gyro_rms_dps": 109.067,
+        "accel_dyn_rms_g": 0.775
+      },
+      "triangle": {
+        "gyro_rms_dps": 121.99,
+        "accel_dyn_rms_g": 0.8669
+      }
+    },
+    "idle": {
+      "mean_accel_g_min": 0.965442,
+      "mean_accel_g_median": 0.991504,
+      "mean_accel_g_max": 1.099045,
+      "gyro_rms_dps_median": 2.703646,
+      "accel_dyn_rms_g_median": 0.023245
+    },
+    "idle_matches_meta": 1,
+    "idle_mean_accel_vector_by_user": {
+      "john": {
+        "n": 100,
+        "mean_accel_vec_g": [
+          -0.0212,
+          0.7763,
+          -0.1304
+        ],
+        "mean_accel_magnitude_of_mean_vec_g": 0.7875
+      },
+      "blanka": {
+        "n": 100,
+        "mean_accel_vec_g": [
+          0.0478,
+          -0.0876,
+          -0.9841
+        ],
+        "mean_accel_magnitude_of_mean_vec_g": 0.9891
+      },
+      "chris": {
+        "n": 100,
+        "mean_accel_vec_g": [
+          -0.4348,
+          0.1421,
+          -0.143
+        ],
+        "mean_accel_magnitude_of_mean_vec_g": 0.4793
+      },
+      "igor": {
+        "n": 99,
+        "mean_accel_vec_g": [
+          -0.2625,
+          0.0234,
+          -0.206
+        ],
+        "mean_accel_magnitude_of_mean_vec_g": 0.3345
+      }
+    }
+  },
+  "anomalies": {
+    "counts": {
+      "parse_errors": 0,
+      "header_errors": 0,
+      "row_count_mismatch": 0,
+      "seq_gaps": 0,
+      "time_grid_mismatch": 0,
+      "time_not_monotonic": 0,
+      "out_of_int16": 0,
+      "constant_channel": 0,
+      "saturated_clips": 0,
+      "near_saturated_clips": 136,
+      "clipped_32764_clips": 31,
+      "glitch_clips": 0,
+      "stdout": 0,
+      "duplicates": 0
+    },
+    "manifest_skipped": [
+      {
+        "source": "stroke/stroke_chris_1796660750446_r043.csv",
+        "user": "chris",
+        "label": "stroke",
+        "samples": 12,
+        "status": "skipped: 12 samples < 104"
+      },
+      {
+        "source": "triangle/triangle_chris_1796661397281_r038.csv",
+        "user": "chris",
+        "label": "triangle",
+        "samples": 16,
+        "status": "skipped: 16 samples < 104"
+      },
+      {
+        "source": "triangle/triangle_chris_1796661447778_r054.csv",
+        "user": "chris",
+        "label": "triangle",
+        "samples": 13,
+        "status": "skipped: 13 samples < 104"
+      },
+      {
+        "source": "idle/idle_igor_1796732710880_r088.csv",
+        "user": "igor",
+        "label": "idle",
+        "samples": 51,
+        "status": "skipped: 51 samples < 104"
+      },
+      {
+        "source": "stroke/stroke_igor_1796733628592_r080.csv",
+        "user": "igor",
+        "label": "stroke",
+        "samples": 83,
+        "status": "skipped: 83 samples < 104"
+      },
+      {
+        "source": "circle/circle_john_1796677442448_r005.csv",
+        "user": "john",
+        "label": "circle",
+        "samples": 96,
+        "status": "skipped: 96 samples < 104"
+      },
+      {
+        "source": "circle/circle_john_1796677557936_r045.csv",
+        "user": "john",
+        "label": "circle",
+        "samples": 103,
+        "status": "skipped: 103 samples < 104"
+      },
+      {
+        "source": "circle/circle_john_1796677624882_r063.csv",
+        "user": "john",
+        "label": "circle",
+        "samples": 80,
+        "status": "skipped: 80 samples < 104"
+      },
+      {
+        "source": "square/square_john_1796677903494_r029.csv",
+        "user": "john",
+        "label": "square",
+        "samples": 103,
+        "status": "skipped: 103 samples < 104"
+      },
+      {
+        "source": "square/square_john_1796678036720_r060.csv",
+        "user": "john",
+        "label": "square",
+        "samples": 66,
+        "status": "skipped: 66 samples < 104"
+      }
+    ],
+    "details": {
+      "parse_errors": [],
+      "header_errors": [],
+      "row_count_mismatch": [],
+      "seq_gaps": [],
+      "time_grid_mismatch": [],
+      "time_not_monotonic": [],
+      "out_of_int16": [],
+      "constant_channel": [],
+      "saturated_clips": [],
+      "near_saturated_clips": [
+        {
+          "file": "session_blanka/circle/circle_003.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_006.csv",
+          "hits": 12
+        },
+        {
+          "file": "session_blanka/circle/circle_010.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_013.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/circle/circle_015.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/circle/circle_016.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_017.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/circle/circle_018.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/circle/circle_021.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/circle/circle_022.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_023.csv",
+          "hits": 10
+        },
+        {
+          "file": "session_blanka/circle/circle_025.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_026.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_027.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_028.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/circle/circle_033.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/circle/circle_035.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/circle/circle_040.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/circle/circle_041.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/circle/circle_042.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_044.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/circle/circle_049.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/circle/circle_050.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_051.csv",
+          "hits": 11
+        },
+        {
+          "file": "session_blanka/circle/circle_052.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/circle/circle_053.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/circle/circle_064.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/circle/circle_096.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/circle/circle_097.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/circle/circle_098.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/square/square_001.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_002.csv",
+          "hits": 9
+        },
+        {
+          "file": "session_blanka/square/square_003.csv",
+          "hits": 9
+        },
+        {
+          "file": "session_blanka/square/square_004.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_005.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_006.csv",
+          "hits": 11
+        },
+        {
+          "file": "session_blanka/square/square_007.csv",
+          "hits": 14
+        },
+        {
+          "file": "session_blanka/square/square_008.csv",
+          "hits": 15
+        },
+        {
+          "file": "session_blanka/square/square_009.csv",
+          "hits": 10
+        },
+        {
+          "file": "session_blanka/square/square_010.csv",
+          "hits": 13
+        },
+        {
+          "file": "session_blanka/square/square_011.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_012.csv",
+          "hits": 11
+        },
+        {
+          "file": "session_blanka/square/square_013.csv",
+          "hits": 13
+        },
+        {
+          "file": "session_blanka/square/square_014.csv",
+          "hits": 8
+        },
+        {
+          "file": "session_blanka/square/square_015.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/square/square_016.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/square/square_017.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_018.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_022.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_023.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_024.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_025.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_026.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_027.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_030.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/square/square_031.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_032.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_033.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_034.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/square/square_035.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_037.csv",
+          "hits": 8
+        },
+        {
+          "file": "session_blanka/square/square_039.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_040.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_041.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/square/square_042.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/square/square_044.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/square/square_045.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_049.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_050.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_051.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_052.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/square/square_057.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/square/square_059.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_060.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/square/square_061.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/square/square_066.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/square/square_072.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/square/square_074.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_080.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/square/square_083.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/square/square_084.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/square/square_085.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/square/square_087.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/square/square_090.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/stroke/stroke_004.csv",
+          "hits": 12
+        },
+        {
+          "file": "session_blanka/stroke/stroke_006.csv",
+          "hits": 16
+        },
+        {
+          "file": "session_blanka/stroke/stroke_007.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/stroke/stroke_016.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_blanka/stroke/stroke_018.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/stroke/stroke_020.csv",
+          "hits": 16
+        },
+        {
+          "file": "session_blanka/stroke/stroke_022.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_blanka/stroke/stroke_024.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_blanka/stroke/stroke_081.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_blanka/stroke/stroke_097.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_blanka/triangle/triangle_069.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_blanka/triangle/triangle_085.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_blanka/triangle/triangle_095.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_chris/circle/circle_023.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_chris/circle/circle_061.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_chris/circle/circle_062.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_chris/circle/circle_063.csv",
+          "hits": 9
+        },
+        {
+          "file": "session_chris/circle/circle_066.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_chris/circle/circle_067.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_chris/circle/circle_090.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_chris/circle/circle_092.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_chris/circle/circle_093.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_chris/square/square_021.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_chris/square/square_022.csv",
+          "hits": 7
+        },
+        {
+          "file": "session_chris/square/square_023.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_chris/square/square_026.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_chris/square/square_049.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_chris/square/square_051.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_chris/square/square_053.csv",
+          "hits": 11
+        },
+        {
+          "file": "session_chris/square/square_054.csv",
+          "hits": 9
+        },
+        {
+          "file": "session_chris/square/square_057.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_chris/square/square_059.csv",
+          "hits": 11
+        },
+        {
+          "file": "session_chris/square/square_060.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_chris/square/square_085.csv",
+          "hits": 8
+        },
+        {
+          "file": "session_chris/square/square_086.csv",
+          "hits": 6
+        },
+        {
+          "file": "session_chris/square/square_087.csv",
+          "hits": 13
+        },
+        {
+          "file": "session_chris/square/square_088.csv",
+          "hits": 13
+        },
+        {
+          "file": "session_chris/square/square_089.csv",
+          "hits": 8
+        },
+        {
+          "file": "session_chris/square/square_090.csv",
+          "hits": 8
+        },
+        {
+          "file": "session_chris/square/square_091.csv",
+          "hits": 9
+        },
+        {
+          "file": "session_chris/square/square_092.csv",
+          "hits": 10
+        },
+        {
+          "file": "session_chris/square/square_093.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_chris/square/square_096.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_chris/square/square_097.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_chris/square/square_099.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_chris/square/square_100.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_chris/stroke/stroke_047.csv",
+          "hits": 2
+        },
+        {
+          "file": "session_chris/triangle/triangle_086.csv",
+          "hits": 3
+        },
+        {
+          "file": "session_chris/triangle/triangle_087.csv",
+          "hits": 5
+        },
+        {
+          "file": "session_igor/circle/circle_074.csv",
+          "hits": 4
+        },
+        {
+          "file": "session_igor/square/square_023.csv",
+          "hits": 1
+        },
+        {
+          "file": "session_igor/square/square_091.csv",
+          "hits": 5
+        }
+      ],
+      "clipped_32764_clips": [
+        {
+          "file": "session_blanka/square/square_010.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_blanka/square/square_012.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_blanka/stroke/stroke_004.csv",
+          "samples": 10
+        },
+        {
+          "file": "session_blanka/stroke/stroke_006.csv",
+          "samples": 9
+        },
+        {
+          "file": "session_blanka/stroke/stroke_007.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_blanka/stroke/stroke_016.csv",
+          "samples": 3
+        },
+        {
+          "file": "session_blanka/stroke/stroke_020.csv",
+          "samples": 11
+        },
+        {
+          "file": "session_blanka/stroke/stroke_024.csv",
+          "samples": 5
+        },
+        {
+          "file": "session_blanka/stroke/stroke_081.csv",
+          "samples": 4
+        },
+        {
+          "file": "session_chris/square/square_022.csv",
+          "samples": 3
+        },
+        {
+          "file": "session_chris/square/square_023.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_chris/square/square_026.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_chris/square/square_049.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_chris/square/square_051.csv",
+          "samples": 2
+        },
+        {
+          "file": "session_chris/square/square_053.csv",
+          "samples": 9
+        },
+        {
+          "file": "session_chris/square/square_054.csv",
+          "samples": 6
+        },
+        {
+          "file": "session_chris/square/square_059.csv",
+          "samples": 9
+        },
+        {
+          "file": "session_chris/square/square_060.csv",
+          "samples": 3
+        },
+        {
+          "file": "session_chris/square/square_085.csv",
+          "samples": 6
+        },
+        {
+          "file": "session_chris/square/square_086.csv",
+          "samples": 4
+        },
+        {
+          "file": "session_chris/square/square_087.csv",
+          "samples": 10
+        },
+        {
+          "file": "session_chris/square/square_088.csv",
+          "samples": 9
+        },
+        {
+          "file": "session_chris/square/square_089.csv",
+          "samples": 3
+        },
+        {
+          "file": "session_chris/square/square_090.csv",
+          "samples": 6
+        },
+        {
+          "file": "session_chris/square/square_091.csv",
+          "samples": 7
+        },
+        {
+          "file": "session_chris/square/square_092.csv",
+          "samples": 8
+        },
+        {
+          "file": "session_chris/square/square_093.csv",
+          "samples": 1
+        },
+        {
+          "file": "session_chris/square/square_096.csv",
+          "samples": 5
+        },
+        {
+          "file": "session_chris/square/square_097.csv",
+          "samples": 4
+        },
+        {
+          "file": "session_chris/square/square_099.csv",
+          "samples": 4
+        },
+        {
+          "file": "session_chris/triangle/triangle_087.csv",
+          "samples": 3
+        }
+      ],
+      "duplicate_groups": [],
+      "glitch_clips": []
+    }
+  },
+  "checks": {
+    "files_on_disk_eq_manifest_kept": 1,
+    "no_missing_or_extra_files": 1,
+    "counts_match_meta": 1,
+    "samples_match_manifest": 1,
+    "seq_contiguous_all": 1,
+    "time_grid_consistent": 1,
+    "all_values_int16": 1,
+    "no_parse_errors": 1,
+    "idle_matches_meta": 1,
+    "glitches_256_match_meta": 1
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "model": "snn",
+  "condition": "raw",
+  "config_name": "snn_64",
+  "config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "seed": 0,
+  "block": 3,
+  "theta": 0.05,
+  "encoding_mode": "delta",
+  "encoding": {
+    "mode": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+    "time_steps": 50,
+    "theta_i": 19,
+    "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+  },
+  "train_recipe": {
+    "optimizer": "AdamW",
+    "epochs": 150,
+    "patience": 40,
+    "batch": 64,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "class_weight": "weighted",
+    "grad_clip": 5.0,
+    "augment": true,
+    "augment_prob": 0.5,
+    "encoder": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "selection_metric": "validation macro-F1",
+    "quantization": "lecture8_scale128_int16_int32_shift7"
+  },
+  "best_epoch": 102,
+  "epochs_run": 142,
+  "train_time_s": 235.18433594703674,
+  "checkpoint": "ml/results/models/snn/raw/model.pt",
+  "fixed_bundle": "ml/results/models/snn/raw/fixed.npz",
+  "fixed_meta": "ml/results/models/snn/raw/fixed.json",
+  "val_metrics_float": {
+    "accuracy": 0.7791465024197096,
+    "macro_f1": 0.727728942627411,
+    "per_class": {
+      "circle": {
+        "precision": 0.8466257668711656,
+        "recall": 0.8313253012048193,
+        "f1": 0.8389057750759878,
+        "support": 498
+      },
+      "idle": {
+        "precision": 0.980072463768116,
+        "recall": 1.0,
+        "f1": 0.989935956084172,
+        "support": 541
+      },
+      "square": {
+        "precision": 0.7435897435897436,
+        "recall": 0.7238689547581904,
+        "f1": 0.733596837944664,
+        "support": 641
+      },
+      "stroke": {
+        "precision": 0.35071090047393366,
+        "recall": 0.5323741007194245,
+        "f1": 0.4228571428571429,
+        "support": 139
+      },
+      "triangle": {
+        "precision": 0.7002518891687658,
+        "recall": 0.6123348017621145,
+        "f1": 0.6533490011750881,
+        "support": 454
+      }
+    },
+    "confusion_matrix": [
+      [
+        414,
+        6,
+        28,
+        21,
+        29
+      ],
+      [
+        0,
+        541,
+        0,
+        0,
+        0
+      ],
+      [
+        30,
+        5,
+        464,
+        65,
+        77
+      ],
+      [
+        34,
+        0,
+        18,
+        74,
+        13
+      ],
+      [
+        11,
+        0,
+        114,
+        51,
+        278
+      ]
+    ],
+    "n": 2273
+  },
+  "val_metrics_fixed": {
+    "accuracy": 0.7712274527056753,
+    "macro_f1": 0.7195192622033123,
+    "per_class": {
+      "circle": {
+        "precision": 0.8532494758909853,
+        "recall": 0.8172690763052208,
+        "f1": 0.8348717948717949,
+        "support": 498
+      },
+      "idle": {
+        "precision": 0.9783001808318263,
+        "recall": 1.0,
+        "f1": 0.9890310786106032,
+        "support": 541
+      },
+      "square": {
+        "precision": 0.7404458598726115,
+        "recall": 0.7254290171606864,
+        "f1": 0.7328605200945626,
+        "support": 641
+      },
+      "stroke": {
+        "precision": 0.312,
+        "recall": 0.5611510791366906,
+        "f1": 0.40102827763496146,
+        "support": 139
+      },
+      "triangle": {
+        "precision": 0.7178082191780822,
+        "recall": 0.5770925110132159,
+        "f1": 0.6398046398046398,
+        "support": 454
+      }
+    },
+    "confusion_matrix": [
+      [
+        407,
+        6,
+        23,
+        37,
+        25
+      ],
+      [
+        0,
+        541,
+        0,
+        0,
+        0
+      ],
+      [
+        32,
+        6,
+        465,
+        72,
+        66
+      ],
+      [
+        31,
+        0,
+        18,
+        78,
+        12
+      ],
+      [
+        7,
+        0,
+        122,
+        63,
+        262
+      ]
+    ],
+    "n": 2273
+  },
+  "float_fixed_agreement": 0.9384073911130665,
+  "complexity": {
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "params_deploy": 5317,
+    "dense_synapses": 5184,
+    "neuron_updates_per_step": 133,
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "n_params": 5317,
+  "activity": {
+    "n_windows": 2273,
+    "time_steps": 50,
+    "input_channels": 12,
+    "input_spikes_total": 353536,
+    "input_spike_rate": 0.25922862589822554,
+    "input_sparse_fraction": 0.7407713741017745,
+    "mean_spikes_per_window": 155.53717553893532,
+    "std_spikes_per_window": 92.18522524744945,
+    "pos_fraction_of_spikes": 0.5018781679942071,
+    "per_axis_positive_mean": [
+      0.28139023317201933,
+      0.3111834579850418,
+      0.2144918609766828,
+      0.25400791904971404,
+      0.21370875494940608,
+      0.2864320281566212
+    ],
+    "per_axis_negative_mean": [
+      0.2491684997800264,
+      0.32117025956885176,
+      0.23636603607567092,
+      0.2566739991201056,
+      0.2113418389793225,
+      0.27480862296524416
+    ],
+    "hidden1_firing_rate": 0.12727700175978882,
+    "hidden2_firing_rate": 0.10610921689397272,
+    "hidden1_sparse_fraction": 0.8727229833602905,
+    "hidden2_sparse_fraction": 0.8938907980918884,
+    "hidden1_total_spikes": 925762,
+    "hidden2_total_spikes": 771796,
+    "synaptic_events_total": 85734052,
+    "synaptic_events_per_window": 37718.456665200174,
+    "dense_synapses": 5184,
+    "neuron_updates_per_window": 6650
+  },
+  "time_steps": 50,
+  "dense_macs_per_window": 259200,
+  "neuron_updates_per_window": 6650,
+  "synaptic_events_per_window": 37718.456665200174,
+  "encoder_ops_per_window": 1500,
+  "total_ops_per_window_dense": 267350,
+  "total_ops_per_window_event": 45868
+}

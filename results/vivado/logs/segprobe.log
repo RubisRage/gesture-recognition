@@ -1,0 +1,65 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 20:49:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/rubisrage/.claude/jobs/45bffe42/tmp/segprobe.tcl
+# open_project /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_raw_replay/gesture_cnn_raw_replay.xpr
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part 'tul.com.tw:pynq-z2:part0:1.0' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_raw/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/rubisrage/tools/xilinx-sdu/2026.1/data/ip'.
+INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_raw_replay/gesture_cnn_raw_replay.srcs/sources_1/bd/design_1/design_1.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994.
+Utility IP Component Instances:
+ design_1_const_zero_1b_0
+# open_bd_design /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_raw_replay/gesture_cnn_raw_replay.srcs/sources_1/bd/design_1/design_1.bd
+Reading block design file </home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_raw_replay/gesture_cnn_raw_replay.srcs/sources_1/bd/design_1/design_1.bd>...
+Adding component instance block -- xilinx.com:ip:processing_system7:5.5 - processing_system7_0
+Adding component instance block -- xilinx.com:ip:proc_sys_reset:5.0 - rst_ps7_0_100M
+Adding component instance block -- xilinx.com:module_ref:gesture_pl_raw_replay:1.0 - u_pl
+Adding component instance block -- xilinx.com:hls:cnn_accel_raw:1.0 - model_core
+Adding component instance block -- xilinx.com:ip:blk_mem_gen:8.4 - model_input_bram
+Adding component instance block -- xilinx.com:ip:axi_bram_ctrl:4.1 - input_bram_ctrl
+Adding component instance block -- xilinx.com:ip:blk_mem_gen:8.4 - ring0_bram
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - const_zero_1b
+Adding component instance block -- xilinx.com:ip:axi_bram_ctrl:4.1 - ring0_bram_ctrl
+Adding component instance block -- xilinx.com:ip:smartconnect:1.0 - smartconnect_0
+Excluding slave segment /model_core/s_axi_control/Reg from address space /model_core/Data_m_axi_gmem.
+Excluding slave segment /ring0_bram_ctrl/S_AXI/Mem0 from address space /model_core/Data_m_axi_gmem.
+Excluding slave segment /u_pl/s_axi/reg0 from address space /model_core/Data_m_axi_gmem.
+Successfully read diagram <design_1> from block design file </home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_raw_replay/gesture_cnn_raw_replay.srcs/sources_1/bd/design_1/design_1.bd>
+# puts "SPACES=[get_bd_addr_spaces]"
+SPACES=/input_bram_ctrl/S_AXI /model_core/Data_m_axi_gmem /model_core/s_axi_control /processing_system7_0/Data /ring0_bram_ctrl/S_AXI /u_pl/s_axi
+# foreach sp [get_bd_addr_spaces] {
+#   puts "SPACE=$sp NAME=[get_property NAME $sp] PATH=[get_property PATH $sp]"
+#   foreach seg [get_bd_addr_segs -quiet -of_objects $sp] {
+#     puts "  SEG=$seg NAME=[get_property NAME $seg] PATH=[get_property PATH $seg] OFF=[get_property OFFSET $seg] RANGE=[get_property RANGE $seg]"
+#   }
+# }
+SPACE=/input_bram_ctrl/S_AXI NAME=S_AXI PATH=/input_bram_ctrl/S_AXI
+  SEG=/input_bram_ctrl/S_AXI/Mem0 NAME=Mem0 PATH= OFF= RANGE=0x00001000
+SPACE=/model_core/Data_m_axi_gmem NAME=Data_m_axi_gmem PATH=/model_core/Data_m_axi_gmem
+  SEG=/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0 NAME=SEG_input_bram_ctrl_Mem0 PATH=/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0 OFF=0x0000000040000000 RANGE=0x0000000000002000
+SPACE=/model_core/s_axi_control NAME=s_axi_control PATH=/model_core/s_axi_control
+  SEG=/model_core/s_axi_control/Reg NAME=Reg PATH= OFF= RANGE=0x00010000
+SPACE=/processing_system7_0/Data NAME=Data PATH=/processing_system7_0/Data
+  SEG=/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0 NAME=SEG_input_bram_ctrl_Mem0 PATH=/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0 OFF=0x40000000 RANGE=0x00002000
+  SEG=/processing_system7_0/Data/SEG_model_core_Reg NAME=SEG_model_core_Reg PATH=/processing_system7_0/Data/SEG_model_core_Reg OFF=0x43C00000 RANGE=0x00010000
+  SEG=/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0 NAME=SEG_ring0_bram_ctrl_Mem0 PATH=/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0 OFF=0x40004000 RANGE=0x00004000
+  SEG=/processing_system7_0/Data/SEG_u_pl_reg0 NAME=SEG_u_pl_reg0 PATH=/processing_system7_0/Data/SEG_u_pl_reg0 OFF=0x43C10000 RANGE=0x00001000
+SPACE=/ring0_bram_ctrl/S_AXI NAME=S_AXI PATH=/ring0_bram_ctrl/S_AXI
+  SEG=/ring0_bram_ctrl/S_AXI/Mem0 NAME=Mem0 PATH= OFF= RANGE=0x00001000
+SPACE=/u_pl/s_axi NAME=s_axi PATH=/u_pl/s_axi
+  SEG=/u_pl/s_axi/reg0 NAME=reg0 PATH= OFF= RANGE=0x00001000
+# puts "SEGPROBE_DONE"
+SEGPROBE_DONE
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 20:49:39 2026...

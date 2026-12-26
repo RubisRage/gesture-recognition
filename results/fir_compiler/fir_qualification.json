@@ -1,0 +1,41 @@
+{
+  "schema": "fir-standalone-qual-v1",
+  "generated_at": "2026-12-24T19:39:24+00:00",
+  "part": "xc7z020clg400-1",
+  "tool": "Vivado 2026.1",
+  "clock_mhz": 100.0,
+  "clock_period_ns": 10.0,
+  "input_delay_ns": 1.0,
+  "output_delay_ns": 1.0,
+  "frozen_coefficients": "ml/coeffs/fir.json",
+  "derived_coe": "results/fir_compiler/fir_real.coe",
+  "mif_check": "PASS",
+  "config": {
+    "C_DATA_MEMTYPE": "1",
+    "C_DATA_MEM_PACKING": "1",
+    "C_LATENCY": "37",
+    "C_COEF_FILE_LINES": "28"
+  },
+  "wns_ns": 5.9144439697265625,
+  "whs_ns": 0.01277905516326427,
+  "timing_met": true,
+  "utilization": {
+    "lut": 96,
+    "ff": 196,
+    "bram": 0.5,
+    "dsp": 1
+  },
+  "pass": true,
+  "artifacts": {
+    "timing_summary": "results/fir_compiler/timing_summary.rpt",
+    "timing_setup": "results/fir_compiler/timing_setup.rpt",
+    "timing_hold": "results/fir_compiler/timing_hold.rpt",
+    "utilization": "results/fir_compiler/utilization.rpt",
+    "utilization_hierarchical": "results/fir_compiler/utilization_hierarchical.rpt",
+    "clock_utilization": "results/fir_compiler/clock_utilization.rpt",
+    "design_analysis": "results/fir_compiler/design_analysis.rpt",
+    "mif": "results/fir_compiler/d_fir_0_0.mif",
+    "coe": "results/fir_compiler/fir_real.coe",
+    "vivado_log": "results/fir_compiler/work/vivado_qual.log"
+  }
+}

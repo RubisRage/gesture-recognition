@@ -1,0 +1,28 @@
+$ source $HOME/tools/xilinx-sdu/2026.1/Vivado/settings64.sh >/dev/null 2>&1 && xsim snap_tb_gesture_core_fir_replay -R
+
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:46:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snap_tb_gesture_core_fir_replay/xsim_script.tcl
+# xsim {snap_tb_gesture_core_fir_replay} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: DBG fir core warm steady last_latency=182
+Time: 99955 ns  Iteration: 0  Process: /tb_gesture_core_fir_replay/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_replay.vhd
+Note: DBG fir core warm busy_cycles=9804
+Time: 99995 ns  Iteration: 0  Process: /tb_gesture_core_fir_replay/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_replay.vhd
+Note: TB_GESTURE_CORE_FIR_REPLAY PASS
+Time: 332015 ns  Iteration: 0  Process: /tb_gesture_core_fir_replay/stim  File: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_replay.vhd
+$stop called at time : 332015 ns
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:45 . Memory (MB): peak = 1417.621 ; gain = 0.000 ; free physical = 11865 ; free virtual = 20310
+exit
+INFO: xsimkernel Simulation Memory Usage: 155132 KB (Peak: 212468 KB), Simulation CPU Usage: 45740 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 24 21:46:51 2026...
+
+[exit code 0]

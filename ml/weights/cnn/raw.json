@@ -1,0 +1,130 @@
+{
+  "model": "cnn",
+  "condition": "raw",
+  "config_name": "ds_cnn",
+  "config": {
+    "conv_ch": 64,
+    "dw_ch": 64,
+    "pw_ch": 32,
+    "kernel": 3,
+    "maxpool": 2,
+    "avg_pool": 15,
+    "avg_bins": 5,
+    "pool": "max"
+  },
+  "seed": 1,
+  "fixed_point": {
+    "kind": "ds_cnn_1d_fixed",
+    "architecture": "ds_cnn_1d",
+    "config": {
+      "conv_ch": 64,
+      "dw_ch": 64,
+      "pw_ch": 32,
+      "kernel": 3,
+      "maxpool": 2,
+      "avg_pool": 15,
+      "avg_bins": 5,
+      "pool": "max"
+    },
+    "input_f": 8,
+    "input_bits": 16,
+    "data_bits": 16,
+    "data_frac": 8,
+    "acc_bits": 24,
+    "acc_frac": 12,
+    "weight_scale": 256,
+    "acc_scale": 4096,
+    "requant_shift": 4,
+    "rounding": "round_half_even",
+    "avg_pool_kernel": 15,
+    "avg_pool_bins": 5,
+    "global_pool": "max",
+    "maxpool": 2,
+    "quantization": {
+      "scheme": "class_q8_8_q12_12_folded_bn",
+      "bn_folded": true,
+      "per_tensor_calibration": false,
+      "n_saturated_weights": 0,
+      "n_saturated_biases": 0,
+      "max_abs_folded_weight": 9.214620510900488,
+      "max_abs_folded_bias": 4.365490024411585
+    },
+    "blocks": {
+      "conv1": {
+        "w_shape": [
+          64,
+          6,
+          3
+        ],
+        "b_shape": [
+          64
+        ],
+        "kernel": 3,
+        "padding": 1,
+        "groups": 1,
+        "weight_tensor": "conv1_w",
+        "bias_tensor": "conv1_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "dw": {
+        "w_shape": [
+          64,
+          1,
+          3
+        ],
+        "b_shape": [
+          64
+        ],
+        "kernel": 3,
+        "padding": 1,
+        "groups": 64,
+        "weight_tensor": "dw_w",
+        "bias_tensor": "dw_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "pw": {
+        "w_shape": [
+          32,
+          64,
+          1
+        ],
+        "b_shape": [
+          32
+        ],
+        "weight_tensor": "pw_w",
+        "bias_tensor": "pw_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "head": {
+        "w_shape": [
+          5,
+          32
+        ],
+        "b_shape": [
+          5
+        ],
+        "weight_tensor": "head_w",
+        "bias_tensor": "head_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      }
+    }
+  },
+  "quantization_rules": {
+    "scheme": "Lecture 7 / teacher-style folded-batch-norm DS-CNN quantization: Q8.8 data, Q12.12 24-bit accumulator, no calibration",
+    "batch_norm": "folded into conv1, depthwise and pointwise weights/biases at export; classifier has no BN (same as teacher export)",
+    "input": "signed int16 Q8.8 (q = round_half_even(x * 256), saturate int16), represented range [-128, 127.99609375]",
+    "weights": "folded weights quantized to signed int16 Q8.8 (q = round_half_even(w * 256), saturate int16); no per-tensor scale search",
+    "bias": "folded biases quantized to signed int16 Q8.8 (q = round_half_even(b * 256), saturate int16)",
+    "accumulator": "signed 24-bit Q12.12 (scale 4096, int64 storage with saturation clamp [-2^23, 2^23-1]); Q8.8 x Q8.8 products are Q16.16 and are requantized to Q12.12 with round-half-even >>4 before accumulation; biases shift <<4 into Q12.12",
+    "relu": "clamp Q12.12 accumulator >= 0, then requantize to Q8.8 with round-half-even >>4 and saturate int16 [0, 32767]",
+    "pooling": "MaxPool1d over Q8.8 int16 activations; AveragePool1d over 15 samples gives 5 bins using exact integer rounded averages (round-half-even division by 15); global max over the 5 bins is an exact integer maximum (project adaptation from teacher GAP, no division)",
+    "classifier": "global max pooling over the 5 temporal bins first, then 1x1 classifier with Q12.12 accumulator and Q8.8 int16 logits; argmax over int16 logits gives class in LABELS order",
+    "rounding": "round-half-even everywhere (floor-based signed integer implementation); no floating point in inference"
+  },
+  "weights_file": "ml/weights/cnn/raw.npz",
+  "selected_on": "validation fixed-point macro-F1 (search.json)"
+}

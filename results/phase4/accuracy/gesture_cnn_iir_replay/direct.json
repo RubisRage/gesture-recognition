@@ -1,0 +1,472 @@
+{
+  "schema": "phase4-accuracy-direct-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T00:53:23+00:00",
+  "variant": {
+    "project": "gesture_cnn_iir_replay",
+    "model": "cnn",
+    "filter": "iir",
+    "source": "replay",
+    "variant_id": 1196621848,
+    "expected_variant_id_hex": "0x47530018"
+  },
+  "provenance": {
+    "project": "gesture_cnn_iir_replay",
+    "bitstream": {
+      "path": "results/vivado/gesture_cnn_iir_replay/gesture_cnn_iir_replay.bit",
+      "sha256": "3021794ac4dd0af59be862d5cdf5613bab4cd1aaf1ae0b4a0e7ea5edf46989ac"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_cnn_iir_replay.elf",
+      "sha256": "f7b7851cb9c738ef64c8bc8c924d44fb00a09d22e2bc4c67ef003a4cb61e78ea"
+    },
+    "variant_id": 1196621848,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621848,
+    "model": 0,
+    "filter": 2,
+    "source": 1,
+    "window": 150,
+    "hop": 25,
+    "input_f": 8,
+    "has_ring1": 0,
+    "has_filter": 1,
+    "has_live": 0,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_cnn_iir_replay"
+  },
+  "run": {
+    "mode": "direct_exact_test",
+    "repeat": 1,
+    "flags": 0,
+    "duration_ms": 183771,
+    "note": "2745 frozen protocol windows via DIRECT_INFER repeats=3; shuffled independent pass n=200 seed=20261226"
+  },
+  "board": {
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "info": {
+      "variant_id": 1196621848,
+      "model": 0,
+      "filter": 2,
+      "source": 1,
+      "window": 150,
+      "hop": 25,
+      "input_f": 8,
+      "has_ring1": 0,
+      "has_filter": 1,
+      "has_live": 0,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_cnn_iir_replay"
+    },
+    "n_reconnects": 0
+  },
+  "inputs": {
+    "path": "results/phase4/inputs/cnn_iir_test_q.npz",
+    "file_sha256": "0cda48c5a2ee0601c74bc07f48fdaf2e91dba85e9c2cb5885c6754c261cd62f8",
+    "content_sha256": "689fbfc7dd60fe7e18d13e48ec10e0a77d768befbbe1a0801552e7333df4af0d",
+    "n_windows_total": 2745,
+    "n_windows_run": 2745,
+    "model": "cnn",
+    "condition": "iir",
+    "input_f": 8
+  },
+  "settings": {
+    "repeats": 3,
+    "shuffled_n": 200,
+    "shuffle_seed": 20261226,
+    "limit": 0
+  },
+  "complete": true,
+  "summary": {
+    "metrics": {
+      "accuracy": 0.6174863387978142,
+      "macro_f1": 0.5978917961139419,
+      "per_class": {
+        "circle": {
+          "precision": 0.5694267515923567,
+          "recall": 0.8025134649910234,
+          "f1": 0.6661698956780924,
+          "support": 557
+        },
+        "idle": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.7275985663082437,
+          "recall": 0.27102803738317754,
+          "f1": 0.3949416342412451,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.38114754098360654,
+          "recall": 0.8571428571428571,
+          "f1": 0.5276595744680851,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.4109347442680776,
+          "recall": 0.39093959731543626,
+          "f1": 0.4006878761822872,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          447,
+          0,
+          0,
+          32,
+          78
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          144,
+          0,
+          203,
+          146,
+          256
+        ],
+        [
+          27,
+          0,
+          4,
+          186,
+          0
+        ],
+        [
+          167,
+          0,
+          72,
+          124,
+          233
+        ]
+      ],
+      "n": 2745
+    },
+    "matches_frozen_metrics": true,
+    "reference_metrics": {
+      "accuracy": 0.6174863387978142,
+      "macro_f1": 0.5978917961139419,
+      "per_class": {
+        "circle": {
+          "precision": 0.5694267515923567,
+          "recall": 0.8025134649910234,
+          "f1": 0.6661698956780924,
+          "support": 557
+        },
+        "idle": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.7275985663082437,
+          "recall": 0.27102803738317754,
+          "f1": 0.3949416342412451,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.38114754098360654,
+          "recall": 0.8571428571428571,
+          "f1": 0.5276595744680851,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.4109347442680776,
+          "recall": 0.39093959731543626,
+          "f1": 0.4006878761822872,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          447,
+          0,
+          0,
+          32,
+          78
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          144,
+          0,
+          203,
+          146,
+          256
+        ],
+        [
+          27,
+          0,
+          4,
+          186,
+          0
+        ],
+        [
+          167,
+          0,
+          72,
+          124,
+          233
+        ]
+      ],
+      "n": 2745
+    },
+    "agreement_vs_reference": {
+      "n": 2745,
+      "pred_equal": 2745,
+      "pred_agree_rate": 1.0,
+      "logits_equal": 2745,
+      "logits_agree_rate": 1.0,
+      "max_abs_logit_diff": 0,
+      "n_mismatches": 0,
+      "mismatches_listed": 0,
+      "mismatches": []
+    },
+    "repeat_consistency": {
+      "repeats": 3,
+      "n_windows": 2745,
+      "all_agree": true,
+      "n_disagree": 0,
+      "max_abs_logit_diff_across_repeats": 0
+    },
+    "shuffled_pass": {
+      "n": 200,
+      "seed": 20261226,
+      "repeats": 1,
+      "pred_equal_ref": 200,
+      "logits_equal_ref": 200,
+      "n_in_full_pass": 200,
+      "pred_equal_full_pass": 200,
+      "logits_equal_full_pass": 200,
+      "n_mismatches": 0,
+      "mismatches": []
+    },
+    "result_checks": {
+      "flags_zero_all": true,
+      "variant_id_ok_all": true,
+      "model_field_ok_all": true
+    },
+    "timing_direct": {
+      "note": "DIRECT_INFER core-path timing from the first repeat of each request: uart_rx = request receive time, uart_tx = previous response transmit time (last_tx_us), ring_read = win_prep = 0, total = input_write + core_exec + result_read. Not comparable to the eight-stage live/replay totals.",
+      "stages_us": {
+        "uart_rx": {
+          "n": 2745,
+          "mean": 20192.10455373406,
+          "median": 20192.0,
+          "min": 20187.0,
+          "max": 20197.0,
+          "std": 1.4971731807266484,
+          "p5": 20190.0,
+          "p95": 20195.0
+        },
+        "ring_read": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 2745,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 2745,
+          "mean": 1958.0,
+          "median": 1958.0,
+          "min": 1958.0,
+          "max": 1958.0,
+          "std": 0.0,
+          "p5": 1958.0,
+          "p95": 1958.0
+        },
+        "result_read": {
+          "n": 2745,
+          "mean": 268.3377049180328,
+          "median": 268.0,
+          "min": 268.0,
+          "max": 269.0,
+          "std": 0.47292737959358583,
+          "p5": 268.0,
+          "p95": 269.0
+        },
+        "uart_tx": {
+          "n": 2745,
+          "mean": 5333.8612021857925,
+          "median": 5336.0,
+          "min": 238.0,
+          "max": 5336.0,
+          "std": 97.28148203073249,
+          "p5": 5335.0,
+          "p95": 5336.0
+        },
+        "total": {
+          "n": 2745,
+          "mean": 2483.3377049180326,
+          "median": 2483.0,
+          "min": 2483.0,
+          "max": 2484.0,
+          "std": 0.4729273795935858,
+          "p5": 2483.0,
+          "p95": 2484.0
+        }
+      },
+      "host_call_ms": {
+        "n": 2745,
+        "mean": 63.133109199274514,
+        "median": 63.00433499927749,
+        "min": 61.364700999547495,
+        "max": 65.70367600215832,
+        "std": 0.7526198075565679,
+        "p5": 62.017784401541576,
+        "p95": 64.39767840129207
+      },
+      "shuffled_host_call_ms": {
+        "n": 200,
+        "mean": 42.61480797014883,
+        "median": 42.24213149973366,
+        "min": 41.09531900030561,
+        "max": 61.93321599857882,
+        "std": 1.5340515536039105,
+        "p5": 41.68470170116052,
+        "p95": 43.92214185172634
+      },
+      "shuffled_stages_us": {
+        "uart_rx": {
+          "n": 200,
+          "mean": 20192.145,
+          "median": 20192.0,
+          "min": 20188.0,
+          "max": 20197.0,
+          "std": 1.566516836807061,
+          "p5": 20190.0,
+          "p95": 20195.0
+        },
+        "ring_read": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 200,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 200,
+          "mean": 1958.0,
+          "median": 1958.0,
+          "min": 1958.0,
+          "max": 1958.0,
+          "std": 0.0,
+          "p5": 1958.0,
+          "p95": 1958.0
+        },
+        "result_read": {
+          "n": 200,
+          "mean": 268.325,
+          "median": 268.0,
+          "min": 268.0,
+          "max": 269.0,
+          "std": 0.4683748498798799,
+          "p5": 268.0,
+          "p95": 269.0
+        },
+        "uart_tx": {
+          "n": 200,
+          "mean": 1381.225,
+          "median": 1361.0,
+          "min": 1361.0,
+          "max": 5336.0,
+          "std": 280.3469714032952,
+          "p5": 1361.0,
+          "p95": 1362.0
+        },
+        "total": {
+          "n": 200,
+          "mean": 2483.325,
+          "median": 2483.0,
+          "min": 2483.0,
+          "max": 2484.0,
+          "std": 0.4683748498798799,
+          "p5": 2483.0,
+          "p95": 2484.0
+        }
+      }
+    },
+    "artifacts": {
+      "records": "results/phase4/accuracy/gesture_cnn_iir_replay/direct_records.npz",
+      "confusion_png": "results/phase4/accuracy/gesture_cnn_iir_replay/confusion.png"
+    }
+  }
+}

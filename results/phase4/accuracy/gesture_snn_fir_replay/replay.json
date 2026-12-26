@@ -1,0 +1,442 @@
+{
+  "schema": "phase4-accuracy-replay-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T01:07:42+00:00",
+  "variant": {
+    "project": "gesture_snn_fir_replay",
+    "model": "snn",
+    "filter": "fir",
+    "source": "replay",
+    "variant_id": 1196621845,
+    "expected_variant_id_hex": "0x47530015"
+  },
+  "provenance": {
+    "project": "gesture_snn_fir_replay",
+    "bitstream": {
+      "path": "results/vivado/gesture_snn_fir_replay/gesture_snn_fir_replay.bit",
+      "sha256": "47cd58c57ab1de070cbf09ac5c224c91ba1d68ef431b5537e1290536b4f11e94"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_snn_fir_replay.elf",
+      "sha256": "d2f67e5ddbbf38dab3ca3756cdf9f34d61f50355544ccaa8e2cc8ce68a6ff563"
+    },
+    "variant_id": 1196621845,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621845,
+    "model": 1,
+    "filter": 1,
+    "source": 1,
+    "window": 150,
+    "hop": 25,
+    "input_f": 7,
+    "has_ring1": 0,
+    "has_filter": 1,
+    "has_live": 0,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_snn_fir_replay"
+  },
+  "run": {
+    "mode": "replay_supplement",
+    "repeat": 1,
+    "flags": 3,
+    "duration_ms": 156792,
+    "note": "one mailbox replay session per test recording (warm filter state reset per session); chunk=128; 25-grid emitted windows verified against host physical route and software_eval"
+  },
+  "board": {
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "info": {
+      "variant_id": 1196621845,
+      "model": 1,
+      "filter": 1,
+      "source": 1,
+      "window": 150,
+      "hop": 25,
+      "input_f": 7,
+      "has_ring1": 0,
+      "has_filter": 1,
+      "has_live": 0,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_snn_fir_replay"
+    },
+    "n_reconnects": 0
+  },
+  "inputs": {
+    "test_recording_list": "results/phase4/inputs/cnn_raw_test_q.npz",
+    "recording_ids_sha256": "8179d1fd04b7cb707815d95a2514eed5e094a1d38787f5a8a4c837845b495fc6",
+    "n_recordings_total": 472,
+    "n_recordings_run": 472,
+    "recording_ids_first": [
+      "session_igor/circle/circle_001",
+      "session_igor/circle/circle_002",
+      "session_igor/circle/circle_003"
+    ]
+  },
+  "settings": {
+    "chunk_samples": 128,
+    "flags": 3,
+    "warm": true,
+    "filter_en": true,
+    "limit": 0
+  },
+  "complete": true,
+  "summary": {
+    "n_recordings": 472,
+    "n_sessions_ok": 472,
+    "n_sessions_failed": 0,
+    "violations": [],
+    "n_samples": 133335,
+    "n_chunks": 1262,
+    "n_windows_emitted": 2758,
+    "expected": {
+      "n_recordings": 472,
+      "n_samples": 133335,
+      "n_windows": 2758
+    },
+    "counters_totals": {
+      "n_samples_written": 133335,
+      "n_samples_read": 133335,
+      "n_missing": 0,
+      "n_pending_unread": 0,
+      "n_gap_events": 0,
+      "n_windows_used": 2758,
+      "n_windows_rejected": 0,
+      "n_predictions": 2758,
+      "ring0_wrap_count": 0,
+      "ring1_wrap_count": 0,
+      "ring1_write_count": 0,
+      "src_count": 133335,
+      "src_drop_count": 0,
+      "filter_out_count": 133335,
+      "filter_err_count": 0
+    },
+    "counters_reconciled": true,
+    "q_parity": {
+      "n_checked": 2758,
+      "n_equal": 2758,
+      "rate": 1.0
+    },
+    "result_parity": {
+      "n_checked": 2758,
+      "pred_equal": 2758,
+      "logits_equal": 2758,
+      "result_equal": 2758,
+      "result_ok": 2758,
+      "rate": 1.0,
+      "n_mismatches": 0,
+      "mismatches_listed": 0,
+      "mismatches": []
+    },
+    "overlap": {
+      "n": 1124,
+      "note": "Supplementary only: emitted 25-grid windows that coincide with frozen protocol v1.1 test windows (recording_id, start). Board input is the physical int16 route q; non-protocol emitted windows are unlabelled.",
+      "metrics": {
+        "accuracy": 0.7046263345195729,
+        "macro_f1": 0.4905436069169964,
+        "per_class": {
+          "circle": {
+            "precision": 0.7169811320754716,
+            "recall": 0.475,
+            "f1": 0.5714285714285714,
+            "support": 240
+          },
+          "idle": {
+            "precision": 0.994661921708185,
+            "recall": 1.0,
+            "f1": 0.9973238180196253,
+            "support": 559
+          },
+          "square": {
+            "precision": 0.41847826086956524,
+            "recall": 0.5273972602739726,
+            "f1": 0.4666666666666667,
+            "support": 146
+          },
+          "stroke": {
+            "precision": 0.14150943396226415,
+            "recall": 0.3333333333333333,
+            "f1": 0.1986754966887417,
+            "support": 45
+          },
+          "triangle": {
+            "precision": 0.23893805309734514,
+            "recall": 0.20149253731343283,
+            "f1": 0.21862348178137653,
+            "support": 134
+          }
+        },
+        "confusion_matrix": [
+          [
+            114,
+            0,
+            21,
+            56,
+            49
+          ],
+          [
+            0,
+            559,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            77,
+            14,
+            32
+          ],
+          [
+            6,
+            0,
+            19,
+            15,
+            5
+          ],
+          [
+            17,
+            2,
+            67,
+            21,
+            27
+          ]
+        ],
+        "n": 1124
+      },
+      "reference_metrics": {
+        "accuracy": 0.7046263345195729,
+        "macro_f1": 0.4905436069169964,
+        "per_class": {
+          "circle": {
+            "precision": 0.7169811320754716,
+            "recall": 0.475,
+            "f1": 0.5714285714285714,
+            "support": 240
+          },
+          "idle": {
+            "precision": 0.994661921708185,
+            "recall": 1.0,
+            "f1": 0.9973238180196253,
+            "support": 559
+          },
+          "square": {
+            "precision": 0.41847826086956524,
+            "recall": 0.5273972602739726,
+            "f1": 0.4666666666666667,
+            "support": 146
+          },
+          "stroke": {
+            "precision": 0.14150943396226415,
+            "recall": 0.3333333333333333,
+            "f1": 0.1986754966887417,
+            "support": 45
+          },
+          "triangle": {
+            "precision": 0.23893805309734514,
+            "recall": 0.20149253731343283,
+            "f1": 0.21862348178137653,
+            "support": 134
+          }
+        },
+        "confusion_matrix": [
+          [
+            114,
+            0,
+            21,
+            56,
+            49
+          ],
+          [
+            0,
+            559,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            77,
+            14,
+            32
+          ],
+          [
+            6,
+            0,
+            19,
+            15,
+            5
+          ],
+          [
+            17,
+            2,
+            67,
+            21,
+            27
+          ]
+        ],
+        "n": 1124
+      },
+      "n_correct": 792,
+      "n_reference_correct": 792
+    },
+    "timing_replay": {
+      "note": "Per-window firmware timing from emitted replay records: uart_rx = receive time of the mailbox_push frame that produced the window (other windows of the same push report 0), uart_tx = transmit duration of the previous response frame (last_tx_us); total = ring_read + win_prep + input_write + core_exec + result_read.",
+      "stages_us": {
+        "uart_rx": {
+          "n": 2758,
+          "mean": 3528.7023205221176,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 17212.0,
+          "std": 6340.65062837264,
+          "p5": 0.0,
+          "p95": 17205.0
+        },
+        "ring_read": {
+          "n": 2758,
+          "mean": 100.26540971718637,
+          "median": 54.0,
+          "min": 54.0,
+          "max": 329.0,
+          "std": 102.87127653493529,
+          "p5": 54.0,
+          "p95": 329.0
+        },
+        "win_prep": {
+          "n": 2758,
+          "mean": 403.5826686004351,
+          "median": 404.0,
+          "min": 387.0,
+          "max": 413.0,
+          "std": 3.7237187136533527,
+          "p5": 396.0,
+          "p95": 409.0
+        },
+        "input_write": {
+          "n": 2758,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 2758,
+          "mean": 2628.0,
+          "median": 2628.0,
+          "min": 2628.0,
+          "max": 2628.0,
+          "std": 0.0,
+          "p5": 2628.0,
+          "p95": 2628.0
+        },
+        "result_read": {
+          "n": 2758,
+          "mean": 280.4735315445975,
+          "median": 280.0,
+          "min": 280.0,
+          "max": 281.0,
+          "std": 0.49929892936857745,
+          "p5": 280.0,
+          "p95": 281.0
+        },
+        "uart_tx": {
+          "n": 2758,
+          "mean": 33898.558375634515,
+          "median": 66.0,
+          "min": 65.0,
+          "max": 108066.0,
+          "std": 50092.94637473274,
+          "p5": 65.0,
+          "p95": 108066.0
+        },
+        "total": {
+          "n": 2758,
+          "mean": 3669.321609862219,
+          "median": 3624.0,
+          "min": 3606.0,
+          "max": 3908.0,
+          "std": 103.17122101419164,
+          "p5": 3616.85,
+          "p95": 3901.0
+        }
+      },
+      "push_ms_per_chunk": {
+        "n": 472,
+        "mean": 92.67050723937179,
+        "median": 92.83552975102793,
+        "min": 31.427889998667524,
+        "max": 146.2632497505183,
+        "std": 22.300952272336776,
+        "p5": 53.929089724806545,
+        "p95": 124.70028791153709
+      },
+      "push_ms_max_per_session": {
+        "n": 472,
+        "mean": 146.7323536229264,
+        "median": 168.2230169990362,
+        "min": 38.77816800013534,
+        "max": 192.3433300034958,
+        "std": 38.955728574006564,
+        "p5": 67.82798905042,
+        "p95": 189.08790269942983
+      },
+      "push_ms_total": 122063.05219295245,
+      "push_ms_overall_mean_per_chunk": 96.72191140487516,
+      "session_host_elapsed_ms": {
+        "n": 472,
+        "mean": 302.3084920698886,
+        "median": 276.7203095008881,
+        "min": 83.15093299825094,
+        "max": 765.4324769973755,
+        "std": 119.77645077845757,
+        "p5": 150.70819845041115,
+        "p95": 537.5412952012994
+      }
+    },
+    "determinism": {
+      "single_recording": "session_igor/circle/circle_001",
+      "sequence": [
+        "session_igor/circle/circle_001",
+        "session_igor/circle/circle_002",
+        "session_igor/circle/circle_003"
+      ],
+      "single": {
+        "identical": true,
+        "n_records_compared": 9,
+        "run_a_ok": true,
+        "run_b_ok": true,
+        "n_windows": 9
+      },
+      "sequence_result": {
+        "identical": true,
+        "n_records_compared": 25,
+        "n_sessions": 3,
+        "run_a_ok": true,
+        "run_b_ok": true,
+        "n_windows": 25
+      }
+    },
+    "artifacts": {
+      "records": "results/phase4/accuracy/gesture_snn_fir_replay/replay_records.npz"
+    }
+  }
+}

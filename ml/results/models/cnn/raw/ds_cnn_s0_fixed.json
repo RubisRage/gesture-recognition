@@ -1,0 +1,120 @@
+{
+  "model": "cnn",
+  "condition": "raw",
+  "config_name": "ds_cnn",
+  "config": {
+    "conv_ch": 64,
+    "dw_ch": 64,
+    "pw_ch": 32,
+    "kernel": 3,
+    "maxpool": 2,
+    "avg_pool": 15,
+    "avg_bins": 5,
+    "pool": "max"
+  },
+  "seed": 0,
+  "architecture": {
+    "kind": "ds_cnn_1d_fixed",
+    "architecture": "ds_cnn_1d",
+    "config": {
+      "conv_ch": 64,
+      "dw_ch": 64,
+      "pw_ch": 32,
+      "kernel": 3,
+      "maxpool": 2,
+      "avg_pool": 15,
+      "avg_bins": 5,
+      "pool": "max"
+    },
+    "input_f": 8,
+    "input_bits": 16,
+    "data_bits": 16,
+    "data_frac": 8,
+    "acc_bits": 24,
+    "acc_frac": 12,
+    "weight_scale": 256,
+    "acc_scale": 4096,
+    "requant_shift": 4,
+    "rounding": "round_half_even",
+    "avg_pool_kernel": 15,
+    "avg_pool_bins": 5,
+    "global_pool": "max",
+    "maxpool": 2,
+    "quantization": {
+      "scheme": "class_q8_8_q12_12_folded_bn",
+      "bn_folded": true,
+      "per_tensor_calibration": false,
+      "n_saturated_weights": 0,
+      "n_saturated_biases": 0,
+      "max_abs_folded_weight": 6.673602407143684,
+      "max_abs_folded_bias": 3.9266466059273397
+    },
+    "blocks": {
+      "conv1": {
+        "w_shape": [
+          64,
+          6,
+          3
+        ],
+        "b_shape": [
+          64
+        ],
+        "kernel": 3,
+        "padding": 1,
+        "groups": 1,
+        "weight_tensor": "conv1_w",
+        "bias_tensor": "conv1_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "dw": {
+        "w_shape": [
+          64,
+          1,
+          3
+        ],
+        "b_shape": [
+          64
+        ],
+        "kernel": 3,
+        "padding": 1,
+        "groups": 64,
+        "weight_tensor": "dw_w",
+        "bias_tensor": "dw_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "pw": {
+        "w_shape": [
+          32,
+          64,
+          1
+        ],
+        "b_shape": [
+          32
+        ],
+        "weight_tensor": "pw_w",
+        "bias_tensor": "pw_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      "head": {
+        "w_shape": [
+          5,
+          32
+        ],
+        "b_shape": [
+          5
+        ],
+        "weight_tensor": "head_w",
+        "bias_tensor": "head_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      }
+    }
+  },
+  "folded_float": {
+    "weights": "derived from checkpoint"
+  },
+  "note": "candidate PTQ bundle (final freeze in ml/weights/)"
+}

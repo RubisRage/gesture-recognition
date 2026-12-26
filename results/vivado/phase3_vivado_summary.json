@@ -1,0 +1,1231 @@
+{
+  "schema": "phase3-vivado-v1",
+  "generated_at": "2026-12-26T00:10:03+00:00",
+  "tool": "Xilinx Vivado 2026.1",
+  "part": "xc7z020clg400-1",
+  "stage": "full",
+  "variants_requested": [
+    "gesture_cnn_raw_live",
+    "gesture_cnn_raw_replay",
+    "gesture_cnn_fir_live",
+    "gesture_cnn_fir_replay",
+    "gesture_cnn_iir_live",
+    "gesture_cnn_iir_replay",
+    "gesture_snn_raw_live",
+    "gesture_snn_raw_replay",
+    "gesture_snn_fir_live",
+    "gesture_snn_fir_replay",
+    "gesture_snn_iir_live",
+    "gesture_snn_iir_replay"
+  ],
+  "variants": [
+    {
+      "spec": {
+        "project": "gesture_cnn_raw_live",
+        "model": "cnn",
+        "filter": "raw",
+        "source": "live",
+        "has_ring1": false,
+        "expected_variant_id": 1196621824,
+        "expected_variant_id_hex": "0x47530000"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_raw_live",
+      "log": "results/vivado/logs/gesture_cnn_raw_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_raw_live",
+        "bd_model": "cnn",
+        "bd_filter": "raw",
+        "bd_source": "live",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_cnn_raw_live",
+          "wns": "1.012",
+          "whs": "0.026"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_raw_live_address_map.txt",
+          "gesture_cnn_raw_live_synth_utilization.rpt",
+          "gesture_cnn_raw_live_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_raw_live_synth_timing_summary.rpt",
+          "gesture_cnn_raw_live.bit",
+          "gesture_cnn_raw_live.xsa",
+          "gesture_cnn_raw_live_utilization.rpt",
+          "gesture_cnn_raw_live_utilization_hierarchical.rpt",
+          "gesture_cnn_raw_live_timing_summary.rpt",
+          "gesture_cnn_raw_live_timing_setup.rpt",
+          "gesture_cnn_raw_live_timing_hold.rpt",
+          "gesture_cnn_raw_live_timing_slack.txt",
+          "gesture_cnn_raw_live_clock_utilization.rpt",
+          "gesture_cnn_raw_live_route_status.rpt",
+          "gesture_cnn_raw_live_drc.rpt",
+          "gesture_cnn_raw_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.012,
+        "whs_ns": 0.026,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 11081,
+        "ff": 11726,
+        "bram": 40.5,
+        "dsp": 79,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_cnn_raw_replay",
+        "model": "cnn",
+        "filter": "raw",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621840,
+        "expected_variant_id_hex": "0x47530010"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_raw_replay",
+      "log": "results/vivado/logs/gesture_cnn_raw_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_raw_replay",
+        "bd_model": "cnn",
+        "bd_filter": "raw",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_cnn_raw_replay",
+          "wns": "0.722",
+          "whs": "0.013"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_raw_replay_address_map.txt",
+          "gesture_cnn_raw_replay_synth_utilization.rpt",
+          "gesture_cnn_raw_replay_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_raw_replay_synth_timing_summary.rpt",
+          "gesture_cnn_raw_replay.bit",
+          "gesture_cnn_raw_replay.xsa",
+          "gesture_cnn_raw_replay_utilization.rpt",
+          "gesture_cnn_raw_replay_utilization_hierarchical.rpt",
+          "gesture_cnn_raw_replay_timing_summary.rpt",
+          "gesture_cnn_raw_replay_timing_setup.rpt",
+          "gesture_cnn_raw_replay_timing_hold.rpt",
+          "gesture_cnn_raw_replay_timing_slack.txt",
+          "gesture_cnn_raw_replay_clock_utilization.rpt",
+          "gesture_cnn_raw_replay_route_status.rpt",
+          "gesture_cnn_raw_replay_drc.rpt",
+          "gesture_cnn_raw_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 0.722,
+        "whs_ns": 0.013,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10543,
+        "ff": 11141,
+        "bram": 38.5,
+        "dsp": 79,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_cnn_fir_live",
+        "model": "cnn",
+        "filter": "fir",
+        "source": "live",
+        "has_ring1": true,
+        "expected_variant_id": 1196621828,
+        "expected_variant_id_hex": "0x47530004"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_fir_live",
+      "log": "results/vivado/logs/gesture_cnn_fir_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_fir_live",
+        "bd_model": "cnn",
+        "bd_filter": "fir",
+        "bd_source": "live",
+        "bd_has_ring1": true,
+        "build_done_line": {
+          "project": "gesture_cnn_fir_live",
+          "wns": "1.189",
+          "whs": "0.016"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_ring1_bram_ctrl_Mem0": {
+            "offset": "0x40008000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_fir_live_address_map.txt",
+          "gesture_cnn_fir_live_synth_utilization.rpt",
+          "gesture_cnn_fir_live_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_fir_live_synth_timing_summary.rpt",
+          "gesture_cnn_fir_live.bit",
+          "gesture_cnn_fir_live.xsa",
+          "gesture_cnn_fir_live_utilization.rpt",
+          "gesture_cnn_fir_live_utilization_hierarchical.rpt",
+          "gesture_cnn_fir_live_timing_summary.rpt",
+          "gesture_cnn_fir_live_timing_setup.rpt",
+          "gesture_cnn_fir_live_timing_hold.rpt",
+          "gesture_cnn_fir_live_timing_slack.txt",
+          "gesture_cnn_fir_live_clock_utilization.rpt",
+          "gesture_cnn_fir_live_route_status.rpt",
+          "gesture_cnn_fir_live_drc.rpt",
+          "gesture_cnn_fir_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.189,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12459,
+        "ff": 13556,
+        "bram": 45,
+        "dsp": 80,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "fir_mif": {
+        "path": "results/vivado/gesture_cnn_fir_live/gesture_cnn_fir_live.mif",
+        "exists": true,
+        "check": "PASS"
+      },
+      "fir_coe": {
+        "exists": true,
+        "matches_derived": true
+      },
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_cnn_fir_replay",
+        "model": "cnn",
+        "filter": "fir",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621844,
+        "expected_variant_id_hex": "0x47530014"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_fir_replay",
+      "log": "results/vivado/logs/gesture_cnn_fir_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_fir_replay",
+        "bd_model": "cnn",
+        "bd_filter": "fir",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_cnn_fir_replay",
+          "wns": "1.590",
+          "whs": "0.020"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_fir_replay_address_map.txt",
+          "gesture_cnn_fir_replay_synth_utilization.rpt",
+          "gesture_cnn_fir_replay_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_fir_replay_synth_timing_summary.rpt",
+          "gesture_cnn_fir_replay.bit",
+          "gesture_cnn_fir_replay.xsa",
+          "gesture_cnn_fir_replay_utilization.rpt",
+          "gesture_cnn_fir_replay_utilization_hierarchical.rpt",
+          "gesture_cnn_fir_replay_timing_summary.rpt",
+          "gesture_cnn_fir_replay_timing_setup.rpt",
+          "gesture_cnn_fir_replay_timing_hold.rpt",
+          "gesture_cnn_fir_replay_timing_slack.txt",
+          "gesture_cnn_fir_replay_clock_utilization.rpt",
+          "gesture_cnn_fir_replay_route_status.rpt",
+          "gesture_cnn_fir_replay_drc.rpt",
+          "gesture_cnn_fir_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.59,
+        "whs_ns": 0.02,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10916,
+        "ff": 11855,
+        "bram": 39,
+        "dsp": 80,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "fir_mif": {
+        "path": "results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.mif",
+        "exists": true,
+        "check": "PASS"
+      },
+      "fir_coe": {
+        "exists": true,
+        "matches_derived": true
+      },
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_cnn_iir_live",
+        "model": "cnn",
+        "filter": "iir",
+        "source": "live",
+        "has_ring1": true,
+        "expected_variant_id": 1196621832,
+        "expected_variant_id_hex": "0x47530008"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_iir_live",
+      "log": "results/vivado/logs/gesture_cnn_iir_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_iir_live",
+        "bd_model": "cnn",
+        "bd_filter": "iir",
+        "bd_source": "live",
+        "bd_has_ring1": true,
+        "build_done_line": {
+          "project": "gesture_cnn_iir_live",
+          "wns": "0.376",
+          "whs": "0.016"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_ring1_bram_ctrl_Mem0": {
+            "offset": "0x40008000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_iir_live_address_map.txt",
+          "gesture_cnn_iir_live_synth_utilization.rpt",
+          "gesture_cnn_iir_live_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_iir_live_synth_timing_summary.rpt",
+          "gesture_cnn_iir_live.bit",
+          "gesture_cnn_iir_live.xsa",
+          "gesture_cnn_iir_live_utilization.rpt",
+          "gesture_cnn_iir_live_utilization_hierarchical.rpt",
+          "gesture_cnn_iir_live_timing_summary.rpt",
+          "gesture_cnn_iir_live_timing_setup.rpt",
+          "gesture_cnn_iir_live_timing_hold.rpt",
+          "gesture_cnn_iir_live_timing_slack.txt",
+          "gesture_cnn_iir_live_clock_utilization.rpt",
+          "gesture_cnn_iir_live_route_status.rpt",
+          "gesture_cnn_iir_live_drc.rpt",
+          "gesture_cnn_iir_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 0.376,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 14409,
+        "ff": 16995,
+        "bram": 44.5,
+        "dsp": 163,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_cnn_iir_replay",
+        "model": "cnn",
+        "filter": "iir",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621848,
+        "expected_variant_id_hex": "0x47530018"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_cnn_iir_replay",
+      "log": "results/vivado/logs/gesture_cnn_iir_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_cnn_iir_replay",
+        "bd_model": "cnn",
+        "bd_filter": "iir",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_cnn_iir_replay",
+          "wns": "0.517",
+          "whs": "0.023"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_cnn_iir_replay_address_map.txt",
+          "gesture_cnn_iir_replay_synth_utilization.rpt",
+          "gesture_cnn_iir_replay_synth_utilization_hierarchical.rpt",
+          "gesture_cnn_iir_replay_synth_timing_summary.rpt",
+          "gesture_cnn_iir_replay.bit",
+          "gesture_cnn_iir_replay.xsa",
+          "gesture_cnn_iir_replay_utilization.rpt",
+          "gesture_cnn_iir_replay_utilization_hierarchical.rpt",
+          "gesture_cnn_iir_replay_timing_summary.rpt",
+          "gesture_cnn_iir_replay_timing_setup.rpt",
+          "gesture_cnn_iir_replay_timing_hold.rpt",
+          "gesture_cnn_iir_replay_timing_slack.txt",
+          "gesture_cnn_iir_replay_clock_utilization.rpt",
+          "gesture_cnn_iir_replay_route_status.rpt",
+          "gesture_cnn_iir_replay_drc.rpt",
+          "gesture_cnn_iir_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 0.517,
+        "whs_ns": 0.023,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12880,
+        "ff": 15261,
+        "bram": 38.5,
+        "dsp": 163,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_raw_live",
+        "model": "snn",
+        "filter": "raw",
+        "source": "live",
+        "has_ring1": false,
+        "expected_variant_id": 1196621825,
+        "expected_variant_id_hex": "0x47530001"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_raw_live",
+      "log": "results/vivado/logs/gesture_snn_raw_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_raw_live",
+        "bd_model": "snn",
+        "bd_filter": "raw",
+        "bd_source": "live",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_snn_raw_live",
+          "wns": "1.494",
+          "whs": "0.009"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_raw_live_address_map.txt",
+          "gesture_snn_raw_live_synth_utilization.rpt",
+          "gesture_snn_raw_live_synth_utilization_hierarchical.rpt",
+          "gesture_snn_raw_live_synth_timing_summary.rpt",
+          "gesture_snn_raw_live.bit",
+          "gesture_snn_raw_live.xsa",
+          "gesture_snn_raw_live_utilization.rpt",
+          "gesture_snn_raw_live_utilization_hierarchical.rpt",
+          "gesture_snn_raw_live_timing_summary.rpt",
+          "gesture_snn_raw_live_timing_setup.rpt",
+          "gesture_snn_raw_live_timing_hold.rpt",
+          "gesture_snn_raw_live_timing_slack.txt",
+          "gesture_snn_raw_live_clock_utilization.rpt",
+          "gesture_snn_raw_live_route_status.rpt",
+          "gesture_snn_raw_live_drc.rpt",
+          "gesture_snn_raw_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.494,
+        "whs_ns": 0.009,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8812,
+        "ff": 10170,
+        "bram": 20,
+        "dsp": 1,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_raw_replay",
+        "model": "snn",
+        "filter": "raw",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621841,
+        "expected_variant_id_hex": "0x47530011"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_raw_replay",
+      "log": "results/vivado/logs/gesture_snn_raw_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_raw_replay",
+        "bd_model": "snn",
+        "bd_filter": "raw",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_snn_raw_replay",
+          "wns": "1.706",
+          "whs": "0.028"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_raw_replay_address_map.txt",
+          "gesture_snn_raw_replay_synth_utilization.rpt",
+          "gesture_snn_raw_replay_synth_utilization_hierarchical.rpt",
+          "gesture_snn_raw_replay_synth_timing_summary.rpt",
+          "gesture_snn_raw_replay.bit",
+          "gesture_snn_raw_replay.xsa",
+          "gesture_snn_raw_replay_utilization.rpt",
+          "gesture_snn_raw_replay_utilization_hierarchical.rpt",
+          "gesture_snn_raw_replay_timing_summary.rpt",
+          "gesture_snn_raw_replay_timing_setup.rpt",
+          "gesture_snn_raw_replay_timing_hold.rpt",
+          "gesture_snn_raw_replay_timing_slack.txt",
+          "gesture_snn_raw_replay_clock_utilization.rpt",
+          "gesture_snn_raw_replay_route_status.rpt",
+          "gesture_snn_raw_replay_drc.rpt",
+          "gesture_snn_raw_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.706,
+        "whs_ns": 0.028,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8260,
+        "ff": 9585,
+        "bram": 18,
+        "dsp": 1,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_fir_live",
+        "model": "snn",
+        "filter": "fir",
+        "source": "live",
+        "has_ring1": true,
+        "expected_variant_id": 1196621829,
+        "expected_variant_id_hex": "0x47530005"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_fir_live",
+      "log": "results/vivado/logs/gesture_snn_fir_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_fir_live",
+        "bd_model": "snn",
+        "bd_filter": "fir",
+        "bd_source": "live",
+        "bd_has_ring1": true,
+        "build_done_line": {
+          "project": "gesture_snn_fir_live",
+          "wns": "1.214",
+          "whs": "0.022"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_ring1_bram_ctrl_Mem0": {
+            "offset": "0x40008000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_fir_live_address_map.txt",
+          "gesture_snn_fir_live_synth_utilization.rpt",
+          "gesture_snn_fir_live_synth_utilization_hierarchical.rpt",
+          "gesture_snn_fir_live_synth_timing_summary.rpt",
+          "gesture_snn_fir_live.bit",
+          "gesture_snn_fir_live.xsa",
+          "gesture_snn_fir_live_utilization.rpt",
+          "gesture_snn_fir_live_utilization_hierarchical.rpt",
+          "gesture_snn_fir_live_timing_summary.rpt",
+          "gesture_snn_fir_live_timing_setup.rpt",
+          "gesture_snn_fir_live_timing_hold.rpt",
+          "gesture_snn_fir_live_timing_slack.txt",
+          "gesture_snn_fir_live_clock_utilization.rpt",
+          "gesture_snn_fir_live_route_status.rpt",
+          "gesture_snn_fir_live_drc.rpt",
+          "gesture_snn_fir_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.214,
+        "whs_ns": 0.022,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10177,
+        "ff": 12000,
+        "bram": 24.5,
+        "dsp": 2,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "fir_mif": {
+        "path": "results/vivado/gesture_snn_fir_live/gesture_snn_fir_live.mif",
+        "exists": true,
+        "check": "PASS"
+      },
+      "fir_coe": {
+        "exists": true,
+        "matches_derived": true
+      },
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_fir_replay",
+        "model": "snn",
+        "filter": "fir",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621845,
+        "expected_variant_id_hex": "0x47530015"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_fir_replay",
+      "log": "results/vivado/logs/gesture_snn_fir_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_fir_replay",
+        "bd_model": "snn",
+        "bd_filter": "fir",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_snn_fir_replay",
+          "wns": "1.278",
+          "whs": "0.016"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_fir_replay_address_map.txt",
+          "gesture_snn_fir_replay_synth_utilization.rpt",
+          "gesture_snn_fir_replay_synth_utilization_hierarchical.rpt",
+          "gesture_snn_fir_replay_synth_timing_summary.rpt",
+          "gesture_snn_fir_replay.bit",
+          "gesture_snn_fir_replay.xsa",
+          "gesture_snn_fir_replay_utilization.rpt",
+          "gesture_snn_fir_replay_utilization_hierarchical.rpt",
+          "gesture_snn_fir_replay_timing_summary.rpt",
+          "gesture_snn_fir_replay_timing_setup.rpt",
+          "gesture_snn_fir_replay_timing_hold.rpt",
+          "gesture_snn_fir_replay_timing_slack.txt",
+          "gesture_snn_fir_replay_clock_utilization.rpt",
+          "gesture_snn_fir_replay_route_status.rpt",
+          "gesture_snn_fir_replay_drc.rpt",
+          "gesture_snn_fir_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 1.278,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8634,
+        "ff": 10299,
+        "bram": 18.5,
+        "dsp": 2,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "fir_mif": {
+        "path": "results/vivado/gesture_snn_fir_replay/gesture_snn_fir_replay.mif",
+        "exists": true,
+        "check": "PASS"
+      },
+      "fir_coe": {
+        "exists": true,
+        "matches_derived": true
+      },
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_iir_live",
+        "model": "snn",
+        "filter": "iir",
+        "source": "live",
+        "has_ring1": true,
+        "expected_variant_id": 1196621833,
+        "expected_variant_id_hex": "0x47530009"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_iir_live",
+      "log": "results/vivado/logs/gesture_snn_iir_live_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_iir_live",
+        "bd_model": "snn",
+        "bd_filter": "iir",
+        "bd_source": "live",
+        "bd_has_ring1": true,
+        "build_done_line": {
+          "project": "gesture_snn_iir_live",
+          "wns": "0.470",
+          "whs": "0.015"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_ring1_bram_ctrl_Mem0": {
+            "offset": "0x40008000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_iir_live_address_map.txt",
+          "gesture_snn_iir_live_synth_utilization.rpt",
+          "gesture_snn_iir_live_synth_utilization_hierarchical.rpt",
+          "gesture_snn_iir_live_synth_timing_summary.rpt",
+          "gesture_snn_iir_live.bit",
+          "gesture_snn_iir_live.xsa",
+          "gesture_snn_iir_live_utilization.rpt",
+          "gesture_snn_iir_live_utilization_hierarchical.rpt",
+          "gesture_snn_iir_live_timing_summary.rpt",
+          "gesture_snn_iir_live_timing_setup.rpt",
+          "gesture_snn_iir_live_timing_hold.rpt",
+          "gesture_snn_iir_live_timing_slack.txt",
+          "gesture_snn_iir_live_clock_utilization.rpt",
+          "gesture_snn_iir_live_route_status.rpt",
+          "gesture_snn_iir_live_drc.rpt",
+          "gesture_snn_iir_live_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 0.47,
+        "whs_ns": 0.015,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12227,
+        "ff": 15478,
+        "bram": 24,
+        "dsp": 85,
+        "io": 7,
+        "bufg": 3
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "spec": {
+        "project": "gesture_snn_iir_replay",
+        "model": "snn",
+        "filter": "iir",
+        "source": "replay",
+        "has_ring1": false,
+        "expected_variant_id": 1196621849,
+        "expected_variant_id_hex": "0x47530019"
+      },
+      "stage": "full",
+      "result_dir": "results/vivado/gesture_snn_iir_replay",
+      "log": "results/vivado/logs/gesture_snn_iir_replay_full.log",
+      "log_meta": {
+        "log_exists": true,
+        "bd_validated": true,
+        "bd_project": "gesture_snn_iir_replay",
+        "bd_model": "snn",
+        "bd_filter": "iir",
+        "bd_source": "replay",
+        "bd_has_ring1": false,
+        "build_done_line": {
+          "project": "gesture_snn_iir_replay",
+          "wns": "0.592",
+          "whs": "0.009"
+        },
+        "errors": []
+      },
+      "address_map": {
+        "segments": {
+          "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+            "offset": "0x40000000",
+            "range": "0x2000"
+          },
+          "/processing_system7_0/Data/SEG_model_core_Reg": {
+            "offset": "0x43C00000",
+            "range": "0x10000"
+          },
+          "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+            "offset": "0x40004000",
+            "range": "0x4000"
+          },
+          "/processing_system7_0/Data/SEG_u_pl_reg0": {
+            "offset": "0x43C10000",
+            "range": "0x1000"
+          }
+        },
+        "check": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "artifacts": {
+        "required": [
+          "gesture_snn_iir_replay_address_map.txt",
+          "gesture_snn_iir_replay_synth_utilization.rpt",
+          "gesture_snn_iir_replay_synth_utilization_hierarchical.rpt",
+          "gesture_snn_iir_replay_synth_timing_summary.rpt",
+          "gesture_snn_iir_replay.bit",
+          "gesture_snn_iir_replay.xsa",
+          "gesture_snn_iir_replay_utilization.rpt",
+          "gesture_snn_iir_replay_utilization_hierarchical.rpt",
+          "gesture_snn_iir_replay_timing_summary.rpt",
+          "gesture_snn_iir_replay_timing_setup.rpt",
+          "gesture_snn_iir_replay_timing_hold.rpt",
+          "gesture_snn_iir_replay_timing_slack.txt",
+          "gesture_snn_iir_replay_clock_utilization.rpt",
+          "gesture_snn_iir_replay_route_status.rpt",
+          "gesture_snn_iir_replay_drc.rpt",
+          "gesture_snn_iir_replay_power.rpt"
+        ],
+        "missing": [],
+        "empty": []
+      },
+      "timing": {
+        "wns_ns": 0.592,
+        "whs_ns": 0.009,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10711,
+        "ff": 14278,
+        "bram": 18,
+        "dsp": 85,
+        "io": 0,
+        "bufg": 1
+      },
+      "xsa_entries": 25,
+      "xsa_has_bit": true,
+      "errors": [],
+      "pass": true
+    }
+  ],
+  "all_address_maps_ok": true,
+  "full_matrix": true,
+  "all_pass": true,
+  "address_map_errors": []
+}

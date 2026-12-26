@@ -1,0 +1,472 @@
+{
+  "schema": "phase4-accuracy-direct-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T01:10:56+00:00",
+  "variant": {
+    "project": "gesture_snn_iir_replay",
+    "model": "snn",
+    "filter": "iir",
+    "source": "replay",
+    "variant_id": 1196621849,
+    "expected_variant_id_hex": "0x47530019"
+  },
+  "provenance": {
+    "project": "gesture_snn_iir_replay",
+    "bitstream": {
+      "path": "results/vivado/gesture_snn_iir_replay/gesture_snn_iir_replay.bit",
+      "sha256": "c2be18931c27ca3e595fc95e2f1fb34ea8d2bb4bdb8228003c01cc05c514e403"
+    },
+    "elf": {
+      "path": "results/firmware/gesture_snn_iir_replay.elf",
+      "sha256": "a6e19f952a90b6e8fef722235eff2589f23630e47e9be25cc607328f29b0e311"
+    },
+    "variant_id": 1196621849,
+    "scripts": {
+      "host/phase4_common.py": "0d0c5daef8b068a55802648f203d83dc670dc7bd8d5f94e0f216deeb90e2d9fd",
+      "host/phase4_accuracy.py": "b576181b118b763e6d881607c91ad4a20349e6bfe4c57b5d8bfc93297aa32244"
+    }
+  },
+  "board_info": {
+    "variant_id": 1196621849,
+    "model": 1,
+    "filter": 2,
+    "source": 1,
+    "window": 150,
+    "hop": 25,
+    "input_f": 7,
+    "has_ring1": 0,
+    "has_filter": 1,
+    "has_live": 0,
+    "fw_version": 256,
+    "reserved": 0,
+    "project": "gesture_snn_iir_replay"
+  },
+  "run": {
+    "mode": "direct_exact_test",
+    "repeat": 1,
+    "flags": 0,
+    "duration_ms": 186055,
+    "note": "2745 frozen protocol windows via DIRECT_INFER repeats=3; shuffled independent pass n=200 seed=20261226"
+  },
+  "board": {
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "info": {
+      "variant_id": 1196621849,
+      "model": 1,
+      "filter": 2,
+      "source": 1,
+      "window": 150,
+      "hop": 25,
+      "input_f": 7,
+      "has_ring1": 0,
+      "has_filter": 1,
+      "has_live": 0,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_snn_iir_replay"
+    },
+    "n_reconnects": 0
+  },
+  "inputs": {
+    "path": "results/phase4/inputs/snn_iir_test_q.npz",
+    "file_sha256": "9d835b00df5841bf4201b2e8888e0129ad350b9b57cddc8c79ecebc0f8454092",
+    "content_sha256": "19d0bbf262bf702beafde5692f79bd7643c08862ae9dc72e1e6655bd36b28533",
+    "n_windows_total": 2745,
+    "n_windows_run": 2745,
+    "model": "snn",
+    "condition": "iir",
+    "input_f": 7
+  },
+  "settings": {
+    "repeats": 3,
+    "shuffled_n": 200,
+    "shuffle_seed": 20261226,
+    "limit": 0
+  },
+  "complete": true,
+  "summary": {
+    "metrics": {
+      "accuracy": 0.5723132969034609,
+      "macro_f1": 0.5293811597613851,
+      "per_class": {
+        "circle": {
+          "precision": 0.5557768924302788,
+          "recall": 0.5008976660682226,
+          "f1": 0.5269121813031161,
+          "support": 557
+        },
+        "idle": {
+          "precision": 0.9968152866242038,
+          "recall": 1.0,
+          "f1": 0.9984051036682615,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.5453216374269005,
+          "recall": 0.4979973297730307,
+          "f1": 0.520586182833217,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.1462140992167102,
+          "recall": 0.25806451612903225,
+          "f1": 0.18666666666666668,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.4324817518248175,
+          "recall": 0.3976510067114094,
+          "f1": 0.4143356643356643,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          279,
+          0,
+          47,
+          139,
+          92
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          109,
+          0,
+          373,
+          92,
+          175
+        ],
+        [
+          28,
+          2,
+          87,
+          56,
+          44
+        ],
+        [
+          86,
+          0,
+          177,
+          96,
+          237
+        ]
+      ],
+      "n": 2745
+    },
+    "matches_frozen_metrics": true,
+    "reference_metrics": {
+      "accuracy": 0.5723132969034609,
+      "macro_f1": 0.5293811597613851,
+      "per_class": {
+        "circle": {
+          "precision": 0.5557768924302788,
+          "recall": 0.5008976660682226,
+          "f1": 0.5269121813031161,
+          "support": 557
+        },
+        "idle": {
+          "precision": 0.9968152866242038,
+          "recall": 1.0,
+          "f1": 0.9984051036682615,
+          "support": 626
+        },
+        "square": {
+          "precision": 0.5453216374269005,
+          "recall": 0.4979973297730307,
+          "f1": 0.520586182833217,
+          "support": 749
+        },
+        "stroke": {
+          "precision": 0.1462140992167102,
+          "recall": 0.25806451612903225,
+          "f1": 0.18666666666666668,
+          "support": 217
+        },
+        "triangle": {
+          "precision": 0.4324817518248175,
+          "recall": 0.3976510067114094,
+          "f1": 0.4143356643356643,
+          "support": 596
+        }
+      },
+      "confusion_matrix": [
+        [
+          279,
+          0,
+          47,
+          139,
+          92
+        ],
+        [
+          0,
+          626,
+          0,
+          0,
+          0
+        ],
+        [
+          109,
+          0,
+          373,
+          92,
+          175
+        ],
+        [
+          28,
+          2,
+          87,
+          56,
+          44
+        ],
+        [
+          86,
+          0,
+          177,
+          96,
+          237
+        ]
+      ],
+      "n": 2745
+    },
+    "agreement_vs_reference": {
+      "n": 2745,
+      "pred_equal": 2745,
+      "pred_agree_rate": 1.0,
+      "logits_equal": 2745,
+      "logits_agree_rate": 1.0,
+      "max_abs_logit_diff": 0,
+      "n_mismatches": 0,
+      "mismatches_listed": 0,
+      "mismatches": []
+    },
+    "repeat_consistency": {
+      "repeats": 3,
+      "n_windows": 2745,
+      "all_agree": true,
+      "n_disagree": 0,
+      "max_abs_logit_diff_across_repeats": 0
+    },
+    "shuffled_pass": {
+      "n": 200,
+      "seed": 20261226,
+      "repeats": 1,
+      "pred_equal_ref": 200,
+      "logits_equal_ref": 200,
+      "n_in_full_pass": 200,
+      "pred_equal_full_pass": 200,
+      "logits_equal_full_pass": 200,
+      "n_mismatches": 0,
+      "mismatches": []
+    },
+    "result_checks": {
+      "flags_zero_all": true,
+      "variant_id_ok_all": true,
+      "model_field_ok_all": true
+    },
+    "timing_direct": {
+      "note": "DIRECT_INFER core-path timing from the first repeat of each request: uart_rx = request receive time, uart_tx = previous response transmit time (last_tx_us), ring_read = win_prep = 0, total = input_write + core_exec + result_read. Not comparable to the eight-stage live/replay totals.",
+      "stages_us": {
+        "uart_rx": {
+          "n": 2745,
+          "mean": 20192.173770491805,
+          "median": 20192.0,
+          "min": 20187.0,
+          "max": 20197.0,
+          "std": 1.5159277579628976,
+          "p5": 20190.0,
+          "p95": 20195.0
+        },
+        "ring_read": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 2745,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 2745,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 2745,
+          "mean": 2628.0,
+          "median": 2628.0,
+          "min": 2628.0,
+          "max": 2628.0,
+          "std": 0.0,
+          "p5": 2628.0,
+          "p95": 2628.0
+        },
+        "result_read": {
+          "n": 2745,
+          "mean": 281.6473588342441,
+          "median": 282.0,
+          "min": 281.0,
+          "max": 282.0,
+          "std": 0.47779218701253967,
+          "p5": 281.0,
+          "p95": 282.0
+        },
+        "uart_tx": {
+          "n": 2745,
+          "mean": 5333.845173041895,
+          "median": 5336.0,
+          "min": 238.0,
+          "max": 5336.0,
+          "std": 97.28121068382279,
+          "p5": 5335.0,
+          "p95": 5336.0
+        },
+        "total": {
+          "n": 2745,
+          "mean": 3166.647358834244,
+          "median": 3167.0,
+          "min": 3166.0,
+          "max": 3167.0,
+          "std": 0.4777921870125398,
+          "p5": 3166.0,
+          "p95": 3167.0
+        }
+      },
+      "host_call_ms": {
+        "n": 2745,
+        "mean": 63.63018183823151,
+        "median": 63.51976899895817,
+        "min": 43.53276799884043,
+        "max": 66.9508909995784,
+        "std": 0.9659224559024016,
+        "p5": 62.493381799868075,
+        "p95": 65.09232759781298
+      },
+      "shuffled_host_call_ms": {
+        "n": 200,
+        "mean": 44.3411087102686,
+        "median": 42.71512700142921,
+        "min": 41.4878769988718,
+        "max": 63.89492200105451,
+        "std": 5.372514075882333,
+        "p5": 41.94011065210361,
+        "p95": 62.67996159895119
+      },
+      "shuffled_stages_us": {
+        "uart_rx": {
+          "n": 200,
+          "mean": 20192.265,
+          "median": 20192.0,
+          "min": 20189.0,
+          "max": 20196.0,
+          "std": 1.481477303234849,
+          "p5": 20190.0,
+          "p95": 20195.0
+        },
+        "ring_read": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "win_prep": {
+          "n": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "std": 0.0,
+          "p5": 0.0,
+          "p95": 0.0
+        },
+        "input_write": {
+          "n": 200,
+          "mean": 257.0,
+          "median": 257.0,
+          "min": 257.0,
+          "max": 257.0,
+          "std": 0.0,
+          "p5": 257.0,
+          "p95": 257.0
+        },
+        "core_exec": {
+          "n": 200,
+          "mean": 2628.0,
+          "median": 2628.0,
+          "min": 2628.0,
+          "max": 2628.0,
+          "std": 0.0,
+          "p5": 2628.0,
+          "p95": 2628.0
+        },
+        "result_read": {
+          "n": 200,
+          "mean": 281.725,
+          "median": 282.0,
+          "min": 281.0,
+          "max": 282.0,
+          "std": 0.4465142774872938,
+          "p5": 281.0,
+          "p95": 282.0
+        },
+        "uart_tx": {
+          "n": 200,
+          "mean": 1381.21,
+          "median": 1361.0,
+          "min": 1361.0,
+          "max": 5336.0,
+          "std": 280.34802638863005,
+          "p5": 1361.0,
+          "p95": 1362.0
+        },
+        "total": {
+          "n": 200,
+          "mean": 3166.725,
+          "median": 3167.0,
+          "min": 3166.0,
+          "max": 3167.0,
+          "std": 0.4465142774872939,
+          "p5": 3166.0,
+          "p95": 3167.0
+        }
+      }
+    },
+    "artifacts": {
+      "records": "results/phase4/accuracy/gesture_snn_iir_replay/direct_records.npz",
+      "confusion_png": "results/phase4/accuracy/gesture_snn_iir_replay/confusion.png"
+    }
+  }
+}

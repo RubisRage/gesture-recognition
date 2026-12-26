@@ -1,0 +1,1874 @@
+$ source $HOME/tools/xilinx-sdu/2026.1/Vivado/settings64.sh >/dev/null 2>&1 && vivado -mode batch -nojournal -nolog -source /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/build_variant.tcl -tclargs gesture_cnn_fir_replay cnn fir replay full 6
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:11:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/build_variant.tcl
+# if {[llength $argv] < 5} {
+#     error "usage: build_variant.tcl <project> <model> <filter> <source> <stage> ?jobs?"
+# }
+# set project_name [lindex $argv 0]
+# set model        [string tolower [lindex $argv 1]]
+# set filter       [string tolower [lindex $argv 2]]
+# set source       [string tolower [lindex $argv 3]]
+# set stage        [string tolower [lindex $argv 4]]
+# set jobs         [expr {[llength $argv] >= 6 ? [lindex $argv 5] : 4}]
+# if {![string match "gesture_*" $project_name]} {
+#     error "unexpected project name: $project_name"
+# }
+# set script_dir [file dirname [file normalize [info script]]]
+# set root       [file normalize [file join $script_dir ../..]]
+# set project_dir [file join $root build vivado projects $project_name]
+# set results_dir [file join $root results vivado $project_name]
+# file mkdir $project_dir
+# file mkdir $results_dir
+# file mkdir [file join $root build vivado logs]
+# close_project -quiet
+# create_project $project_name $project_dir -part xc7z020clg400-1 -force
+# set_property target_language VHDL [current_project]
+# set board_store [file normalize [file join $::env(HOME) .Xilinx/Vivado/2026.1/xhub/board_store/xilinx_board_store]]
+# if {[file exists $board_store]} {
+#     set_param board.repoPaths [list $board_store]
+#     set_property board_part_repo_paths [list $board_store] [current_project]
+# }
+# set_property board_part tul.com.tw:pynq-z2:part0:1.0 [current_project]
+# set repo_paths [list [file join $root hardware/hls/${model}_accel/build_${filter}/hls/impl/ip]]
+# if {$filter eq "iir"} {
+#     lappend repo_paths [file join $root hardware/hls/iir_filter/build_syn/hls/impl/ip]
+# }
+# set_property ip_repo_paths $repo_paths [current_project]
+# update_ip_catalog -rebuild
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_fir/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/rubisrage/tools/xilinx-sdu/2026.1/data/ip'.
+# set rtl_files [glob -nocomplain [file join $root hardware/rtl *.vhd]]
+# add_files -norecurse $rtl_files
+# foreach f $rtl_files {
+#     set_property file_type {VHDL 2008} [get_files $f]
+# }
+# if {$source eq "live"} {
+#     add_files -fileset constrs_1 -norecurse [file join $root hardware/constraints/pynq_z2_live_io.xdc]
+# }
+# create_bd_design design_1
+Wrote  : </home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.srcs/sources_1/bd/design_1/design_1.bd> 
+# create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 processing_system7_0
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 \
+#     -config {make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable"} \
+#     [get_bd_cells processing_system7_0]
+# set_property -dict [list \
+#     CONFIG.PCW_USE_M_AXI_GP0 {1} \
+#     CONFIG.PCW_EN_CLK0_PORT {1} \
+#     CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {100} \
+#     CONFIG.PCW_USE_FABRIC_INTERRUPT {0} \
+# ] [get_bd_cells processing_system7_0]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst_ps7_0_100M
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+# connect_bd_net [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins rst_ps7_0_100M/slowest_sync_clk]
+# connect_bd_net [get_bd_pins processing_system7_0/FCLK_RESET0_N] [get_bd_pins rst_ps7_0_100M/ext_reset_in]
+# if {$source eq "live"} {
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz clk_wiz_0
+#     set_property -dict [list \
+#         CONFIG.PRIM_IN_FREQ {100.000} \
+#         CONFIG.PRIM_SOURCE {No_buffer} \
+#         CONFIG.CLKOUT1_USED {true} \
+#         CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {5.000} \
+#         CONFIG.USE_RESET {false} \
+#         CONFIG.USE_LOCKED {true} \
+#     ] [get_bd_cells clk_wiz_0]
+#     connect_bd_net [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins clk_wiz_0/clk_in1]
+# 
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst_imu_5M
+#     connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins rst_imu_5M/slowest_sync_clk]
+#     connect_bd_net [get_bd_pins processing_system7_0/FCLK_RESET0_N] [get_bd_pins rst_imu_5M/ext_reset_in]
+#     connect_bd_net [get_bd_pins clk_wiz_0/locked] [get_bd_pins rst_imu_5M/dcm_locked]
+# }
+# set pl_entity gesture_pl_${filter}_${source}
+# create_bd_cell -type module -reference $pl_entity u_pl
+WARNING: [IP_Flow 19-5655] Packaging a component with a VHDL-2008 top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+WARNING: [IP_Flow 19-529] Port Map 'CLK': Port named 'gesture_pl_fir_replay' does not exist.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'fir_m' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'fir_s' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'fir_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'fir_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 's_axi'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+WARNING: [IP_Flow 19-11770] Clock interface 's_axi_aclk' has no FREQ_HZ parameter.
+WARNING: [IP_Flow 19-3158] Bus Interface 'fir_m': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+WARNING: [IP_Flow 19-3158] Bus Interface 'fir_s': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+# set model_id [expr {$model eq "snn" ? 1 : 0}]
+# if {[llength [get_property -quiet CONFIG.MODEL_ID [get_bd_cells u_pl]]] > 0} {
+#     set_property -dict [list CONFIG.MODEL_ID $model_id] [get_bd_cells u_pl]
+# } else {
+#     # Some Vivado releases expose module generics without the CONFIG. prefix.
+#     if {[llength [get_property -quiet MODEL_ID [get_bd_cells u_pl]]] > 0} {
+#         set_property MODEL_ID $model_id [get_bd_cells u_pl]
+#     } else {
+#         puts "WARNING: MODEL_ID property not found on u_pl; checking available properties"
+#         report_property [get_bd_cells u_pl]
+#         error "cannot set MODEL_ID generic on $pl_entity"
+#     }
+# }
+# puts "PL wrapper $pl_entity MODEL_ID=$model_id"
+PL wrapper gesture_pl_fir_replay MODEL_ID=0
+# set fclk [get_bd_pins processing_system7_0/FCLK_CLK0]
+# set aresetn [get_bd_pins rst_ps7_0_100M/peripheral_aresetn]
+# set model_vlnv "xilinx.com:hls:${model}_accel_${filter}:1.0"
+# create_bd_cell -type ip -vlnv $model_vlnv model_core
+# puts "Model core $model_vlnv instantiated as model_core"
+Model core xilinx.com:hls:cnn_accel_fir:1.0 instantiated as model_core
+# create_bd_cell -type ip -vlnv xilinx.com:ip:blk_mem_gen model_input_bram
+# set_property -dict [list \
+#     CONFIG.Memory_Type {Single_Port_RAM} \
+#     CONFIG.Write_Width_A {32} \
+#     CONFIG.Write_Depth_A {2048} \
+#     CONFIG.Read_Width_A {32} \
+#     CONFIG.Enable_32bit_Address {true} \
+#     CONFIG.Use_Byte_Write_Enable {true} \
+#     CONFIG.Enable_A {Use_ENA_Pin} \
+#     CONFIG.EN_SAFETY_CKT {false} \
+# ] [get_bd_cells model_input_bram]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl input_bram_ctrl
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_input_bram_ctrl_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_input_bram_ctrl_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+# set_property -dict [list \
+#     CONFIG.SINGLE_PORT_BRAM {1} \
+#     CONFIG.DATA_WIDTH {32} \
+#     CONFIG.PROTOCOL {AXI4} \
+# ] [get_bd_cells input_bram_ctrl]
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_input_bram_ctrl_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_input_bram_ctrl_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+# connect_bd_intf_net [get_bd_intf_pins input_bram_ctrl/BRAM_PORTA] [get_bd_intf_pins model_input_bram/BRAM_PORTA]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:blk_mem_gen ring0_bram
+# set_property -dict [list \
+#     CONFIG.Memory_Type {True_Dual_Port_RAM} \
+#     CONFIG.Write_Width_A {32} \
+#     CONFIG.Write_Depth_A {4096} \
+#     CONFIG.Read_Width_A {32} \
+#     CONFIG.Write_Width_B {32} \
+#     CONFIG.Read_Width_B {32} \
+#     CONFIG.Enable_32bit_Address {true} \
+#     CONFIG.Use_Byte_Write_Enable {true} \
+#     CONFIG.Enable_A {Use_ENA_Pin} \
+#     CONFIG.Enable_B {Use_ENB_Pin} \
+#     CONFIG.EN_SAFETY_CKT {false} \
+# ] [get_bd_cells ring0_bram]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant const_zero_1b
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+# set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {1}] [get_bd_cells const_zero_1b]
+# connect_bd_net $fclk [get_bd_pins ring0_bram/clka]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/clka> is being overridden by the user with net </processing_system7_0_FCLK_CLK0>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins const_zero_1b/dout] [get_bd_pins ring0_bram/rsta]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/rsta> is being overridden by the user with net <const_zero_1b_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins u_pl/ring0_bram_en] [get_bd_pins ring0_bram/ena]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/ena> is being overridden by the user with net <u_pl_ring0_bram_en>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins u_pl/ring0_bram_we] [get_bd_pins ring0_bram/wea]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/wea> is being overridden by the user with net <u_pl_ring0_bram_we>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins u_pl/ring0_bram_addr] [get_bd_pins ring0_bram/addra]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/addra> is being overridden by the user with net <u_pl_ring0_bram_addr>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins u_pl/ring0_bram_din] [get_bd_pins ring0_bram/dina]
+WARNING: [BD 41-1306] The connection to interface pin </ring0_bram/dina> is being overridden by the user with net <u_pl_ring0_bram_din>. This pin will not be connected as a part of interface connection <BRAM_PORTA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl ring0_bram_ctrl
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ring0_bram_ctrl_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ring0_bram_ctrl_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+# set_property -dict [list \
+#     CONFIG.SINGLE_PORT_BRAM {1} \
+#     CONFIG.DATA_WIDTH {32} \
+#     CONFIG.PROTOCOL {AXI4} \
+# ] [get_bd_cells ring0_bram_ctrl]
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ring0_bram_ctrl_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ring0_bram_ctrl_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+# connect_bd_intf_net [get_bd_intf_pins ring0_bram_ctrl/BRAM_PORTA] [get_bd_intf_pins ring0_bram/BRAM_PORTB]
+# set has_ring1 0
+# if {$source eq "live" && $filter ne "raw"} {
+#     set has_ring1 1
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:blk_mem_gen ring1_bram
+#     set_property -dict [list \
+#         CONFIG.Memory_Type {True_Dual_Port_RAM} \
+#         CONFIG.Write_Width_A {32} \
+#         CONFIG.Write_Depth_A {4096} \
+#         CONFIG.Read_Width_A {32} \
+#         CONFIG.Write_Width_B {32} \
+#         CONFIG.Read_Width_B {32} \
+#         CONFIG.Enable_32bit_Address {true} \
+#         CONFIG.Use_Byte_Write_Enable {true} \
+#         CONFIG.Enable_A {Use_ENA_Pin} \
+#         CONFIG.Enable_B {Use_ENB_Pin} \
+#         CONFIG.EN_SAFETY_CKT {false} \
+#     ] [get_bd_cells ring1_bram]
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant const_zero_1b_r1
+#     set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {1}] [get_bd_cells const_zero_1b_r1]
+#     connect_bd_net $fclk [get_bd_pins ring1_bram/clka]
+#     connect_bd_net [get_bd_pins const_zero_1b_r1/dout] [get_bd_pins ring1_bram/rsta]
+#     connect_bd_net [get_bd_pins u_pl/ring1_bram_en] [get_bd_pins ring1_bram/ena]
+#     connect_bd_net [get_bd_pins u_pl/ring1_bram_we] [get_bd_pins ring1_bram/wea]
+#     connect_bd_net [get_bd_pins u_pl/ring1_bram_addr] [get_bd_pins ring1_bram/addra]
+#     connect_bd_net [get_bd_pins u_pl/ring1_bram_din] [get_bd_pins ring1_bram/dina]
+# 
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl ring1_bram_ctrl
+#     set_property -dict [list \
+#         CONFIG.SINGLE_PORT_BRAM {1} \
+#         CONFIG.DATA_WIDTH {32} \
+#         CONFIG.PROTOCOL {AXI4} \
+#     ] [get_bd_cells ring1_bram_ctrl]
+#     connect_bd_intf_net [get_bd_intf_pins ring1_bram_ctrl/BRAM_PORTA] [get_bd_intf_pins ring1_bram/BRAM_PORTB]
+# }
+# if {$filter eq "fir"} {
+#     # Deterministic derived real COE (frozen Q15 coefficients / 32768).
+#     set coe_src [file join $root results fir_compiler fir_real.coe]
+#     set coe_dst [file join $project_dir fir_real.coe]
+#     file copy -force $coe_src $coe_dst
+#     file copy -force $coe_src [file join $results_dir fir_real.coe]
+# 
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:fir_compiler:7.2 fir_compiler_0
+#     set fircell [get_bd_cells fir_compiler_0]
+#     set_property -dict [list \
+#         CONFIG.CoefficientSource {COE_File} \
+#         CONFIG.Coefficient_File $coe_dst \
+#     ] $fircell
+#     foreach {k v} {
+#         Filter_Type Single_Rate
+#         Rate_Change_Type Integer
+#         Coefficient_Sign Signed
+#         Coefficient_Structure Symmetric
+#         Coefficient_Sets 1
+#         Quantization Quantize_Only
+#         Coefficient_Width 16
+#         Coefficient_Fractional_Bits 15
+#         Data_Width 16
+#         Data_Fractional_Bits 0
+#         Output_Rounding_Mode Convergent_Rounding_to_Even
+#         Output_Width 17
+#         Number_Channels 6
+#         Channel_Sequence Basic
+#         Clock_Frequency 100
+#         Has_ARESETn true
+#         M_DATA_Has_TREADY true
+#         DATA_Has_TLAST Not_Required
+#     } {
+#         set_property CONFIG.$k $v $fircell
+#     }
+#     connect_bd_net $fclk [get_bd_pins fir_compiler_0/aclk]
+#     connect_bd_net [get_bd_pins u_pl/fir_aresetn] [get_bd_pins fir_compiler_0/aresetn]
+#     connect_bd_net [get_bd_pins u_pl/fir_s_tvalid] [get_bd_pins fir_compiler_0/s_axis_data_tvalid]
+#     connect_bd_net [get_bd_pins fir_compiler_0/s_axis_data_tready] [get_bd_pins u_pl/fir_s_tready]
+#     connect_bd_net [get_bd_pins u_pl/fir_s_tdata] [get_bd_pins fir_compiler_0/s_axis_data_tdata]
+#     connect_bd_net [get_bd_pins fir_compiler_0/m_axis_data_tvalid] [get_bd_pins u_pl/fir_m_tvalid]
+#     connect_bd_net [get_bd_pins u_pl/fir_m_tready] [get_bd_pins fir_compiler_0/m_axis_data_tready]
+#     connect_bd_net [get_bd_pins fir_compiler_0/m_axis_data_tdata] [get_bd_pins u_pl/fir_m_tdata]
+# }
+INFO: [IP_Flow 19-3484] Absolute path of file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/fir_real.coe' provided. It will be converted relative to IP Instance files '../../../../../../fir_real.coe'
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_s_tvalid> is being overridden by the user with net <u_pl_fir_s_tvalid>. This pin will not be connected as a part of interface connection <fir_s>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/s_axis_data_tvalid> is being overridden by the user with net <u_pl_fir_s_tvalid>. This pin will not be connected as a part of interface connection <S_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/s_axis_data_tready> is being overridden by the user with net <fir_compiler_0_s_axis_data_tready>. This pin will not be connected as a part of interface connection <S_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_s_tready> is being overridden by the user with net <fir_compiler_0_s_axis_data_tready>. This pin will not be connected as a part of interface connection <fir_s>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_s_tdata> is being overridden by the user with net <u_pl_fir_s_tdata>. This pin will not be connected as a part of interface connection <fir_s>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/s_axis_data_tdata> is being overridden by the user with net <u_pl_fir_s_tdata>. This pin will not be connected as a part of interface connection <S_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/m_axis_data_tvalid> is being overridden by the user with net <fir_compiler_0_m_axis_data_tvalid>. This pin will not be connected as a part of interface connection <M_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_m_tvalid> is being overridden by the user with net <fir_compiler_0_m_axis_data_tvalid>. This pin will not be connected as a part of interface connection <fir_m>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_m_tready> is being overridden by the user with net <u_pl_fir_m_tready>. This pin will not be connected as a part of interface connection <fir_m>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/m_axis_data_tready> is being overridden by the user with net <u_pl_fir_m_tready>. This pin will not be connected as a part of interface connection <M_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </fir_compiler_0/m_axis_data_tdata> is being overridden by the user with net <fir_compiler_0_m_axis_data_tdata>. This pin will not be connected as a part of interface connection <M_AXIS_DATA>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </u_pl/fir_m_tdata> is being overridden by the user with net <fir_compiler_0_m_axis_data_tdata>. This pin will not be connected as a part of interface connection <fir_m>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# if {$filter eq "iir"} {
+#     create_bd_cell -type ip -vlnv xilinx.com:hls:iir_filter:1.0 iir_filter_0
+#     connect_bd_net $fclk [get_bd_pins iir_filter_0/ap_clk]
+#     connect_bd_net [get_bd_pins u_pl/iir_ap_rst_n] [get_bd_pins iir_filter_0/ap_rst_n]
+#     connect_bd_net [get_bd_pins u_pl/iir_ap_start] [get_bd_pins iir_filter_0/ap_start]
+#     connect_bd_net [get_bd_pins iir_filter_0/ap_done] [get_bd_pins u_pl/iir_ap_done]
+#     connect_bd_net [get_bd_pins iir_filter_0/ap_idle] [get_bd_pins u_pl/iir_ap_idle]
+#     connect_bd_net [get_bd_pins iir_filter_0/ap_ready] [get_bd_pins u_pl/iir_ap_ready]
+#     connect_bd_net [get_bd_pins u_pl/iir_in_tdata] [get_bd_pins iir_filter_0/in_stream_TDATA]
+#     connect_bd_net [get_bd_pins u_pl/iir_in_tvalid] [get_bd_pins iir_filter_0/in_stream_TVALID]
+#     connect_bd_net [get_bd_pins iir_filter_0/in_stream_TREADY] [get_bd_pins u_pl/iir_in_tready]
+#     connect_bd_net [get_bd_pins u_pl/iir_in_tkeep] [get_bd_pins iir_filter_0/in_stream_TKEEP]
+#     connect_bd_net [get_bd_pins u_pl/iir_in_tstrb] [get_bd_pins iir_filter_0/in_stream_TSTRB]
+#     connect_bd_net [get_bd_pins u_pl/iir_in_tlast] [get_bd_pins iir_filter_0/in_stream_TLAST]
+#     connect_bd_net [get_bd_pins iir_filter_0/out_stream_TDATA] [get_bd_pins u_pl/iir_out_tdata]
+#     connect_bd_net [get_bd_pins iir_filter_0/out_stream_TVALID] [get_bd_pins u_pl/iir_out_tvalid]
+#     connect_bd_net [get_bd_pins u_pl/iir_out_tready] [get_bd_pins iir_filter_0/out_stream_TREADY]
+#     connect_bd_net [get_bd_pins iir_filter_0/out_stream_TKEEP] [get_bd_pins u_pl/iir_out_tkeep]
+#     connect_bd_net [get_bd_pins iir_filter_0/out_stream_TSTRB] [get_bd_pins u_pl/iir_out_tstrb]
+#     connect_bd_net [get_bd_pins iir_filter_0/out_stream_TLAST] [get_bd_pins u_pl/iir_out_tlast]
+#     connect_bd_net [get_bd_pins u_pl/iir_reset_arm] [get_bd_pins iir_filter_0/reset_arm]
+#     connect_bd_net [get_bd_pins u_pl/iir_warm_start] [get_bd_pins iir_filter_0/warm_start]
+#     connect_bd_net [get_bd_pins iir_filter_0/framing_error] [get_bd_pins u_pl/iir_framing_error]
+# }
+# if {$source eq "live"} {
+#     connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins u_pl/clk5]
+#     connect_bd_net [get_bd_pins rst_imu_5M/peripheral_aresetn] [get_bd_pins u_pl/rst5_n]
+# 
+#     create_bd_port -dir I miso
+#     connect_bd_net [get_bd_ports miso] [get_bd_pins u_pl/miso]
+#     foreach {port pin} {
+#         mosi          u_pl/mosi
+#         sclk          u_pl/sclk
+#         cs            u_pl/cs
+#         cfg_done      u_pl/cfg_done
+#         timeout_error u_pl/timeout_error
+#         busy          u_pl/busy
+#     } {
+#         create_bd_port -dir O $port
+#         connect_bd_net [get_bd_ports $port] [get_bd_pins $pin]
+#     }
+# }
+# set num_mi [expr {$has_ring1 ? 5 : 4}]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect smartconnect_0
+# set_property -dict [list CONFIG.NUM_SI {2} CONFIG.NUM_MI $num_mi] [get_bd_cells smartconnect_0]
+# connect_bd_intf_net [get_bd_intf_pins processing_system7_0/M_AXI_GP0] [get_bd_intf_pins smartconnect_0/S00_AXI]
+# connect_bd_intf_net [get_bd_intf_pins model_core/m_axi_gmem] [get_bd_intf_pins smartconnect_0/S01_AXI]
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M00_AXI] [get_bd_intf_pins input_bram_ctrl/S_AXI]
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M01_AXI] [get_bd_intf_pins model_core/s_axi_control]
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M02_AXI] [get_bd_intf_pins u_pl/s_axi]
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M03_AXI] [get_bd_intf_pins ring0_bram_ctrl/S_AXI]
+# if {$has_ring1} {
+#     connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M04_AXI] [get_bd_intf_pins ring1_bram_ctrl/S_AXI]
+# }
+# connect_bd_net $fclk [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK]
+# connect_bd_net $fclk [get_bd_pins smartconnect_0/aclk]
+# connect_bd_net $fclk [get_bd_pins input_bram_ctrl/s_axi_aclk]
+# connect_bd_net $fclk [get_bd_pins ring0_bram_ctrl/s_axi_aclk]
+# connect_bd_net $fclk [get_bd_pins model_core/ap_clk]
+# connect_bd_net $fclk [get_bd_pins u_pl/s_axi_aclk]
+# if {$has_ring1} {
+#     connect_bd_net $fclk [get_bd_pins ring1_bram_ctrl/s_axi_aclk]
+# }
+# connect_bd_net $aresetn [get_bd_pins smartconnect_0/aresetn]
+# connect_bd_net $aresetn [get_bd_pins input_bram_ctrl/s_axi_aresetn]
+# connect_bd_net $aresetn [get_bd_pins ring0_bram_ctrl/s_axi_aresetn]
+# connect_bd_net $aresetn [get_bd_pins model_core/ap_rst_n]
+# connect_bd_net $aresetn [get_bd_pins u_pl/s_axi_aresetn]
+# if {$has_ring1} {
+#     connect_bd_net $aresetn [get_bd_pins ring1_bram_ctrl/s_axi_aresetn]
+# }
+# set ps_space /processing_system7_0/Data
+# set hls_space /model_core/Data_m_axi_gmem
+# set model_ctrl_seg [lindex [get_bd_addr_segs -of_objects [get_bd_intf_pins model_core/s_axi_control]] 0]
+# set pl_ctrl_segs   [get_bd_addr_segs -of_objects [get_bd_intf_pins u_pl/s_axi]]
+# if {[llength $pl_ctrl_segs] != 1} {
+#     puts "u_pl/s_axi address segments: $pl_ctrl_segs"
+#     error "expected exactly one address segment on u_pl/s_axi"
+# }
+# set pl_ctrl_seg [lindex $pl_ctrl_segs 0]
+# assign_bd_address -target_address_space $ps_space -offset 0x40000000 -range 8K \
+#     [get_bd_addr_segs input_bram_ctrl/S_AXI/Mem0]
+Slave segment '/input_bram_ctrl/S_AXI/Mem0' is being assigned into address space '/processing_system7_0/Data' at <0x4000_0000 [ 8K ]>.
+# assign_bd_address -target_address_space $ps_space -offset 0x40004000 -range 16K \
+#     [get_bd_addr_segs ring0_bram_ctrl/S_AXI/Mem0]
+Slave segment '/ring0_bram_ctrl/S_AXI/Mem0' is being assigned into address space '/processing_system7_0/Data' at <0x4000_4000 [ 16K ]>.
+# if {$has_ring1} {
+#     assign_bd_address -target_address_space $ps_space -offset 0x40008000 -range 16K \
+#         [get_bd_addr_segs ring1_bram_ctrl/S_AXI/Mem0]
+# }
+# assign_bd_address -target_address_space $ps_space -offset 0x43C00000 -range 64K \
+#     $model_ctrl_seg
+Slave segment '/model_core/s_axi_control/Reg' is being assigned into address space '/processing_system7_0/Data' at <0x43C0_0000 [ 64K ]>.
+# assign_bd_address -target_address_space $ps_space -offset 0x43C10000 -range 4K \
+#     $pl_ctrl_seg
+Slave segment '/u_pl/s_axi/reg0' is being assigned into address space '/processing_system7_0/Data' at <0x43C1_0000 [ 4K ]>.
+# assign_bd_address -target_address_space $hls_space -offset 0x40000000 -range 8K \
+#     [get_bd_addr_segs input_bram_ctrl/S_AXI/Mem0]
+Slave segment '/input_bram_ctrl/S_AXI/Mem0' is being assigned into address space '/model_core/Data_m_axi_gmem' at <0x4000_0000 [ 8K ]>.
+# set other_segs [list \
+#     $model_ctrl_seg \
+#     $pl_ctrl_seg \
+#     [get_bd_addr_segs ring0_bram_ctrl/S_AXI/Mem0]]
+# if {$has_ring1} {
+#     lappend other_segs [get_bd_addr_segs ring1_bram_ctrl/S_AXI/Mem0]
+# }
+# foreach seg $other_segs {
+#     exclude_bd_addr_seg -target_address_space $hls_space $seg
+# }
+Excluding slave segment /model_core/s_axi_control/Reg from address space /model_core/Data_m_axi_gmem.
+Excluding slave segment /u_pl/s_axi/reg0 from address space /model_core/Data_m_axi_gmem.
+Excluding slave segment /ring0_bram_ctrl/S_AXI/Mem0 from address space /model_core/Data_m_axi_gmem.
+# validate_bd_design
+WARNING: [BD 41-3281] Instance '/model_core' is connected on both sides by SmartConnects and cannot automatically configure itself to match the endpoints. Please manually configure its AXI interfaces as required for the design.
+Excluding slave segment /ring0_bram_ctrl/S_AXI/Mem0 from address space /model_core/Data_m_axi_gmem.
+WARNING: [BD 41-702] Propagation TCL tries to overwrite USER strength parameter PCW_M_AXI_GP0_FREQMHZ(10) on '/processing_system7_0' with propagated value(100). Command ignored
+INFO: [BD 5-943] Reserving offset range <0x4000_0000 [ 8K ]> from slave interface '/smartconnect_0/S00_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x43C0_0000 [ 64K ]> from slave interface '/smartconnect_0/S00_AXI' to master interface '/smartconnect_0/M01_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x43C1_0000 [ 4K ]> from slave interface '/smartconnect_0/S00_AXI' to master interface '/smartconnect_0/M02_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x4000_4000 [ 16K ]> from slave interface '/smartconnect_0/S00_AXI' to master interface '/smartconnect_0/M03_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x4000_0000 [ 8K ]> from slave interface '/smartconnect_0/S01_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_smartconnect_0_0: Ultralite mode is disabled because of sparse connectivity
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_smartconnect_0_0: Sparse connectivity detected between Slaves S00 and S01 while accessing M03
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_smartconnect_0_0: SmartConnect design_1_smartconnect_0_0 is in High-performance Mode.
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+Excluding slave segment /ring0_bram_ctrl/S_AXI/Mem0 from address space /model_core/Data_m_axi_gmem.
+CRITICAL WARNING: [BD 41-967] AXI interface pin /u_pl/fir_m is not associated to any clock pin. It may not work correctly.
+CRITICAL WARNING: [BD 41-967] AXI interface pin /u_pl/fir_s is not associated to any clock pin. It may not work correctly.
+CRITICAL WARNING: [BD 41-1347] Reset pin /fir_compiler_0/aresetn (associated clock /fir_compiler_0/aclk) is connected to asynchronous reset source /u_pl/fir_aresetn.
+This may prevent design from meeting timing. Instead it should be connected to reset source /rst_ps7_0_100M/peripheral_aresetn.
+WARNING: [BD 41-2180] Resetting the memory initialization file of </model_input_bram> to default.
+WARNING: [BD 41-2180] Resetting the memory initialization file of </ring0_bram> to default.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /fir_compiler_0 Data_Width has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /fir_compiler_0 Data_Fractional_Bits has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /fir_compiler_0 Output_Rounding_Mode has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /fir_compiler_0 Output_Width has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+# save_bd_design
+Wrote  : </home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.srcs/sources_1/bd/design_1/design_1.bd> 
+# set fp [open [file join $results_dir ${project_name}_address_map.txt] w]
+# puts $fp "# segment,offset,range"
+# foreach space [get_bd_addr_spaces -quiet] {
+#     foreach seg [get_bd_addr_segs -quiet -of_objects $space] {
+#         set pa [get_property PATH $seg]
+#         if {$pa eq ""} { continue }
+#         set of [get_property OFFSET $seg]
+#         set rg [get_property RANGE $seg]
+#         puts $fp "$pa,$of,$rg"
+#     }
+# }
+# close $fp
+# puts "BD_VALIDATED project=$project_name model=$model filter=$filter source=$source has_ring1=$has_ring1"
+BD_VALIDATED project=gesture_cnn_fir_replay model=cnn filter=fir source=replay has_ring1=0
+# if {$stage eq "bd"} {
+#     puts "BUILD_VARIANT_BD_DONE $project_name"
+#     close_project
+#     return
+# }
+# make_wrapper -files [get_files design_1.bd] -top
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/model_input_bram/addra'(32) to pin: '/input_bram_ctrl/bram_addr_a'(13) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ring0_bram/addrb'(32) to pin: '/ring0_bram_ctrl/bram_addr_a'(14) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/smartconnect_0/S01_AXI_arlock'(1) to pin: '/model_core/m_axi_gmem_ARLOCK'(2) - Only lower order bits will be connected.
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/model_input_bram/addra'(32) to pin: '/input_bram_ctrl/bram_addr_a'(13) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ring0_bram/addrb'(32) to pin: '/ring0_bram_ctrl/bram_addr_a'(14) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/smartconnect_0/S01_AXI_arlock'(1) to pin: '/model_core/m_axi_gmem_ARLOCK'(2) - Only lower order bits will be connected.
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/sim/design_1.vhd
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd
+# set wrapper_file [file join $project_dir ${project_name}.gen sources_1 bd design_1 hdl design_1_wrapper.vhd]
+# if {![file exists $wrapper_file]} {
+#     set wrapper_candidates [get_files -quiet -filter {NAME =~ "design_1_wrapper.vhd"}]
+#     if {[llength $wrapper_candidates] > 0} {
+#         set wrapper_file [lindex $wrapper_candidates 0]
+#     } else {
+#         error "design_1_wrapper.vhd not found after make_wrapper"
+#     }
+# }
+# add_files -norecurse $wrapper_file
+# set_property top design_1_wrapper [current_fileset]
+# update_compile_order -fileset sources_1
+# save_bd_design
+# if {$filter eq "fir"} {
+#     set mif_found [glob -nocomplain [file join $project_dir ${project_name}.gen sources_1 bd design_1 ip design_1_fir_compiler_0_0 *.mif]]
+#     if {[llength $mif_found] == 0} {
+#         set mif_found [glob -nocomplain [file join $project_dir ${project_name}.gen sources_1 bd design_1 ip design_1_fir_compiler_0_0 *.mif]]
+#     }
+#     if {[llength $mif_found] == 0} {
+#         puts "WARNING: FIR MIF not found under generated BD IP directory yet"
+#     } else {
+#         set mif_src [lindex $mif_found 0]
+#         file copy -force $mif_src [file join $results_dir ${project_name}.mif]
+#         puts "FIR_MIF_FOUND $mif_src"
+#     }
+# }
+WARNING: FIR MIF not found under generated BD IP directory yet
+# if {[llength [get_runs -quiet synth_1]] == 0} {
+#     create_run synth_1 -flow {Vivado Synthesis 2026} -constrset constrs_1
+# }
+# launch_runs synth_1 -jobs $jobs
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/model_input_bram/addra'(32) to pin: '/input_bram_ctrl/bram_addr_a'(13) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ring0_bram/addrb'(32) to pin: '/ring0_bram_ctrl/bram_addr_a'(14) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/smartconnect_0/S01_AXI_arlock'(1) to pin: '/model_core/m_axi_gmem_ARLOCK'(2) - Only lower order bits will be connected.
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/model_input_bram/addra'(32) to pin: '/input_bram_ctrl/bram_addr_a'(13) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ring0_bram/addrb'(32) to pin: '/ring0_bram_ctrl/bram_addr_a'(14) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/smartconnect_0/S01_AXI_arlock'(1) to pin: '/model_core/m_axi_gmem_ARLOCK'(2) - Only lower order bits will be connected.
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/sim/design_1.vhd
+VHDL Output written to : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_0_100M .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block u_pl .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block model_core .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block model_input_bram .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block input_bram_ctrl .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ring0_bram .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block const_zero_1b .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ring0_bram_ctrl .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block fir_compiler_0 .
+Exporting to file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/hw_handoff/design_1_smartconnect_0_0.hwh
+Generated Hardware Definition File /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/synth/design_1_smartconnect_0_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block smartconnect_0 .
+Exporting to file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/design_1.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/design_1.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/design_1_sv.sveo
+[Thu Dec 24 21:12:30 2026] Launched design_1_input_bram_ctrl_0_synth_1, design_1_model_core_0_synth_1, design_1_model_input_bram_0_synth_1, design_1_smartconnect_0_0_synth_1, design_1_rst_ps7_0_100M_0_synth_1, design_1_ring0_bram_0_synth_1, design_1_fir_compiler_0_0_synth_1, design_1_ring0_bram_ctrl_0_synth_1, design_1_u_pl_0_synth_1, design_1_processing_system7_0_0_synth_1...
+Run output will be captured here:
+design_1_input_bram_ctrl_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_input_bram_ctrl_0_synth_1/runme.log
+design_1_model_core_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_model_core_0_synth_1/runme.log
+design_1_model_input_bram_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_model_input_bram_0_synth_1/runme.log
+design_1_smartconnect_0_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_smartconnect_0_0_synth_1/runme.log
+design_1_rst_ps7_0_100M_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_rst_ps7_0_100M_0_synth_1/runme.log
+design_1_ring0_bram_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_ring0_bram_0_synth_1/runme.log
+design_1_fir_compiler_0_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_fir_compiler_0_0_synth_1/runme.log
+design_1_ring0_bram_ctrl_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_ring0_bram_ctrl_0_synth_1/runme.log
+design_1_u_pl_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_u_pl_0_synth_1/runme.log
+design_1_processing_system7_0_0_synth_1: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/design_1_processing_system7_0_0_synth_1/runme.log
+[Thu Dec 24 21:12:30 2026] Launched synth_1...
+Run output will be captured here: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2290.625 ; gain = 210.117 ; free physical = 17439 ; free virtual = 27530
+# wait_on_run synth_1
+[Thu Dec 24 21:12:30 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 24 21:17:02 2026
+# Process ID         : 832552
+# Current directory  : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1
+# Command line       : vivado -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+# Log file           : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/design_1_wrapper.vds
+# Journal file       : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/vivado.jou
+# Running On         : yoga
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : AMD Ryzen AI 7 445 w/ Radeon 840M
+# CPU Frequency      : 4164.509 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 32929 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 41519 MB
+# Available Virtual  : 24317 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:17:02 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_fir/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/rubisrage/tools/xilinx-sdu/2026.1/data/ip'.
+INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.srcs/sources_1/bd/design_1/design_1.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994.
+Utility IP Component Instances:
+ design_1_const_zero_1b_0
+Command: synth_design -top design_1_wrapper -part xc7z020clg400-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 833541
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2452.891 ; gain = 514.062 ; free physical = 14753 ; free virtual = 21782
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_1_wrapper' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:41]
+INFO: [Synth 8-3491] module 'design_1' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:15' bound to instance 'design_1_i' of component 'design_1' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:68]
+INFO: [Synth 8-638] synthesizing module 'design_1' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:45]
+INFO: [Synth 8-3491] module 'design_1_const_zero_1b_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_const_zero_1b_0/synth/design_1_const_zero_1b_0.v:53' bound to instance 'const_zero_1b' of component 'design_1_const_zero_1b_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:780]
+INFO: [Synth 8-6157] synthesizing module 'design_1_const_zero_1b_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_const_zero_1b_0/synth/design_1_const_zero_1b_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_11_xlconstant' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ipshared/ff42/hdl/xlconstant_v1_1_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_11_xlconstant' (0#1) [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ipshared/ff42/hdl/xlconstant_v1_1_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_const_zero_1b_0' (0#1) [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_const_zero_1b_0/synth/design_1_const_zero_1b_0.v:53]
+INFO: [Synth 8-3491] module 'design_1_fir_compiler_0_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_fir_compiler_0_0_stub.vhdl:6' bound to instance 'fir_compiler_0' of component 'design_1_fir_compiler_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:784]
+INFO: [Synth 8-638] synthesizing module 'design_1_fir_compiler_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_fir_compiler_0_0_stub.vhdl:26]
+INFO: [Synth 8-3491] module 'design_1_input_bram_ctrl_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_input_bram_ctrl_0_stub.vhdl:6' bound to instance 'input_bram_ctrl' of component 'design_1_input_bram_ctrl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:795]
+INFO: [Synth 8-638] synthesizing module 'design_1_input_bram_ctrl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_input_bram_ctrl_0_stub.vhdl:58]
+INFO: [Synth 8-3491] module 'design_1_model_core_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_model_core_0_stub.vhdl:6' bound to instance 'model_core' of component 'design_1_model_core_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:838]
+INFO: [Synth 8-638] synthesizing module 'design_1_model_core_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_model_core_0_stub.vhdl:80]
+INFO: [Synth 8-3491] module 'design_1_model_input_bram_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_model_input_bram_0_stub.vhdl:6' bound to instance 'model_input_bram' of component 'design_1_model_input_bram_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:901]
+INFO: [Synth 8-638] synthesizing module 'design_1_model_input_bram_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_model_input_bram_0_stub.vhdl:25]
+INFO: [Synth 8-3491] module 'design_1_processing_system7_0_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_processing_system7_0_0_stub.vhdl:6' bound to instance 'processing_system7_0' of component 'design_1_processing_system7_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:912]
+INFO: [Synth 8-638] synthesizing module 'design_1_processing_system7_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_processing_system7_0_0_stub.vhdl:83]
+INFO: [Synth 8-3491] module 'design_1_ring0_bram_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_ring0_bram_0_stub.vhdl:6' bound to instance 'ring0_bram' of component 'design_1_ring0_bram_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:980]
+INFO: [Synth 8-638] synthesizing module 'design_1_ring0_bram_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_ring0_bram_0_stub.vhdl:32]
+INFO: [Synth 8-3491] module 'design_1_ring0_bram_ctrl_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_ring0_bram_ctrl_0_stub.vhdl:6' bound to instance 'ring0_bram_ctrl' of component 'design_1_ring0_bram_ctrl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:998]
+INFO: [Synth 8-638] synthesizing module 'design_1_ring0_bram_ctrl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_ring0_bram_ctrl_0_stub.vhdl:58]
+INFO: [Synth 8-3491] module 'design_1_rst_ps7_0_100M_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_rst_ps7_0_100M_0_stub.vhdl:6' bound to instance 'rst_ps7_0_100M' of component 'design_1_rst_ps7_0_100M_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:1041]
+INFO: [Synth 8-638] synthesizing module 'design_1_rst_ps7_0_100M_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_rst_ps7_0_100M_0_stub.vhdl:28]
+INFO: [Synth 8-3491] module 'design_1_smartconnect_0_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_smartconnect_0_0_stub.vhdl:6' bound to instance 'smartconnect_0' of component 'design_1_smartconnect_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:1054]
+INFO: [Synth 8-638] synthesizing module 'design_1_smartconnect_0_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_smartconnect_0_0_stub.vhdl:179]
+INFO: [Synth 8-3491] module 'design_1_u_pl_0' declared at '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_u_pl_0_stub.vhdl:6' bound to instance 'u_pl' of component 'design_1_u_pl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:1218]
+INFO: [Synth 8-638] synthesizing module 'design_1_u_pl_0' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/.Xil/Vivado-832552-yoga/realtime/design_1_u_pl_0_stub.vhdl:52]
+INFO: [Synth 8-256] done synthesizing module 'design_1' (0#1) [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/synth/design_1.vhd:45]
+INFO: [Synth 8-256] done synthesizing module 'design_1_wrapper' (0#1) [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:41]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2557.828 ; gain = 619.000 ; free physical = 14601 ; free virtual = 21632
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2563.766 ; gain = 624.938 ; free physical = 14600 ; free virtual = 21632
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2563.766 ; gain = 624.938 ; free physical = 14600 ; free virtual = 21632
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2563.766 ; gain = 0.000 ; free physical = 14600 ; free virtual = 21632
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_u_pl_0/design_1_u_pl_0/design_1_u_pl_0_in_context.xdc] for cell 'design_1_i/u_pl'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_u_pl_0/design_1_u_pl_0/design_1_u_pl_0_in_context.xdc] for cell 'design_1_i/u_pl'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_core_0/design_1_model_core_0/design_1_model_core_0_in_context.xdc] for cell 'design_1_i/model_core'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_core_0/design_1_model_core_0/design_1_model_core_0_in_context.xdc] for cell 'design_1_i/model_core'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_input_bram_0/design_1_model_input_bram_0/design_1_model_input_bram_0_in_context.xdc] for cell 'design_1_i/model_input_bram'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_input_bram_0/design_1_model_input_bram_0/design_1_model_input_bram_0_in_context.xdc] for cell 'design_1_i/model_input_bram'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0_in_context.xdc] for cell 'design_1_i/input_bram_ctrl'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0_in_context.xdc] for cell 'design_1_i/input_bram_ctrl'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_0/design_1_ring0_bram_0/design_1_ring0_bram_0_in_context.xdc] for cell 'design_1_i/ring0_bram'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_0/design_1_ring0_bram_0/design_1_ring0_bram_0_in_context.xdc] for cell 'design_1_i/ring0_bram'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0_in_context.xdc] for cell 'design_1_i/ring0_bram_ctrl'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0_in_context.xdc] for cell 'design_1_i/ring0_bram_ctrl'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0_in_context.xdc] for cell 'design_1_i/fir_compiler_0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0_in_context.xdc] for cell 'design_1_i/fir_compiler_0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0/design_1_smartconnect_0_0_in_context.xdc] for cell 'design_1_i/smartconnect_0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0/design_1_smartconnect_0_0_in_context.xdc] for cell 'design_1_i/smartconnect_0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2611.418 ; gain = 0.000 ; free physical = 14624 ; free virtual = 21658
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2611.453 ; gain = 0.000 ; free physical = 14623 ; free virtual = 21657
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'design_1_i/model_input_bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'design_1_i/ring0_bram' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2611.453 ; gain = 672.625 ; free physical = 14388 ; free virtual = 21469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2619.422 ; gain = 680.594 ; free physical = 14388 ; free virtual = 21469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2619.422 ; gain = 680.594 ; free physical = 14389 ; free virtual = 21470
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 2619.422 ; gain = 680.594 ; free physical = 14388 ; free virtual = 21470
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 2619.422 ; gain = 680.594 ; free physical = 14429 ; free virtual = 21516
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 2731.422 ; gain = 792.594 ; free physical = 15366 ; free virtual = 22462
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 2732.422 ; gain = 793.594 ; free physical = 15366 ; free virtual = 22462
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 2742.438 ; gain = 803.609 ; free physical = 15358 ; free virtual = 22454
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15296 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15295 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15295 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15295 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15295 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:20 ; elapsed = 00:00:22 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15296 ; free virtual = 22391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------+----------+
+|      |BlackBox name                   |Instances |
++------+--------------------------------+----------+
+|1     |design_1_fir_compiler_0_0       |         1|
+|2     |design_1_input_bram_ctrl_0      |         1|
+|3     |design_1_model_core_0           |         1|
+|4     |design_1_model_input_bram_0     |         1|
+|5     |design_1_processing_system7_0_0 |         1|
+|6     |design_1_ring0_bram_0           |         1|
+|7     |design_1_ring0_bram_ctrl_0      |         1|
+|8     |design_1_rst_ps7_0_100M_0       |         1|
+|9     |design_1_smartconnect_0_0       |         1|
+|10    |design_1_u_pl_0                 |         1|
++------+--------------------------------+----------+
+
+Report Cell Usage: 
++------+-------------------------------------+------+
+|      |Cell                                 |Count |
++------+-------------------------------------+------+
+|1     |design_1_fir_compiler_0_0_bbox       |     1|
+|2     |design_1_input_bram_ctrl_0_bbox      |     1|
+|3     |design_1_model_core_0_bbox           |     1|
+|4     |design_1_model_input_bram_0_bbox     |     1|
+|5     |design_1_processing_system7_0_0_bbox |     1|
+|6     |design_1_ring0_bram_0_bbox           |     1|
+|7     |design_1_ring0_bram_ctrl_0_bbox      |     1|
+|8     |design_1_rst_ps7_0_100M_0_bbox       |     1|
+|9     |design_1_smartconnect_0_0_bbox       |     1|
+|10    |design_1_u_pl_0_bbox                 |     1|
++------+-------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:20 ; elapsed = 00:00:22 . Memory (MB): peak = 2947.250 ; gain = 1008.422 ; free physical = 15296 ; free virtual = 22391
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 2947.250 ; gain = 960.734 ; free physical = 15296 ; free virtual = 22391
+Synthesis Optimization Complete : Time (s): cpu = 00:00:20 ; elapsed = 00:00:22 . Memory (MB): peak = 2947.258 ; gain = 1008.422 ; free physical = 15296 ; free virtual = 22391
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2947.258 ; gain = 0.000 ; free physical = 15296 ; free virtual = 22391
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2947.258 ; gain = 0.000 ; free physical = 15460 ; free virtual = 22555
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e832530
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+47 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 2947.285 ; gain = 1210.270 ; free physical = 15460 ; free virtual = 22555
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1945.844; main = 1828.300; forked = 216.078
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3876.918; main = 2947.254; forked = 1037.477
+INFO: [Common 17-1381] The checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 21:17:36 2026...
+[Thu Dec 24 21:17:36 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:16:07 ; elapsed = 00:05:06 . Memory (MB): peak = 2290.625 ; gain = 0.000 ; free physical = 17190 ; free virtual = 24279
+# if {[get_property PROGRESS [get_runs synth_1]] ne "100%"} {
+#     error "Synthesis failed for $project_name (status: [get_property STATUS [get_runs synth_1]])"
+# }
+# open_run synth_1 -name synth_1
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg400-1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0.dcp' for cell 'design_1_i/fir_compiler_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0.dcp' for cell 'design_1_i/input_bram_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_core_0/design_1_model_core_0.dcp' for cell 'design_1_i/model_core'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_input_bram_0/design_1_model_input_bram_0.dcp' for cell 'design_1_i/model_input_bram'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_0/design_1_ring0_bram_0.dcp' for cell 'design_1_i/ring0_bram'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0.dcp' for cell 'design_1_i/ring0_bram_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.dcp' for cell 'design_1_i/rst_ps7_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0.dcp' for cell 'design_1_i/smartconnect_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_u_pl_0/design_1_u_pl_0.dcp' for cell 'design_1_i/u_pl'
+Netlist sorting complete. Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.14 . Memory (MB): peak = 2290.625 ; gain = 0.000 ; free physical = 16942 ; free virtual = 24031
+INFO: [Netlist 29-17] Analyzing 1293 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/constraints/fir_compiler_v7_2.xdc] for cell 'design_1_i/fir_compiler_0/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/constraints/fir_compiler_v7_2.xdc] for cell 'design_1_i/fir_compiler_0/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0_board.xdc] for cell 'design_1_i/smartconnect_0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0_board.xdc] for cell 'design_1_i/smartconnect_0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/smartconnect.xdc] for cell 'design_1_i/smartconnect_0/inst'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/smartconnect.xdc] for cell 'design_1_i/smartconnect_0/inst'
+INFO: [Project 1-1714] 111 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Generating merged BMM file for the design top 'design_1_wrapper'...
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3034.520 ; gain = 0.000 ; free physical = 16381 ; free virtual = 23476
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 238 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 36 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 177 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 25 instances
+
+open_run: Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 3034.555 ; gain = 743.930 ; free physical = 16381 ; free virtual = 23476
+# report_utilization -file [file join $results_dir ${project_name}_synth_utilization.rpt]
+# report_utilization -hierarchical -file [file join $results_dir ${project_name}_synth_utilization_hierarchical.rpt]
+# report_timing_summary -delay_type min_max -report_unconstrained -max_paths 10 \
+#     -file [file join $results_dir ${project_name}_synth_timing_summary.rpt]
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# close_design
+# if {$filter eq "fir"} {
+#     set mif_found [glob -nocomplain [file join $project_dir ${project_name}.gen sources_1 bd design_1 ip design_1_fir_compiler_0_0 *.mif]]
+#     if {[llength $mif_found] > 0} {
+#         file copy -force [lindex $mif_found 0] [file join $results_dir ${project_name}.mif]
+#     }
+# }
+# if {[llength [get_runs -quiet impl_1]] == 0} {
+#     create_run impl_1 -parent_run synth_1 -flow {Vivado Implementation 2026}
+# } else {
+#     reset_run impl_1
+# }
+# launch_runs impl_1 -to_step write_bitstream -jobs $jobs
+[Thu Dec 24 21:17:53 2026] Launched impl_1...
+Run output will be captured here: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/runme.log
+# wait_on_run impl_1
+[Thu Dec 24 21:17:53 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 24 21:17:55 2026
+# Process ID         : 843860
+# Current directory  : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1
+# Command line       : vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+# Log file           : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper.vdi
+# Journal file       : /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/vivado.jou
+# Running On         : yoga
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : AMD Ryzen AI 7 445 w/ Radeon 840M
+# CPU Frequency      : 3931.545 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 32929 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 41519 MB
+# Available Virtual  : 24358 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 21:17:55 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_fir/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/rubisrage/tools/xilinx-sdu/2026.1/data/ip'.
+Command: link_design -top design_1_wrapper -part xc7z020clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/design_1_fir_compiler_0_0.dcp' for cell 'design_1_i/fir_compiler_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_input_bram_ctrl_0/design_1_input_bram_ctrl_0.dcp' for cell 'design_1_i/input_bram_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_core_0/design_1_model_core_0.dcp' for cell 'design_1_i/model_core'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_model_input_bram_0/design_1_model_input_bram_0.dcp' for cell 'design_1_i/model_input_bram'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_0/design_1_ring0_bram_0.dcp' for cell 'design_1_i/ring0_bram'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_ring0_bram_ctrl_0/design_1_ring0_bram_ctrl_0.dcp' for cell 'design_1_i/ring0_bram_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.dcp' for cell 'design_1_i/rst_ps7_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0.dcp' for cell 'design_1_i/smartconnect_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_u_pl_0/design_1_u_pl_0.dcp' for cell 'design_1_i/u_pl'
+Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2008.281 ; gain = 0.000 ; free physical = 17784 ; free virtual = 24957
+INFO: [Netlist 29-17] Analyzing 1293 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/constraints/fir_compiler_v7_2.xdc] for cell 'design_1_i/fir_compiler_0/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_fir_compiler_0_0/constraints/fir_compiler_v7_2.xdc] for cell 'design_1_i/fir_compiler_0/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0_board.xdc] for cell 'design_1_i/smartconnect_0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0_board.xdc] for cell 'design_1_i/smartconnect_0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/smartconnect.xdc] for cell 'design_1_i/smartconnect_0/inst'
+Finished Parsing XDC File [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/smartconnect.xdc] for cell 'design_1_i/smartconnect_0/inst'
+INFO: [Project 1-1714] 111 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Generating merged BMM file for the design top 'design_1_wrapper'...
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2775.754 ; gain = 0.000 ; free physical = 16463 ; free virtual = 23652
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 238 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 36 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 177 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 25 instances
+
+22 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 2775.789 ; gain = 1036.875 ; free physical = 16408 ; free virtual = 23597
+Command: opt_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.37 . Memory (MB): peak = 2775.789 ; gain = 0.000 ; free physical = 16347 ; free virtual = 23537
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.86 . Memory (MB): peak = 2775.789 ; gain = 0.000 ; free physical = 16125 ; free virtual = 23315
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3165.645 ; gain = 0.000 ; free physical = 15410 ; free virtual = 22600
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3165.645 ; gain = 0.000 ; free physical = 15410 ; free virtual = 22600
+Phase 1 Initialization | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3165.645 ; gain = 0.000 ; free physical = 15410 ; free virtual = 22600
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15394 ; free virtual = 22584
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.38 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15371 ; free virtual = 22561
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.41 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15363 ; free virtual = 22553
+Phase 2 Timer Update And Timing Data Collection | Checksum: 1f263179e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.41 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15363 ; free virtual = 22553
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 30 inverter(s) to 191 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1125bc8d3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.8 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15346 ; free virtual = 22539
+Retarget | Checksum: 1125bc8d3
+INFO: [Opt 31-389] Phase Retarget created 57 cells and removed 133 cells
+INFO: [Opt 31-1021] In phase Retarget, 109 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 1455a3989
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.99 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15346 ; free virtual = 22538
+Constant propagation | Checksum: 1455a3989
+INFO: [Opt 31-389] Phase Constant propagation created 102 cells and removed 370 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 109 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3168.613 ; gain = 0.000 ; free physical = 15346 ; free virtual = 22537
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3168.613 ; gain = 0.000 ; free physical = 15342 ; free virtual = 22534
+Phase 5 Sweep | Checksum: fa440ac1
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 3168.613 ; gain = 2.969 ; free physical = 15342 ; free virtual = 22534
+Sweep | Checksum: fa440ac1
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 1179 cells
+INFO: [Opt 31-1021] In phase Sweep, 137 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: fa440ac1
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15343 ; free virtual = 22534
+BUFG optimization | Checksum: fa440ac1
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 102e4dd09
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15343 ; free virtual = 22534
+Shift Register Optimization | Checksum: 102e4dd09
+INFO: [Opt 31-389] Phase Shift Register Optimization created 16 cells and removed 32 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 12cf03f0d
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15339 ; free virtual = 22531
+Post Processing Netlist | Checksum: 12cf03f0d
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 109 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1e433b7aa
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15339 ; free virtual = 22531
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3200.629 ; gain = 0.000 ; free physical = 15339 ; free virtual = 22531
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1e433b7aa
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15339 ; free virtual = 22531
+Phase 9 Finalization | Checksum: 1e433b7aa
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15339 ; free virtual = 22531
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              57  |             133  |                                            109  |
+|  Constant propagation         |             102  |             370  |                                            109  |
+|  Sweep                        |               0  |            1179  |                                            137  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |              16  |              32  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                            109  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1e433b7aa
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 3200.629 ; gain = 34.984 ; free physical = 15339 ; free virtual = 22531
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 4 BRAM(s) out of a total of 57 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 18 newly gated: 1 Total Ports: 114
+Ending PowerOpt Patch Enables Task | Checksum: 11b401bcb
+
+Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.19 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15315 ; free virtual = 22516
+Ending Power Optimization Task | Checksum: 11b401bcb
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:04 . Memory (MB): peak = 3376.668 ; gain = 176.039 ; free physical = 15315 ; free virtual = 22516
+
+Starting Final Cleanup Task
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Logic Optimization Task | Checksum: 17a77ace1
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15210 ; free virtual = 22411
+Ending Final Cleanup Task | Checksum: 17a77ace1
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15208 ; free virtual = 22409
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15206 ; free virtual = 22407
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+53 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:23 ; elapsed = 00:00:14 . Memory (MB): peak = 3376.668 ; gain = 600.879 ; free physical = 15202 ; free virtual = 22403
+INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+Command: report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15068 ; free virtual = 22269
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15068 ; free virtual = 22269
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.23 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15068 ; free virtual = 22272
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.39 ; elapsed = 00:00:00.09 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15068 ; free virtual = 22272
+Wrote PlaceStorage: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15060 ; free virtual = 22264
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15060 ; free virtual = 22264
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15060 ; free virtual = 22265
+Write Physdb Complete: Time (s): cpu = 00:00:00.49 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3376.668 ; gain = 0.000 ; free physical = 15060 ; free virtual = 22265
+INFO: [Common 17-1381] The checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14949 ; free virtual = 22154
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 99a6c4f0
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14949 ; free virtual = 22154
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15010 ; free virtual = 22215
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: b5f3cd1b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16658 ; free virtual = 23864
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 15475bc72
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:04 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16547 ; free virtual = 23753
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 15475bc72
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:04 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16547 ; free virtual = 23753
+Phase 1 Placer Initialization | Checksum: 15475bc72
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:04 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16547 ; free virtual = 23753
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: d04f477d
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:05 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16565 ; free virtual = 23772
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 9d2b8d1b
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:06 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16545 ; free virtual = 23752
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 9d2b8d1b
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:06 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 16545 ; free virtual = 23752
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 12bc0ba01
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:13 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15944 ; free virtual = 23158
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 1a31f62e1
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:14 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15926 ; free virtual = 23139
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 1417 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 607 nets or LUTs. Breaked 0 LUT, combined 607 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15761 ; free virtual = 22975
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            607  |                   607  |           0  |           1  |  00:00:01  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            607  |                   607  |           0  |           4  |  00:00:01  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 1c5c5fcf3
+
+Time (s): cpu = 00:00:46 ; elapsed = 00:00:16 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15734 ; free virtual = 22949
+Phase 2.5 Global Place Phase2 | Checksum: 1737e4aa1
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15738 ; free virtual = 22954
+Phase 2 Global Placement | Checksum: 1737e4aa1
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15738 ; free virtual = 22954
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 1b4027b8f
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15738 ; free virtual = 22954
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1768dae08
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:19 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15583 ; free virtual = 22799
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 1d9ae2bd0
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:19 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15563 ; free virtual = 22779
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 1c6661041
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:19 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15548 ; free virtual = 22764
+
+Phase 3.5 Small Shape Detail Placement
+Phase 3.5 Small Shape Detail Placement | Checksum: 283f39777
+
+Time (s): cpu = 00:00:59 ; elapsed = 00:00:22 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15474 ; free virtual = 22690
+
+Phase 3.6 Re-assign LUT pins
+Phase 3.6 Re-assign LUT pins | Checksum: 1d54b12de
+
+Time (s): cpu = 00:00:59 ; elapsed = 00:00:22 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15460 ; free virtual = 22677
+
+Phase 3.7 Pipeline Register Optimization
+Phase 3.7 Pipeline Register Optimization | Checksum: 1c3de5c37
+
+Time (s): cpu = 00:01:00 ; elapsed = 00:00:22 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15459 ; free virtual = 22676
+Phase 3 Detail Placement | Checksum: 1c3de5c37
+
+Time (s): cpu = 00:01:00 ; elapsed = 00:00:22 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15451 ; free virtual = 22668
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 272131c83
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.868 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 2bfa2d4e9
+
+Time (s): cpu = 00:00:00.87 ; elapsed = 00:00:00.22 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 2535cd5f2
+
+Time (s): cpu = 00:00:00.97 ; elapsed = 00:00:00.28 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+Phase 4.1.1.1 BUFG Insertion | Checksum: 272131c83
+
+Time (s): cpu = 00:01:09 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.868. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 2519d1555
+
+Time (s): cpu = 00:01:09 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Time (s): cpu = 00:01:09 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+Phase 4.1 Post Commit Optimization | Checksum: 2519d1555
+
+Time (s): cpu = 00:01:09 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 2519d1555
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                4x4|
+|___________|___________________|___________________|
+|      South|                1x1|                2x2|
+|___________|___________________|___________________|
+|       East|                1x1|                4x4|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 2519d1555
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+Phase 4.3 Placer Reporting | Checksum: 2519d1555
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15254 ; free virtual = 22472
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1ebec934a
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15251 ; free virtual = 22468
+Ending Placer Task | Checksum: 10cdb6bf6
+
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15251 ; free virtual = 22468
+85 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:01:15 ; elapsed = 00:00:29 . Memory (MB): peak = 3467.750 ; gain = 91.082 ; free physical = 15251 ; free virtual = 22468
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_io -file design_1_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15243 ; free virtual = 22460
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file design_1_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.2 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15239 ; free virtual = 22457
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_placed.rpt -pb design_1_wrapper_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15229 ; free virtual = 22447
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15229 ; free virtual = 22447
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.07 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15225 ; free virtual = 22448
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.38 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15225 ; free virtual = 22448
+Wrote PlaceStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.52 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15208 ; free virtual = 22452
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15193 ; free virtual = 22439
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15193 ; free virtual = 22440
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.65 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 15191 ; free virtual = 22438
+INFO: [Common 17-1381] The checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14994 ; free virtual = 22222
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.868 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+96 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14999 ; free virtual = 22227
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14999 ; free virtual = 22227
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.07 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14988 ; free virtual = 22221
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.37 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14988 ; free virtual = 22221
+Wrote PlaceStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.51 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14954 ; free virtual = 22208
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14954 ; free virtual = 22210
+Wrote Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14954 ; free virtual = 22211
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.63 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 14954 ; free virtual = 22211
+INFO: [Common 17-1381] The checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: a5341927 ConstDB: 0 ShapeSum: 51addfdf RouteDB: 15f972f0
+Post Restoration Checksum: NetGraph: 81ede763 | NumContArr: 92615b6c | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 299a13809
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:14 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13941 ; free virtual = 21180
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 299a13809
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:14 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13941 ; free virtual = 21180
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 299a13809
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:14 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13940 ; free virtual = 21180
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 2b72a318e
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:16 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13933 ; free virtual = 21173
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.822  | TNS=0.000  | WHS=-0.368 | THS=-585.350|
+
+
+Phase 2.4 Soft Constraint Pins - Fast Budgeting
+Phase 2.4 Soft Constraint Pins - Fast Budgeting | Checksum: 242415b60
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13945 ; free virtual = 21179
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 22590
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 22590
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 265663dd3
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13947 ; free virtual = 21180
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 265663dd3
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:17 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13947 ; free virtual = 21180
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 20c712f65
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:19 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13913 ; free virtual = 21146
+Phase 4 Initial Routing | Checksum: 20c712f65
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:19 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13913 ; free virtual = 21146
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 1693
+ Number of Nodes with overlaps = 93
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 7
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.457  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 201f42605
+
+Time (s): cpu = 00:00:53 ; elapsed = 00:00:24 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13825 ; free virtual = 21067
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 10
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.457  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 193e79ddf
+
+Time (s): cpu = 00:00:55 ; elapsed = 00:00:25 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21070
+Phase 5 Rip-up And Reroute | Checksum: 193e79ddf
+
+Time (s): cpu = 00:00:55 ; elapsed = 00:00:25 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21071
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 1e96dc18a
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21070
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.572  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 6.1 Delay CleanUp | Checksum: 1e96dc18a
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21070
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 1e96dc18a
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21070
+Phase 6 Delay and Skew Optimization | Checksum: 1e96dc18a
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13829 ; free virtual = 21070
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.572  | TNS=0.000  | WHS=0.019  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 1fddf7eb1
+
+Time (s): cpu = 00:00:58 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13826 ; free virtual = 21068
+Phase 7 Post Hold Fix | Checksum: 1fddf7eb1
+
+Time (s): cpu = 00:00:58 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13826 ; free virtual = 21068
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 4.60246 %
+  Global Horizontal Routing Utilization  = 5.44329 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 1fddf7eb1
+
+Time (s): cpu = 00:00:59 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13826 ; free virtual = 21068
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 1fddf7eb1
+
+Time (s): cpu = 00:00:59 ; elapsed = 00:00:26 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13826 ; free virtual = 21068
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 174a4547b
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13831 ; free virtual = 21072
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 174a4547b
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13831 ; free virtual = 21072
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=1.572  | TNS=0.000  | WHS=0.019  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 174a4547b
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13831 ; free virtual = 21072
+Total Elapsed time in route_design: 27.16 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 20bc883c6
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13831 ; free virtual = 21072
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 20bc883c6
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13831 ; free virtual = 21072
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+109 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13832 ; free virtual = 21073
+INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
+Command: report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [Vivado 12-24828] Executing command : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file design_1_wrapper_timing_summary_routed.rpt -pb design_1_wrapper_timing_summary_routed.pb -rpx design_1_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file design_1_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file design_1_wrapper_bus_skew_routed.rpt -pb design_1_wrapper_bus_skew_routed.pb -rpx design_1_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_route_status -file design_1_wrapper_route_status.rpt -pb design_1_wrapper_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
+Command: report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+129 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file design_1_wrapper_clock_utilization_routed.rpt
+generate_parallel_reports: Time (s): cpu = 00:00:37 ; elapsed = 00:00:11 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13693 ; free virtual = 20956
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13693 ; free virtual = 20956
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13693 ; free virtual = 20956
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.43 ; elapsed = 00:00:00.1 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13689 ; free virtual = 20957
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.33 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13683 ; free virtual = 20959
+Wrote PlaceStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.68 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13684 ; free virtual = 20977
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13683 ; free virtual = 20978
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13679 ; free virtual = 20974
+Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13679 ; free virtual = 20974
+INFO: [Common 17-1381] The checkpoint '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/vivado/projects/gesture_cnn_fir_replay/gesture_cnn_fir_replay.runs/impl_1/design_1_wrapper_routed.dcp' has been generated.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s01_nodes/s01_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s01_nodes/s01_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s01_nodes/s01_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s01_nodes/s01_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s01_nodes/s01_ar_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s01_nodes/s01_ar_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_w_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_w_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_aw_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m03_nodes/m03_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m03_nodes/m03_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m02_nodes/m02_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m02_nodes/m02_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m01_nodes/m01_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m01_nodes/m01_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block design_1_i/smartconnect_0/inst/m00_nodes/m00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the design_1_i/smartconnect_0/inst/m00_nodes/m00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+Command: write_bitstream -force design_1_wrapper.bit
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Initializing bitstream generation complete. Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.44 . Memory (MB): peak = 3467.750 ; gain = 0.000 ; free physical = 13646 ; free virtual = 20927
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./design_1_wrapper.bit...
+Generate Bitstream complete. Time (s): cpu = 00:00:35 ; elapsed = 00:00:07 . Memory (MB): peak = 3598.727 ; gain = 130.977 ; free physical = 13436 ; free virtual = 20726
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+183 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:42 ; elapsed = 00:00:40 . Memory (MB): peak = 3598.902 ; gain = 131.152 ; free physical = 13418 ; free virtual = 20723
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 21:20:23 2026...
+[Thu Dec 24 21:20:29 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:00:00.82 ; elapsed = 00:02:36 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15689 ; free virtual = 23005
+# if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
+#     error "Implementation/bitstream failed for $project_name (status: [get_property STATUS [get_runs impl_1]])"
+# }
+# open_run impl_1 -name impl_1
+Netlist sorting complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15694 ; free virtual = 23010
+INFO: [Netlist 29-17] Analyzing 1261 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15695 ; free virtual = 23011
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23034
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23034
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23034
+Read placeStorage: Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.36 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15719 ; free virtual = 23035
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15719 ; free virtual = 23035
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.13 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23035
+Read Physdb Files: Time (s): cpu = 00:00:00.8 ; elapsed = 00:00:00.52 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23035
+Restored from archive | CPU: 0.810000 secs | Memory: 20.866714 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.81 ; elapsed = 00:00:00.52 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15718 ; free virtual = 23035
+Generating merged BMM file for the design top 'design_1_wrapper'...
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15723 ; free virtual = 23040
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 206 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 36 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 152 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 18 instances
+
+open_run: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3235.426 ; gain = 0.000 ; free physical = 15723 ; free virtual = 23040
+# report_timing_summary -delay_type min_max -report_unconstrained -max_paths 10 \
+#     -file [file join $results_dir ${project_name}_timing_summary.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# report_timing -delay_type max -max_paths 10 -nworst 1 \
+#     -file [file join $results_dir ${project_name}_timing_setup.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+# report_timing -delay_type min -max_paths 10 -nworst 1 \
+#     -file [file join $results_dir ${project_name}_timing_hold.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type min -sort_by slack.
+# report_utilization -file [file join $results_dir ${project_name}_utilization.rpt]
+# report_utilization -hierarchical -file [file join $results_dir ${project_name}_utilization_hierarchical.rpt]
+# report_clock_utilization -file [file join $results_dir ${project_name}_clock_utilization.rpt]
+# report_route_status -file [file join $results_dir ${project_name}_route_status.rpt]
+# report_drc -file [file join $results_dir ${project_name}_drc.rpt]
+Command: report_drc -file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay_drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay_drc.rpt.
+report_drc completed successfully
+# report_power -file [file join $results_dir ${project_name}_power.rpt]
+Command: report_power -file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay_power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# set wns [get_property SLACK [get_timing_paths -delay_type max -max_paths 1 -nworst 1]]
+# set whs [get_property SLACK [get_timing_paths -delay_type min -max_paths 1 -nworst 1]]
+# set fp [open [file join $results_dir ${project_name}_timing_slack.txt] w]
+# puts $fp "WNS=$wns"
+# puts $fp "WHS=$whs"
+# close $fp
+# set bit_src [file join $project_dir ${project_name}.runs impl_1 design_1_wrapper.bit]
+# if {![file exists $bit_src]} {
+#     set bit_candidates [glob -nocomplain [file join $project_dir ${project_name}.runs impl_1 *.bit]]
+#     if {[llength $bit_candidates] == 0} {
+#         error "bitstream not found under impl_1"
+#     }
+#     set bit_src [lindex $bit_candidates 0]
+# }
+# file copy -force $bit_src [file join $results_dir ${project_name}.bit]
+# set xsa_dst [file join $results_dir ${project_name}.xsa]
+# write_hw_platform -fixed -include_bit -force -file $xsa_dst
+INFO: [Project 1-1918] Creating Hardware Platform: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.xsa
+INFO: [Hsi 55-2053] elapsed time for repository (/home/rubisrage/tools/xilinx-sdu/2026.1/data/embeddedsw) loading 0 seconds
+# puts "XSA_EXPORTED $xsa_dst"
+XSA_EXPORTED /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay.xsa
+# puts "BUILD_VARIANT_DONE $project_name WNS=$wns WHS=$whs"
+BUILD_VARIANT_DONE gesture_cnn_fir_replay WNS=1.590 WHS=0.020
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 21:20:54 2026...
+
+[exit code 0]

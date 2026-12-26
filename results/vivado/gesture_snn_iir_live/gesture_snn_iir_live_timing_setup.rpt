@@ -1,0 +1,817 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Thu Dec 24 22:14:54 2026
+| Host         : yoga running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 10 -nworst 1 -file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_snn_iir_live/gesture_snn_iir_live_timing_setup.rpt
+| Design       : design_1_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.470ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/A[9]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.732ns  (logic 3.115ns (35.674%)  route 5.617ns (64.326%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.080ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.747ns = ( 12.747 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.399     4.797    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X37Y36         LUT5 (Prop_lut5_I2_O)        0.124     4.921 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16/O
+                         net (fo=1, routed)           0.796     5.717    design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16_n_0
+    SLICE_X37Y37         LUT6 (Prop_lut6_I0_O)        0.124     5.841 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_12/O
+                         net (fo=1, routed)           0.504     6.346    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_3
+    SLICE_X36Y36         LUT6 (Prop_lut6_I5_O)        0.124     6.470 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.470    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7_n_0
+    SLICE_X36Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.983 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     6.983    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_n_0
+    SLICE_X36Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.100 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.100    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2_n_0
+    SLICE_X36Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.217 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.217    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2_n_0
+    SLICE_X36Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.334 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.334    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4_n_0
+    SLICE_X36Y40         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     7.553 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_3/O[0]
+                         net (fo=15, routed)          0.665     8.218    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1147_ap_return[16]
+    SLICE_X37Y41         LUT2 (Prop_lut2_I0_O)        0.295     8.513 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9/O
+                         net (fo=1, routed)           0.000     8.513    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9_n_0
+    SLICE_X37Y41         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.083 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_2/CO[2]
+                         net (fo=41, routed)          1.070    10.153    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X35Y38         LUT3 (Prop_lut3_I0_O)        0.339    10.492 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_20_reg_4000_reg_i_9/O
+                         net (fo=7, routed)           1.182    11.674    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/A[9]
+    DSP48_X2Y23          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/A[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.568    12.747    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/ap_clk
+    DSP48_X2Y23          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.115    12.862    <hidden>
+                         clock uncertainty           -0.154    12.708    <hidden>
+    DSP48_X2Y23          DSP48E1 (Setup_dsp48e1_CLK_A[9])
+                                                     -0.564    12.144    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.144    <hidden>
+                         arrival time                         -11.674    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.470    <hidden>
+
+Slack (MET) :             0.471ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[9]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.732ns  (logic 3.115ns (35.674%)  route 5.617ns (64.326%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.079ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.748ns = ( 12.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.399     4.797    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X37Y36         LUT5 (Prop_lut5_I2_O)        0.124     4.921 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16/O
+                         net (fo=1, routed)           0.796     5.717    design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16_n_0
+    SLICE_X37Y37         LUT6 (Prop_lut6_I0_O)        0.124     5.841 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_12/O
+                         net (fo=1, routed)           0.504     6.346    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_3
+    SLICE_X36Y36         LUT6 (Prop_lut6_I5_O)        0.124     6.470 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.470    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7_n_0
+    SLICE_X36Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.983 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     6.983    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_n_0
+    SLICE_X36Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.100 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.100    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2_n_0
+    SLICE_X36Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.217 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.217    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2_n_0
+    SLICE_X36Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.334 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.334    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4_n_0
+    SLICE_X36Y40         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     7.553 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_3/O[0]
+                         net (fo=15, routed)          0.665     8.218    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1147_ap_return[16]
+    SLICE_X37Y41         LUT2 (Prop_lut2_I0_O)        0.295     8.513 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9/O
+                         net (fo=1, routed)           0.000     8.513    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9_n_0
+    SLICE_X37Y41         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.083 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_2/CO[2]
+                         net (fo=41, routed)          1.070    10.153    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X35Y38         LUT3 (Prop_lut3_I0_O)        0.339    10.492 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_20_reg_4000_reg_i_9/O
+                         net (fo=7, routed)           1.182    11.674    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg_1[9]
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.569    12.748    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/ap_clk
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.115    12.863    <hidden>
+                         clock uncertainty           -0.154    12.709    <hidden>
+    DSP48_X2Y22          DSP48E1 (Setup_dsp48e1_CLK_A[9])
+                                                     -0.564    12.145    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.145    <hidden>
+                         arrival time                         -11.674    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.471    <hidden>
+
+Slack (MET) :             0.503ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[14]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.910ns  (logic 3.478ns (39.036%)  route 5.432ns (60.964%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        0.133ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.845ns = ( 12.845 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.132     4.530    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X36Y22         LUT3 (Prop_lut3_I2_O)        0.150     4.680 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_14/O
+                         net (fo=3, routed)           0.620     5.300    design_1_i/iir_filter_0/U0/x[13]
+    SLICE_X35Y22         LUT6 (Prop_lut6_I4_O)        0.328     5.628 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8/O
+                         net (fo=1, routed)           1.137     6.765    design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8_n_0
+    SLICE_X25Y15         LUT6 (Prop_lut6_I1_O)        0.124     6.889 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.889    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/S[0]
+    SLICE_X25Y15         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     7.421 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.421    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.535 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.535    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2_n_0
+    SLICE_X25Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.649 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.649    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2_n_0
+    SLICE_X25Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.763 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.763    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4_n_0
+    SLICE_X25Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     8.097 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_3/O[1]
+                         net (fo=6, routed)           0.669     8.765    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1127_ap_return[17]
+    SLICE_X25Y20         LUT2 (Prop_lut2_I1_O)        0.303     9.068 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9/O
+                         net (fo=1, routed)           0.000     9.068    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9_n_0
+    SLICE_X25Y20         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.638 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_2/CO[2]
+                         net (fo=32, routed)          0.826    10.464    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X26Y19         LUT3 (Prop_lut3_I0_O)        0.339    10.803 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_12_reg_3980_reg_i_1/O
+                         net (fo=7, routed)           1.048    11.852    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/A[14]
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.666    12.845    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/ap_clk
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.230    13.075    <hidden>
+                         clock uncertainty           -0.154    12.920    <hidden>
+    DSP48_X1Y4           DSP48E1 (Setup_dsp48e1_CLK_A[14])
+                                                     -0.566    12.354    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.354    <hidden>
+                         arrival time                         -11.852    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.503    <hidden>
+
+Slack (MET) :             0.508ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[13]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.695ns  (logic 3.115ns (35.824%)  route 5.580ns (64.176%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.079ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.748ns = ( 12.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.399     4.797    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X37Y36         LUT5 (Prop_lut5_I2_O)        0.124     4.921 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16/O
+                         net (fo=1, routed)           0.796     5.717    design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16_n_0
+    SLICE_X37Y37         LUT6 (Prop_lut6_I0_O)        0.124     5.841 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_12/O
+                         net (fo=1, routed)           0.504     6.346    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_3
+    SLICE_X36Y36         LUT6 (Prop_lut6_I5_O)        0.124     6.470 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.470    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7_n_0
+    SLICE_X36Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.983 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     6.983    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_n_0
+    SLICE_X36Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.100 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.100    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2_n_0
+    SLICE_X36Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.217 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.217    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2_n_0
+    SLICE_X36Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.334 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.334    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4_n_0
+    SLICE_X36Y40         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     7.553 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_3/O[0]
+                         net (fo=15, routed)          0.665     8.218    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1147_ap_return[16]
+    SLICE_X37Y41         LUT2 (Prop_lut2_I0_O)        0.295     8.513 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9/O
+                         net (fo=1, routed)           0.000     8.513    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9_n_0
+    SLICE_X37Y41         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.083 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_2/CO[2]
+                         net (fo=41, routed)          0.976    10.058    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X35Y40         LUT3 (Prop_lut3_I0_O)        0.339    10.397 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_20_reg_4000_reg_i_5/O
+                         net (fo=7, routed)           1.240    11.637    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg_1[13]
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.569    12.748    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/ap_clk
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.115    12.863    <hidden>
+                         clock uncertainty           -0.154    12.709    <hidden>
+    DSP48_X2Y22          DSP48E1 (Setup_dsp48e1_CLK_A[13])
+                                                     -0.564    12.145    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.145    <hidden>
+                         arrival time                         -11.637    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.508    <hidden>
+
+Slack (MET) :             0.516ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.898ns  (logic 3.478ns (39.088%)  route 5.420ns (60.912%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        0.133ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.845ns = ( 12.845 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.132     4.530    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X36Y22         LUT3 (Prop_lut3_I2_O)        0.150     4.680 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_14/O
+                         net (fo=3, routed)           0.620     5.300    design_1_i/iir_filter_0/U0/x[13]
+    SLICE_X35Y22         LUT6 (Prop_lut6_I4_O)        0.328     5.628 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8/O
+                         net (fo=1, routed)           1.137     6.765    design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8_n_0
+    SLICE_X25Y15         LUT6 (Prop_lut6_I1_O)        0.124     6.889 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.889    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/S[0]
+    SLICE_X25Y15         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     7.421 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.421    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.535 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.535    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2_n_0
+    SLICE_X25Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.649 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.649    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2_n_0
+    SLICE_X25Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.763 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.763    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4_n_0
+    SLICE_X25Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     8.097 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_3/O[1]
+                         net (fo=6, routed)           0.669     8.765    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1127_ap_return[17]
+    SLICE_X25Y20         LUT2 (Prop_lut2_I1_O)        0.303     9.068 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9/O
+                         net (fo=1, routed)           0.000     9.068    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9_n_0
+    SLICE_X25Y20         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.638 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_2/CO[2]
+                         net (fo=32, routed)          0.834    10.473    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X24Y18         LUT3 (Prop_lut3_I0_O)        0.339    10.812 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_12_reg_3980_reg_i_7/O
+                         net (fo=7, routed)           1.028    11.840    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/A[8]
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.666    12.845    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/ap_clk
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.230    13.075    <hidden>
+                         clock uncertainty           -0.154    12.920    <hidden>
+    DSP48_X1Y4           DSP48E1 (Setup_dsp48e1_CLK_A[8])
+                                                     -0.564    12.356    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.356    <hidden>
+                         arrival time                         -11.840    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.516    <hidden>
+
+Slack (MET) :             0.518ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mul_ln149_1_reg_3869_reg/A[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.887ns  (logic 3.478ns (39.136%)  route 5.409ns (60.864%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        0.124ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.836ns = ( 12.836 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.132     4.530    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X36Y22         LUT3 (Prop_lut3_I2_O)        0.150     4.680 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_14/O
+                         net (fo=3, routed)           0.620     5.300    design_1_i/iir_filter_0/U0/x[13]
+    SLICE_X35Y22         LUT6 (Prop_lut6_I4_O)        0.328     5.628 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8/O
+                         net (fo=1, routed)           1.137     6.765    design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8_n_0
+    SLICE_X25Y15         LUT6 (Prop_lut6_I1_O)        0.124     6.889 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.889    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/S[0]
+    SLICE_X25Y15         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     7.421 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.421    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.535 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.535    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2_n_0
+    SLICE_X25Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.649 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.649    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2_n_0
+    SLICE_X25Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.763 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.763    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4_n_0
+    SLICE_X25Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     8.097 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_3/O[1]
+                         net (fo=6, routed)           0.669     8.765    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1127_ap_return[17]
+    SLICE_X25Y20         LUT2 (Prop_lut2_I1_O)        0.303     9.068 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9/O
+                         net (fo=1, routed)           0.000     9.068    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9_n_0
+    SLICE_X25Y20         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.638 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_2/CO[2]
+                         net (fo=32, routed)          0.834    10.473    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X24Y18         LUT3 (Prop_lut3_I0_O)        0.339    10.812 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_12_reg_3980_reg_i_7/O
+                         net (fo=7, routed)           1.017    11.829    design_1_i/iir_filter_0/U0/y16_11_fu_2566_p3[8]
+    DSP48_X1Y8           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mul_ln149_1_reg_3869_reg/A[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.657    12.836    design_1_i/iir_filter_0/U0/ap_clk
+    DSP48_X1Y8           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mul_ln149_1_reg_3869_reg/CLK
+                         clock pessimism              0.230    13.066    <hidden>
+                         clock uncertainty           -0.154    12.911    <hidden>
+    DSP48_X1Y8           DSP48E1 (Setup_dsp48e1_CLK_A[8])
+                                                     -0.564    12.347    design_1_i/iir_filter_0/U0/mul_ln149_1_reg_3869_reg
+  -------------------------------------------------------------------
+                         required time                         12.347    <hidden>
+                         arrival time                         -11.829    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.518    <hidden>
+
+Slack (MET) :             0.527ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[2]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.887ns  (logic 3.478ns (39.135%)  route 5.409ns (60.865%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        0.133ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.845ns = ( 12.845 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.132     4.530    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X36Y22         LUT3 (Prop_lut3_I2_O)        0.150     4.680 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_14/O
+                         net (fo=3, routed)           0.620     5.300    design_1_i/iir_filter_0/U0/x[13]
+    SLICE_X35Y22         LUT6 (Prop_lut6_I4_O)        0.328     5.628 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8/O
+                         net (fo=1, routed)           1.137     6.765    design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8_n_0
+    SLICE_X25Y15         LUT6 (Prop_lut6_I1_O)        0.124     6.889 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.889    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/S[0]
+    SLICE_X25Y15         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     7.421 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.421    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.535 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.535    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2_n_0
+    SLICE_X25Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.649 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.649    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2_n_0
+    SLICE_X25Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.763 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.763    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4_n_0
+    SLICE_X25Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     8.097 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_3/O[1]
+                         net (fo=6, routed)           0.669     8.765    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1127_ap_return[17]
+    SLICE_X25Y20         LUT2 (Prop_lut2_I1_O)        0.303     9.068 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9/O
+                         net (fo=1, routed)           0.000     9.068    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9_n_0
+    SLICE_X25Y20         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.638 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_2/CO[2]
+                         net (fo=32, routed)          0.830    10.468    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X24Y17         LUT3 (Prop_lut3_I0_O)        0.339    10.807 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_12_reg_3980_reg_i_13/O
+                         net (fo=7, routed)           1.022    11.829    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/A[2]
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/A[2]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.666    12.845    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/ap_clk
+    DSP48_X1Y4           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.230    13.075    <hidden>
+                         clock uncertainty           -0.154    12.920    <hidden>
+    DSP48_X1Y4           DSP48E1 (Setup_dsp48e1_CLK_A[2])
+                                                     -0.564    12.356    design_1_i/iir_filter_0/U0/mac_muladd_16s_11ns_29s_29_4_1_U67/iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.356    <hidden>
+                         arrival time                         -11.829    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.527    <hidden>
+
+Slack (MET) :             0.549ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/A[5]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.652ns  (logic 3.119ns (36.050%)  route 5.533ns (63.950%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.080ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.747ns = ( 12.747 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.399     4.797    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X37Y36         LUT5 (Prop_lut5_I2_O)        0.124     4.921 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16/O
+                         net (fo=1, routed)           0.796     5.717    design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16_n_0
+    SLICE_X37Y37         LUT6 (Prop_lut6_I0_O)        0.124     5.841 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_12/O
+                         net (fo=1, routed)           0.504     6.346    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_3
+    SLICE_X36Y36         LUT6 (Prop_lut6_I5_O)        0.124     6.470 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.470    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7_n_0
+    SLICE_X36Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.983 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     6.983    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_n_0
+    SLICE_X36Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.100 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.100    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2_n_0
+    SLICE_X36Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.217 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.217    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2_n_0
+    SLICE_X36Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.334 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.334    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4_n_0
+    SLICE_X36Y40         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     7.553 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_3/O[0]
+                         net (fo=15, routed)          0.665     8.218    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1147_ap_return[16]
+    SLICE_X37Y41         LUT2 (Prop_lut2_I0_O)        0.295     8.513 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9/O
+                         net (fo=1, routed)           0.000     8.513    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9_n_0
+    SLICE_X37Y41         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.083 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_2/CO[2]
+                         net (fo=41, routed)          0.976    10.059    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X37Y39         LUT3 (Prop_lut3_I0_O)        0.343    10.402 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_20_reg_4000_reg_i_13/O
+                         net (fo=7, routed)           1.192    11.594    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/A[5]
+    DSP48_X2Y23          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/A[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.568    12.747    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/ap_clk
+    DSP48_X2Y23          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.115    12.862    <hidden>
+                         clock uncertainty           -0.154    12.708    <hidden>
+    DSP48_X2Y23          DSP48E1 (Setup_dsp48e1_CLK_A[5])
+                                                     -0.565    12.143    design_1_i/iir_filter_0/U0/mac_muladd_16s_13ns_32s_33_4_1_U82/iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.143    <hidden>
+                         arrival time                         -11.594    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.549    <hidden>
+
+Slack (MET) :             0.550ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[5]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.652ns  (logic 3.119ns (36.050%)  route 5.533ns (63.950%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.079ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.748ns = ( 12.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.399     4.797    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X37Y36         LUT5 (Prop_lut5_I2_O)        0.124     4.921 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16/O
+                         net (fo=1, routed)           0.796     5.717    design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_16_n_0
+    SLICE_X37Y37         LUT6 (Prop_lut6_I0_O)        0.124     5.841 r  design_1_i/iir_filter_0/U0/y16_19_reg_4063[3]_i_12/O
+                         net (fo=1, routed)           0.504     6.346    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_3
+    SLICE_X36Y36         LUT6 (Prop_lut6_I5_O)        0.124     6.470 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.470    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[3]_i_7_n_0
+    SLICE_X36Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.983 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     6.983    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[3]_i_2_n_0
+    SLICE_X36Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.100 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.100    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[7]_i_2_n_0
+    SLICE_X36Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.217 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.217    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[11]_i_2_n_0
+    SLICE_X36Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.334 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.334    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_4_n_0
+    SLICE_X36Y40         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     7.553 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_3/O[0]
+                         net (fo=15, routed)          0.665     8.218    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1147_ap_return[16]
+    SLICE_X37Y41         LUT2 (Prop_lut2_I0_O)        0.295     8.513 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9/O
+                         net (fo=1, routed)           0.000     8.513    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063[15]_i_9_n_0
+    SLICE_X37Y41         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.083 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_19_reg_4063_reg[15]_i_2/CO[2]
+                         net (fo=41, routed)          0.976    10.059    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X37Y39         LUT3 (Prop_lut3_I0_O)        0.343    10.402 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U94/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_20_reg_4000_reg_i_13/O
+                         net (fo=7, routed)           1.192    11.594    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg_1[5]
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/A[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.569    12.748    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/ap_clk
+    DSP48_X2Y22          DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.115    12.863    <hidden>
+                         clock uncertainty           -0.154    12.709    <hidden>
+    DSP48_X2Y22          DSP48E1 (Setup_dsp48e1_CLK_A[5])
+                                                     -0.565    12.144    design_1_i/iir_filter_0/U0/mac_muladd_16s_14ns_33s_33_4_1_U93/iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.144    <hidden>
+                         arrival time                         -11.594    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.550    <hidden>
+
+Slack (MET) :             0.551ns  (required time - arrival time)
+  Source:                 design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/p_reg_reg/B[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.763ns  (logic 3.478ns (39.688%)  route 5.285ns (60.312%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        0.121ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.833ns = ( 12.833 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.942ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.648     2.942    design_1_i/iir_filter_0/U0/ap_clk
+    SLICE_X40Y25         FDRE                                         r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y25         FDRE (Prop_fdre_C_Q)         0.456     3.398 r  design_1_i/iir_filter_0/U0/ap_CS_fsm_reg[14]_replica_3/Q
+                         net (fo=149, routed)         1.132     4.530    design_1_i/iir_filter_0/U0/ap_CS_fsm_state15_repN_3
+    SLICE_X36Y22         LUT3 (Prop_lut3_I2_O)        0.150     4.680 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_14/O
+                         net (fo=3, routed)           0.620     5.300    design_1_i/iir_filter_0/U0/x[13]
+    SLICE_X35Y22         LUT6 (Prop_lut6_I4_O)        0.328     5.628 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8/O
+                         net (fo=1, routed)           1.137     6.765    design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_8_n_0
+    SLICE_X25Y15         LUT6 (Prop_lut6_I1_O)        0.124     6.889 r  design_1_i/iir_filter_0/U0/y16_11_reg_4015[3]_i_7/O
+                         net (fo=1, routed)           0.000     6.889    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/S[0]
+    SLICE_X25Y15         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     7.421 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.421    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[3]_i_2_n_0
+    SLICE_X25Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.535 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.535    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[7]_i_2_n_0
+    SLICE_X25Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.649 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.649    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[11]_i_2_n_0
+    SLICE_X25Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.763 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     7.763    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_4_n_0
+    SLICE_X25Y19         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     8.097 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_3/O[1]
+                         net (fo=6, routed)           0.669     8.765    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/grp_fp_round_shift_even_fu_1127_ap_return[17]
+    SLICE_X25Y20         LUT2 (Prop_lut2_I1_O)        0.303     9.068 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9/O
+                         net (fo=1, routed)           0.000     9.068    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015[15]_i_9_n_0
+    SLICE_X25Y20         CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.570     9.638 f  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/y16_11_reg_4015_reg[15]_i_2/CO[2]
+                         net (fo=32, routed)          0.834    10.473    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/CO[0]
+    SLICE_X24Y18         LUT3 (Prop_lut3_I0_O)        0.339    10.812 r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/acc_12_reg_3980_reg_i_7/O
+                         net (fo=7, routed)           0.894    11.705    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/B[8]
+    DSP48_X1Y9           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/p_reg_reg/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=16850, routed)       1.654    12.833    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/ap_clk
+    DSP48_X1Y9           DSP48E1                                      r  design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/p_reg_reg/CLK
+                         clock pessimism              0.230    13.063    <hidden>
+                         clock uncertainty           -0.154    12.908    <hidden>
+    DSP48_X1Y9           DSP48E1 (Setup_dsp48e1_CLK_B[8])
+                                                     -0.652    12.256    design_1_i/iir_filter_0/U0/mac_muladd_16s_15s_29s_30_4_1_U86/iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0_U/p_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.256    <hidden>
+                         arrival time                         -11.705    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.551    <hidden>
+
+
+
+

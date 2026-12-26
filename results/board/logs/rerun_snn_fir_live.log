@@ -1,0 +1,13 @@
+
+=== gesture_snn_fir_live (snn/fir/live) ===
+  programming board ...
+  [PASS] boot_info: ping ok, info=gesture_snn_fir_live, variant_id=0x47530005, scratch ok
+  [PASS] direct_golden_50: all 50 frozen vectors match logits/pred/activity/encoder, flags=0 (2.2s)
+  [PASS] direct_boundary_5: 5 boundary vectors match: all_zero, all_max, all_min, alternating_rails, edge_pattern
+  [PASS] direct_repeat_and_guards: 4x back-to-back direct calls identical; guard-before/after/window flags all 0
+  [PASS] command_gating: variant-inappropriate commands rejected with ERR_CMD/ERR_STATE
+  [PASS] filter_output_stall: ring stall 1.5 s -> drops=94, overflow sticky set, filter_err=0, accepted seq gaps=[95], next valid sample and full accepted filtered stream bit-exact
+  [PASS] live_acquire_10s: 11 s: 1138 samples (103.5 Hz), 40 windows, q verified on 35 retained windows, idle 40/40, counts reconciled, last-window software+direct match
+  [PASS] live_filter_warm_cold_parity: live fir warm/cold verified bit-exact over full short capture (258/258 samples)
+
+board verification summary: 11/11 variants PASS

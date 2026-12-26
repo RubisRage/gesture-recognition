@@ -1,0 +1,182 @@
+{
+  "poles": [
+    {
+      "section": 0,
+      "poles_float": [
+        [
+          0.3570498398783156,
+          0.1744043191592603
+        ],
+        [
+          0.3570498398783156,
+          -0.1744043191592603
+        ]
+      ],
+      "poles_q14": [
+        [
+          0.3570556640624999,
+          0.1743823442313961
+        ],
+        [
+          0.3570556640624999,
+          -0.1743823442313961
+        ]
+      ],
+      "max_abs_pole_float": 0.3973681601469045,
+      "max_abs_pole_q14": 0.3973637492509223,
+      "stability_margin_1_minus_rmax_q14": 0.6026362507490777,
+      "pole_shift_abs": 2.273364414363647e-05
+    },
+    {
+      "section": 1,
+      "poles_float": [
+        [
+          0.47394630398121806,
+          0.5588988546663509
+        ],
+        [
+          0.47394630398121806,
+          -0.5588988546663509
+        ]
+      ],
+      "poles_q14": [
+        [
+          0.47393798828125,
+          0.5589007854274511
+        ],
+        [
+          0.47393798828125,
+          -0.5589007854274511
+        ]
+      ],
+      "max_abs_pole_float": 0.7327980818785049,
+      "max_abs_pole_q14": 0.7327941762101415,
+      "stability_margin_1_minus_rmax_q14": 0.26720582378985847,
+      "pole_shift_abs": 8.536902505299966e-06
+    }
+  ],
+  "max_abs_pole_q14": 0.7327941762101415,
+  "impulse_decay": {
+    "peak_counts_for_10000": 3284,
+    "last_sample_abs_gt_1count": 599,
+    "last_sample_abs_gt_10counts": 19,
+    "tail_after_100_max_abs": 1
+  },
+  "zero_input_limit_cycle": {
+    "input": "20 samples of 20000 counts then zeros (4000 samples total)",
+    "tail_max_abs_counts": 1,
+    "tail_rms_counts": 0.8167006795638168,
+    "tail_mean_counts": 0.001,
+    "tail_is_bounded": true,
+    "tail_example_ch0_30": [
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1
+    ]
+  },
+  "full_scale_stress": {
+    "alternating_rail": {
+      "n_saturated_per_section": [
+        4,
+        8
+      ],
+      "max_abs_acc": [
+        537385725,
+        599656399
+      ],
+      "max_abs_s1": [
+        477846269,
+        521067402
+      ],
+      "max_abs_s2": [
+        50171066,
+        209703867
+      ],
+      "out_min": -32768,
+      "out_max": 32767,
+      "bounded_int16": true
+    },
+    "positive_rail": {
+      "n_saturated_per_section": [
+        12,
+        24
+      ],
+      "max_abs_acc": [
+        537369341,
+        599646747
+      ],
+      "max_abs_s1": [
+        477831702,
+        521060163
+      ],
+      "max_abs_s2": [
+        50169248,
+        209697482
+      ],
+      "out_min": 535,
+      "out_max": 32767,
+      "bounded_int16": true
+    },
+    "negative_rail": {
+      "n_saturated_per_section": [
+        12,
+        24
+      ],
+      "max_abs_acc": [
+        537385725,
+        599656399
+      ],
+      "max_abs_s1": [
+        477846269,
+        521067402
+      ],
+      "max_abs_s2": [
+        50171066,
+        209703867
+      ],
+      "out_min": -32768,
+      "out_max": -535,
+      "bounded_int16": true
+    },
+    "recovery_after_positive_rail": {
+      "samples_after_release_until_bounded_1count": 180,
+      "tail_max_abs_after_500_zeros": 1
+    }
+  },
+  "bounds": {
+    "state_worst_case_abs_sec0": 646873088,
+    "state_worst_case_abs_sec1": 1034387456,
+    "accumulator_worst_case_abs_sec0": 706412544,
+    "accumulator_worst_case_abs_sec1": 1113456640,
+    "signed_32bit_max": 2147483647,
+    "state_width_bound_ok": true,
+    "accumulator_width_bound_ok": true
+  }
+}

@@ -1,0 +1,21 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 20:45:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /dev/stdin
+# load_features ipintegrator
+# puts "BODY_BEGIN"
+BODY_BEGIN
+"assign_bd_address" isn't a procedure
+    while executing
+"info body assign_bd_address"
+    invoked from within
+"puts [info body assign_bd_address]"
+    (file "/dev/stdin" line 3)
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 20:45:31 2026...

@@ -1,0 +1,696 @@
+{
+  "schema": "phase4-host-reference-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T01:52:02+00:00",
+  "test_split": {
+    "users": [
+      "igor"
+    ],
+    "n_windows": 2745,
+    "n_recordings": 472,
+    "class_support": {
+      "circle": 557,
+      "idle": 626,
+      "square": 749,
+      "stroke": 217,
+      "triangle": 596
+    }
+  },
+  "configs": {
+    "cnn_raw": {
+      "model": "cnn",
+      "condition": "raw",
+      "input_f": 8,
+      "reference": "ml/results/models/final/test_cnn_raw.json",
+      "metrics": {
+        "accuracy": 0.6174863387978142,
+        "macro_f1": 0.6093023972511451,
+        "per_class": {
+          "circle": {
+            "precision": 0.6353790613718412,
+            "recall": 0.6319569120287253,
+            "f1": 0.6336633663366337,
+            "support": 557
+          },
+          "idle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.7708333333333334,
+            "recall": 0.2963951935914553,
+            "f1": 0.42815814850530376,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.4243243243243243,
+            "recall": 0.7235023041474654,
+            "f1": 0.534923339011925,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.37265711135611906,
+            "recall": 0.5671140939597316,
+            "f1": 0.44976713240186295,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            352,
+            0,
+            3,
+            11,
+            191
+          ],
+          [
+            0,
+            626,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            222,
+            106,
+            361
+          ],
+          [
+            15,
+            0,
+            28,
+            157,
+            17
+          ],
+          [
+            127,
+            0,
+            35,
+            96,
+            338
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.6171220400728598,
+      "macro_f1_float": 0.6087753806250643,
+      "float_fixed_agreement": 0.9959927140255009,
+      "q_route": {
+        "n_windows_with_diff": 1,
+        "n_values_diff": 1,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 1,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": null,
+      "input_file": "results/phase4/inputs/cnn_raw_test_q.npz",
+      "input_content_sha256": "facaa97dc68d1ee654bd4472cd62c0da6d1f5a095c654cea5e9ce33213a9c640"
+    },
+    "snn_raw": {
+      "model": "snn",
+      "condition": "raw",
+      "input_f": 7,
+      "reference": "ml/results/models/final/test_snn_raw.json",
+      "metrics": {
+        "accuracy": 0.5577413479052823,
+        "macro_f1": 0.5182033748494957,
+        "per_class": {
+          "circle": {
+            "precision": 0.494488188976378,
+            "recall": 0.5637342908438061,
+            "f1": 0.5268456375838926,
+            "support": 557
+          },
+          "idle": {
+            "precision": 0.9983922829581994,
+            "recall": 0.9920127795527156,
+            "f1": 0.9951923076923077,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.549618320610687,
+            "recall": 0.48064085447263016,
+            "f1": 0.5128205128205128,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.18357487922705315,
+            "recall": 0.35023041474654376,
+            "f1": 0.24088748019017434,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.3818615751789976,
+            "recall": 0.2684563758389262,
+            "f1": 0.31527093596059114,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            314,
+            0,
+            55,
+            112,
+            76
+          ],
+          [
+            0,
+            621,
+            0,
+            5,
+            0
+          ],
+          [
+            145,
+            1,
+            360,
+            91,
+            152
+          ],
+          [
+            52,
+            0,
+            58,
+            76,
+            31
+          ],
+          [
+            124,
+            0,
+            182,
+            130,
+            160
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.5646630236794171,
+      "macro_f1_float": 0.5226070641777592,
+      "float_fixed_agreement": 0.9205828779599271,
+      "q_route": {
+        "n_windows_with_diff": 0,
+        "n_values_diff": 0,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 0,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": {
+        "n_keys_compared": 21,
+        "max_abs_diff": 0.0,
+        "matches_frozen": true,
+        "synaptic_events_per_window": 36853.69581056466,
+        "input_spike_rate": 0.28835094110503945,
+        "hidden1_firing_rate": 0.11736350182149362,
+        "hidden2_firing_rate": 0.10906090619307833
+      },
+      "input_file": "results/phase4/inputs/snn_raw_test_q.npz",
+      "input_content_sha256": "473ec4d9248302343c3a9ad0f067034533a995258ef02dcf982ed8945609f8d8"
+    },
+    "cnn_fir": {
+      "model": "cnn",
+      "condition": "fir",
+      "input_f": 8,
+      "reference": "ml/results/models/final/test_cnn_fir.json",
+      "metrics": {
+        "accuracy": 0.6098360655737705,
+        "macro_f1": 0.5907691818794331,
+        "per_class": {
+          "circle": {
+            "precision": 0.5825082508250825,
+            "recall": 0.6337522441651705,
+            "f1": 0.6070507308684436,
+            "support": 557
+          },
+          "idle": {
+            "precision": 0.9984051036682615,
+            "recall": 1.0,
+            "f1": 0.9992019154030327,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.64,
+            "recall": 0.4272363150867824,
+            "f1": 0.5124099279423538,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6451612903225806,
+            "f1": 0.43956043956043955,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.3969594594594595,
+            "recall": 0.39429530201342283,
+            "f1": 0.3956228956228956,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            353,
+            0,
+            8,
+            41,
+            155
+          ],
+          [
+            0,
+            626,
+            0,
+            0,
+            0
+          ],
+          [
+            131,
+            0,
+            320,
+            115,
+            183
+          ],
+          [
+            13,
+            1,
+            44,
+            140,
+            19
+          ],
+          [
+            109,
+            0,
+            128,
+            124,
+            235
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.6120218579234973,
+      "macro_f1_float": 0.5928464007659997,
+      "float_fixed_agreement": 0.9934426229508196,
+      "q_route": {
+        "n_windows_with_diff": 4,
+        "n_values_diff": 4,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 1,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": null,
+      "input_file": "results/phase4/inputs/cnn_fir_test_q.npz",
+      "input_content_sha256": "a3580d4b59d785ff14bd671f7764129d78312a4787c94d293e45189358dae09c"
+    },
+    "snn_fir": {
+      "model": "snn",
+      "condition": "fir",
+      "input_f": 7,
+      "reference": "ml/results/models/final/test_snn_fir.json",
+      "metrics": {
+        "accuracy": 0.5628415300546448,
+        "macro_f1": 0.5204331538504288,
+        "per_class": {
+          "circle": {
+            "precision": 0.5034364261168385,
+            "recall": 0.526032315978456,
+            "f1": 0.514486391571554,
+            "support": 557
+          },
+          "idle": {
+            "precision": 0.9873817034700315,
+            "recall": 1.0,
+            "f1": 0.9936507936507937,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.5416666666666666,
+            "recall": 0.520694259012016,
+            "f1": 0.5309734513274337,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.19834710743801653,
+            "recall": 0.3317972350230415,
+            "f1": 0.2482758620689655,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.36771300448430494,
+            "recall": 0.2751677852348993,
+            "f1": 0.31477927063339733,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            293,
+            1,
+            39,
+            113,
+            111
+          ],
+          [
+            0,
+            626,
+            0,
+            0,
+            0
+          ],
+          [
+            153,
+            1,
+            390,
+            66,
+            139
+          ],
+          [
+            25,
+            3,
+            85,
+            72,
+            32
+          ],
+          [
+            111,
+            3,
+            206,
+            112,
+            164
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.5515482695810565,
+      "macro_f1_float": 0.5161187716777755,
+      "float_fixed_agreement": 0.8903460837887067,
+      "q_route": {
+        "n_windows_with_diff": 3,
+        "n_values_diff": 3,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 1,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": {
+        "n_keys_compared": 21,
+        "max_abs_diff": 0.0,
+        "matches_frozen": true,
+        "synaptic_events_per_window": 33796.202550091075,
+        "input_spike_rate": 0.2779945355191257,
+        "hidden1_firing_rate": 0.10335120673952641,
+        "hidden2_firing_rate": 0.12218032786885245
+      },
+      "input_file": "results/phase4/inputs/snn_fir_test_q.npz",
+      "input_content_sha256": "22bb420aa3aba4594012a6051884fc62fede928766925a90933f30fbb3079078"
+    },
+    "cnn_iir": {
+      "model": "cnn",
+      "condition": "iir",
+      "input_f": 8,
+      "reference": "ml/results/models/final/test_cnn_iir.json",
+      "metrics": {
+        "accuracy": 0.6174863387978142,
+        "macro_f1": 0.5978917961139419,
+        "per_class": {
+          "circle": {
+            "precision": 0.5694267515923567,
+            "recall": 0.8025134649910234,
+            "f1": 0.6661698956780924,
+            "support": 557
+          },
+          "idle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.7275985663082437,
+            "recall": 0.27102803738317754,
+            "f1": 0.3949416342412451,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.38114754098360654,
+            "recall": 0.8571428571428571,
+            "f1": 0.5276595744680851,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.4109347442680776,
+            "recall": 0.39093959731543626,
+            "f1": 0.4006878761822872,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            447,
+            0,
+            0,
+            32,
+            78
+          ],
+          [
+            0,
+            626,
+            0,
+            0,
+            0
+          ],
+          [
+            144,
+            0,
+            203,
+            146,
+            256
+          ],
+          [
+            27,
+            0,
+            4,
+            186,
+            0
+          ],
+          [
+            167,
+            0,
+            72,
+            124,
+            233
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.6189435336976321,
+      "macro_f1_float": 0.5987731815551081,
+      "float_fixed_agreement": 0.9941712204007286,
+      "q_route": {
+        "n_windows_with_diff": 10,
+        "n_values_diff": 10,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 1,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": null,
+      "input_file": "results/phase4/inputs/cnn_iir_test_q.npz",
+      "input_content_sha256": "689fbfc7dd60fe7e18d13e48ec10e0a77d768befbbe1a0801552e7333df4af0d"
+    },
+    "snn_iir": {
+      "model": "snn",
+      "condition": "iir",
+      "input_f": 7,
+      "reference": "ml/results/models/final/test_snn_iir.json",
+      "metrics": {
+        "accuracy": 0.5723132969034609,
+        "macro_f1": 0.5293811597613851,
+        "per_class": {
+          "circle": {
+            "precision": 0.5557768924302788,
+            "recall": 0.5008976660682226,
+            "f1": 0.5269121813031161,
+            "support": 557
+          },
+          "idle": {
+            "precision": 0.9968152866242038,
+            "recall": 1.0,
+            "f1": 0.9984051036682615,
+            "support": 626
+          },
+          "square": {
+            "precision": 0.5453216374269005,
+            "recall": 0.4979973297730307,
+            "f1": 0.520586182833217,
+            "support": 749
+          },
+          "stroke": {
+            "precision": 0.1462140992167102,
+            "recall": 0.25806451612903225,
+            "f1": 0.18666666666666668,
+            "support": 217
+          },
+          "triangle": {
+            "precision": 0.4324817518248175,
+            "recall": 0.3976510067114094,
+            "f1": 0.4143356643356643,
+            "support": 596
+          }
+        },
+        "confusion_matrix": [
+          [
+            279,
+            0,
+            47,
+            139,
+            92
+          ],
+          [
+            0,
+            626,
+            0,
+            0,
+            0
+          ],
+          [
+            109,
+            0,
+            373,
+            92,
+            175
+          ],
+          [
+            28,
+            2,
+            87,
+            56,
+            44
+          ],
+          [
+            86,
+            0,
+            177,
+            96,
+            237
+          ]
+        ],
+        "n": 2745
+      },
+      "frozen_metrics_match": true,
+      "max_abs_metric_diff": 0.0,
+      "metric_diff_note": "",
+      "accuracy_float": 0.5814207650273224,
+      "macro_f1_float": 0.5298336077213677,
+      "float_fixed_agreement": 0.8950819672131147,
+      "q_route": {
+        "n_windows_with_diff": 0,
+        "n_values_diff": 0,
+        "n_values_total": 2470500,
+        "max_abs_lsb_diff": 0,
+        "note": "dataset route: window_dataset.build_dataset -> cnn.quantize_input (float32 X); physical route: int16 filtered counts -> gesture_reference.preprocess_window. Frozen accuracy uses the dataset route; stream/replay parity uses the physical route."
+      },
+      "software_eval_spot": {
+        "n": 20,
+        "all_match": true
+      },
+      "activity": {
+        "n_keys_compared": 21,
+        "max_abs_diff": 0.0,
+        "matches_frozen": true,
+        "synaptic_events_per_window": 38728.72422586521,
+        "input_spike_rate": 0.2856709168184578,
+        "hidden1_firing_rate": 0.12597871129326046,
+        "hidden2_firing_rate": 0.1224075591985428
+      },
+      "input_file": "results/phase4/inputs/snn_iir_test_q.npz",
+      "input_content_sha256": "19d0bbf262bf702beafde5692f79bd7643c08862ae9dc72e1e6655bd36b28533"
+    }
+  },
+  "inputs": {
+    "results/phase4/inputs/cnn_raw_test_q.npz": {
+      "model": "cnn",
+      "condition": "raw",
+      "input_f": 8,
+      "n_windows": 2745,
+      "content_sha256": "facaa97dc68d1ee654bd4472cd62c0da6d1f5a095c654cea5e9ce33213a9c640",
+      "file_sha256": "c3689ff2deb5d2fe90b045a19bdb5c7057a4a6e9121b9a44b7ce8053b00229e0"
+    },
+    "results/phase4/inputs/snn_raw_test_q.npz": {
+      "model": "snn",
+      "condition": "raw",
+      "input_f": 7,
+      "n_windows": 2745,
+      "content_sha256": "473ec4d9248302343c3a9ad0f067034533a995258ef02dcf982ed8945609f8d8",
+      "file_sha256": "da4d9b45fe9a7228d681b322a635063b9dfd72a691b52d3c00cbf0bf7c8c1eea"
+    },
+    "results/phase4/inputs/cnn_fir_test_q.npz": {
+      "model": "cnn",
+      "condition": "fir",
+      "input_f": 8,
+      "n_windows": 2745,
+      "content_sha256": "a3580d4b59d785ff14bd671f7764129d78312a4787c94d293e45189358dae09c",
+      "file_sha256": "786b506d803b656df92424d343474fa8ca4cd281bc6f9735a602d9dc81563fe6"
+    },
+    "results/phase4/inputs/snn_fir_test_q.npz": {
+      "model": "snn",
+      "condition": "fir",
+      "input_f": 7,
+      "n_windows": 2745,
+      "content_sha256": "22bb420aa3aba4594012a6051884fc62fede928766925a90933f30fbb3079078",
+      "file_sha256": "938e47631ef57222bbd31d51a52c62a018fb44df5fdda30c80bf39675794e472"
+    },
+    "results/phase4/inputs/cnn_iir_test_q.npz": {
+      "model": "cnn",
+      "condition": "iir",
+      "input_f": 8,
+      "n_windows": 2745,
+      "content_sha256": "689fbfc7dd60fe7e18d13e48ec10e0a77d768befbbe1a0801552e7333df4af0d",
+      "file_sha256": "0cda48c5a2ee0601c74bc07f48fdaf2e91dba85e9c2cb5885c6754c261cd62f8"
+    },
+    "results/phase4/inputs/snn_iir_test_q.npz": {
+      "model": "snn",
+      "condition": "iir",
+      "input_f": 7,
+      "n_windows": 2745,
+      "content_sha256": "19d0bbf262bf702beafde5692f79bd7643c08862ae9dc72e1e6655bd36b28533",
+      "file_sha256": "9d835b00df5841bf4201b2e8888e0129ad350b9b57cddc8c79ecebc0f8454092"
+    }
+  },
+  "prepared_inputs_match_previous_run": true
+}

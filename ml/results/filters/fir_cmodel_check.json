@@ -1,0 +1,170 @@
+{
+  "status": "ok",
+  "cmodel_zip": "/home/rubisrage/xilinx-sdu/2026.1/Vivado/data/ip/xilinx/fir_compiler_v7_2/cmodel/fir_compiler_v7_2_bitacc_cmodel_lin64.zip",
+  "config": {
+    "quantization": "QUANTIZED_ONLY (Quantize_Only)",
+    "coeff_width": 16,
+    "coeff_fract_width": 15,
+    "data_width": 16,
+    "data_fract_width": 0,
+    "num_channels": 6,
+    "chan_seq": "BASIC",
+    "num_paths": 1,
+    "output_rounding_mode": "CONVERGENT_EVEN (Convergent_Rounding_to_Even)",
+    "output_width": 17,
+    "ip_full_precision_width": 32,
+    "ip_shift_bits": 15,
+    "accum_width_from_model": "accum_width = 32 (see ip_msgs)",
+    "python_model": "ml/filters.py::fir_fixed (Q1.15 taps from ml/coeffs/fir.json; y = clamp(round_half_even(acc >> 15), -32768, 32767)); C-model tests above compare the zero-state core (init='zero'); warm_start_preload verifies the PL preload scheme against fir_fixed(init='warm')",
+    "pl_postprocessing": "filter_writer saturates the 17-bit IP output to int16"
+  },
+  "tests": {
+    "real_recording": {
+      "output_width": 17,
+      "n_samples": 256,
+      "bit_exact": true,
+      "n_mismatch": 0,
+      "max_abs_acc": 658498841,
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 256"
+      ],
+      "ip_rounding_exact_vs_acc": true,
+      "ipy17_range": [
+        -16433,
+        20096
+      ],
+      "ip_outside_int16_samples": 0,
+      "py_saturated_samples": 0
+    },
+    "random_int16": {
+      "output_width": 17,
+      "n_samples": 300,
+      "bit_exact": true,
+      "n_mismatch": 0,
+      "max_abs_acc": 1034124626,
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 300"
+      ],
+      "ip_rounding_exact_vs_acc": true,
+      "ipy17_range": [
+        -28917,
+        31559
+      ],
+      "ip_outside_int16_samples": 0,
+      "py_saturated_samples": 0
+    },
+    "worst_case_overflow": {
+      "output_width": 17,
+      "n_samples": 400,
+      "bit_exact": true,
+      "n_mismatch": 0,
+      "max_abs_acc": 1886068520,
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 400"
+      ],
+      "ip_rounding_exact_vs_acc": true,
+      "ipy17_range": [
+        -31102,
+        57558
+      ],
+      "ip_outside_int16_samples": 126,
+      "py_saturated_samples": 126,
+      "ip17_clamped_equals_py": true,
+      "example_overflow": [
+        {
+          "acc": 1303176357,
+          "ip17": 39770,
+          "py_sat": 32767
+        },
+        {
+          "acc": 1303176357,
+          "ip17": 39770,
+          "py_sat": 32767
+        },
+        {
+          "acc": 1303176357,
+          "ip17": 39770,
+          "py_sat": 32767
+        },
+        {
+          "acc": 1303176357,
+          "ip17": 39770,
+          "py_sat": 32767
+        },
+        {
+          "acc": 1303176357,
+          "ip17": 39770,
+          "py_sat": 32767
+        }
+      ]
+    },
+    "impulse_response": {
+      "output_width": 17,
+      "n_samples": 80,
+      "bit_exact": true,
+      "n_mismatch": 0,
+      "max_abs_acc": 360830204,
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 80"
+      ],
+      "ip_rounding_exact_vs_acc": true,
+      "ipy17_range": [
+        -2220,
+        11012
+      ],
+      "ip_outside_int16_samples": 0,
+      "py_saturated_samples": 0
+    },
+    "warm_start_preload": {
+      "output_width": 17,
+      "n_samples": 128,
+      "bit_exact": true,
+      "n_mismatch": 0,
+      "note": "PL warm start: 54 copies of x[0] sent to the IP (zero state), first 54 outputs discarded; matches fir_fixed(init='warm') = delay line preloaded with x[0]",
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 182"
+      ]
+    },
+    "full_precision_vs_accumulator": {
+      "output_width": "full precision (XIP_FIR_FULL_PRECISION)",
+      "bit_exact_units_2_m15": true,
+      "n_mismatch": 0,
+      "max_abs_acc": 498859054,
+      "max_abs_err_lsb": 0.0,
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 128"
+      ]
+    },
+    "output_width_16_scaling_diagnostic": {
+      "output_width": 16,
+      "equals_round_half_even_acc_shr_16": true,
+      "equals_fir_fixed": false,
+      "note": "Output_Width=16 shifts the 32-bit accumulator by 16 bits, i.e. it returns round(y/2) (scale halved). Not used; the design uses 17.",
+      "ip_msgs": [
+        "accum_width = 32"
+      ],
+      "out_dims": [
+        "out_dims 1 6 128"
+      ]
+    }
+  },
+  "all_bit_exact": true
+}

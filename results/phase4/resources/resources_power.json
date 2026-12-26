@@ -1,0 +1,903 @@
+{
+  "schema": "phase4-resources-v1",
+  "protocol_id": "phase4-v1",
+  "created_utc": "2026-12-26T00:39:06+00:00",
+  "devices": {
+    "part": "xc7z020clg400-1",
+    "tool": "Xilinx Vivado 2026.1",
+    "vivado_stage": "full"
+  },
+  "labels": {
+    "power": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+    "energy": "energy not measured (no measurement hardware; tool-based power estimates only)",
+    "utilization": "routed Vivado utilization (results/vivado/phase3_vivado_summary.json)",
+    "timing": "routed Vivado timing summary (WNS/WHS in ns)",
+    "deltas": "filtered minus raw of the same model/source, not filter alone"
+  },
+  "energy_measured": false,
+  "sources": {
+    "vivado_summary": "results/vivado/phase3_vivado_summary.json",
+    "fir_qualification": "results/fir_compiler/fir_qualification.json",
+    "hls_summary": "results/hls/summary.csv",
+    "vitis_summary": "results/vitis/phase3_vitis_summary.json",
+    "power_reports": [
+      "results/vivado/gesture_cnn_raw_live/gesture_cnn_raw_live_power.rpt",
+      "results/vivado/gesture_cnn_raw_replay/gesture_cnn_raw_replay_power.rpt",
+      "results/vivado/gesture_cnn_fir_live/gesture_cnn_fir_live_power.rpt",
+      "results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay_power.rpt",
+      "results/vivado/gesture_cnn_iir_live/gesture_cnn_iir_live_power.rpt",
+      "results/vivado/gesture_cnn_iir_replay/gesture_cnn_iir_replay_power.rpt",
+      "results/vivado/gesture_snn_raw_live/gesture_snn_raw_live_power.rpt",
+      "results/vivado/gesture_snn_raw_replay/gesture_snn_raw_replay_power.rpt",
+      "results/vivado/gesture_snn_fir_live/gesture_snn_fir_live_power.rpt",
+      "results/vivado/gesture_snn_fir_replay/gesture_snn_fir_replay_power.rpt",
+      "results/vivado/gesture_snn_iir_live/gesture_snn_iir_live_power.rpt",
+      "results/vivado/gesture_snn_iir_replay/gesture_snn_iir_replay_power.rpt"
+    ]
+  },
+  "variants": [
+    {
+      "project": "gesture_cnn_raw_live",
+      "model": "cnn",
+      "filter": "raw",
+      "source": "live",
+      "variant_id": "0x47530000",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.012,
+        "whs_ns": 0.026,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 11081,
+        "ff": 11726,
+        "bram": 40.5,
+        "dsp": 79,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.794,
+        "dynamic_w": 1.642,
+        "device_static_w": 0.152,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 64.3,
+        "junction_temp_c": 45.7,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_raw_live/gesture_cnn_raw_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 241260,
+        "sha256": "ca189e4698c62aa93016ac125d8b69f0a136a2992aa1e0e476795463ad9dcaa7",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "97a6fa28d343662d1ad751c4a23526eb0a22b37a188a3c0edc6da8577636f488"
+      }
+    },
+    {
+      "project": "gesture_cnn_raw_replay",
+      "model": "cnn",
+      "filter": "raw",
+      "source": "replay",
+      "variant_id": "0x47530010",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 0.722,
+        "whs_ns": 0.013,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10543,
+        "ff": 11141,
+        "bram": 38.5,
+        "dsp": 79,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.697,
+        "dynamic_w": 1.551,
+        "device_static_w": 0.146,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 65.4,
+        "junction_temp_c": 44.6,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_raw_replay/gesture_cnn_raw_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241492,
+        "sha256": "874e3ae8ff4d178d59b2eeb5d4b6ba64be0d089ee519ecdfc6fb01e77de37331",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "5e4f3ad84564dc3ee9b990a4d3a94879e247923358946e45645e5d0247c2d2bd"
+      }
+    },
+    {
+      "project": "gesture_cnn_fir_live",
+      "model": "cnn",
+      "filter": "fir",
+      "source": "live",
+      "variant_id": "0x47530004",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.189,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12459,
+        "ff": 13556,
+        "bram": 45,
+        "dsp": 80,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.817,
+        "dynamic_w": 1.664,
+        "device_static_w": 0.153,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 64.0,
+        "junction_temp_c": 46.0,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_fir_live/gesture_cnn_fir_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 242056,
+        "sha256": "b87a95d5c3592b1a4517b43f93f1e31342262b4f682804f6919667f341361561",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "ee1e226f87660e7ba1052a89ab7eb7bc80be8df60b24042c81030cd3732d7c96"
+      }
+    },
+    {
+      "project": "gesture_cnn_fir_replay",
+      "model": "cnn",
+      "filter": "fir",
+      "source": "replay",
+      "variant_id": "0x47530014",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.59,
+        "whs_ns": 0.02,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10916,
+        "ff": 11855,
+        "bram": 39,
+        "dsp": 80,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.704,
+        "dynamic_w": 1.558,
+        "device_static_w": 0.146,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 65.3,
+        "junction_temp_c": 44.7,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_fir_replay/gesture_cnn_fir_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241572,
+        "sha256": "9773568a2c23f7b088cccf72939f89d72698d8340e007a3719ed5c404951ff2b",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "807f093aa4808e2df1eb605745461867781668e658d1e54cd1992a5dfc7fc9e6"
+      }
+    },
+    {
+      "project": "gesture_cnn_iir_live",
+      "model": "cnn",
+      "filter": "iir",
+      "source": "live",
+      "variant_id": "0x47530008",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 0.376,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 14409,
+        "ff": 16995,
+        "bram": 44.5,
+        "dsp": 163,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.891,
+        "dynamic_w": 1.736,
+        "device_static_w": 0.155,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 63.2,
+        "junction_temp_c": 46.8,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_iir_live/gesture_cnn_iir_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 242088,
+        "sha256": "51b26722ac2dff8fa3c4467b5a75735361fa4e0f2d4b1d1c4226f0f71abb7f78",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "3acd67a8500c8c00eeda73f6d4c897dda215301f5ff552cd660c3221e3fc329f"
+      }
+    },
+    {
+      "project": "gesture_cnn_iir_replay",
+      "model": "cnn",
+      "filter": "iir",
+      "source": "replay",
+      "variant_id": "0x47530018",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 0.517,
+        "whs_ns": 0.023,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12880,
+        "ff": 15261,
+        "bram": 38.5,
+        "dsp": 163,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.816,
+        "dynamic_w": 1.667,
+        "device_static_w": 0.149,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 64.1,
+        "junction_temp_c": 45.9,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_cnn_iir_replay/gesture_cnn_iir_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241600,
+        "sha256": "f7b7851cb9c738ef64c8bc8c924d44fb00a09d22e2bc4c67ef003a4cb61e78ea",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "3021794ac4dd0af59be862d5cdf5613bab4cd1aaf1ae0b4a0e7ea5edf46989ac"
+      }
+    },
+    {
+      "project": "gesture_snn_raw_live",
+      "model": "snn",
+      "filter": "raw",
+      "source": "live",
+      "variant_id": "0x47530001",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.494,
+        "whs_ns": 0.009,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8812,
+        "ff": 10170,
+        "bram": 20,
+        "dsp": 1,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.605,
+        "dynamic_w": 1.46,
+        "device_static_w": 0.145,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 66.5,
+        "junction_temp_c": 43.5,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_raw_live/gesture_snn_raw_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 241372,
+        "sha256": "e12a187cc668320d9b71fed40860e653b8dd6e8e5a915088c8cdc45bd7fd49b4",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "774a83097de227e3b698371723a9b6a2f3f1cb788b62ea0cf29c801f9e536a14"
+      }
+    },
+    {
+      "project": "gesture_snn_raw_replay",
+      "model": "snn",
+      "filter": "raw",
+      "source": "replay",
+      "variant_id": "0x47530011",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.706,
+        "whs_ns": 0.028,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8260,
+        "ff": 9585,
+        "bram": 18,
+        "dsp": 1,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.508,
+        "dynamic_w": 1.37,
+        "device_static_w": 0.139,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 67.6,
+        "junction_temp_c": 42.4,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_raw_replay/gesture_snn_raw_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241612,
+        "sha256": "1952f4bbc6536cdd44c41c26c18ee01d7caaac83aa90e971643a10f345cc933f",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "17992f729ff6acd79eeb280d96ef81ea129df76dcc3510a5515b385a0da92143"
+      }
+    },
+    {
+      "project": "gesture_snn_fir_live",
+      "model": "snn",
+      "filter": "fir",
+      "source": "live",
+      "variant_id": "0x47530005",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.214,
+        "whs_ns": 0.022,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10177,
+        "ff": 12000,
+        "bram": 24.5,
+        "dsp": 2,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.63,
+        "dynamic_w": 1.485,
+        "device_static_w": 0.146,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 66.2,
+        "junction_temp_c": 43.8,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_fir_live/gesture_snn_fir_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 242176,
+        "sha256": "d4657d64b885806630769183da2f50178b746de1cbef7d2c98bf04a6cae38f6f",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "3b2a9b0eb5c66776e274d0c6a482dca71039e76af3fb901d489d4298e66b28d0"
+      }
+    },
+    {
+      "project": "gesture_snn_fir_replay",
+      "model": "snn",
+      "filter": "fir",
+      "source": "replay",
+      "variant_id": "0x47530015",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 1.278,
+        "whs_ns": 0.016,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 8634,
+        "ff": 10299,
+        "bram": 18.5,
+        "dsp": 2,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.517,
+        "dynamic_w": 1.378,
+        "device_static_w": 0.139,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 67.5,
+        "junction_temp_c": 42.5,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_fir_replay/gesture_snn_fir_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241692,
+        "sha256": "d2f67e5ddbbf38dab3ca3756cdf9f34d61f50355544ccaa8e2cc8ce68a6ff563",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "47cd58c57ab1de070cbf09ac5c224c91ba1d68ef431b5537e1290536b4f11e94"
+      }
+    },
+    {
+      "project": "gesture_snn_iir_live",
+      "model": "snn",
+      "filter": "iir",
+      "source": "live",
+      "variant_id": "0x47530009",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 0.47,
+        "whs_ns": 0.015,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 12227,
+        "ff": 15478,
+        "bram": 24,
+        "dsp": 85,
+        "io": 7,
+        "bufg": 3
+      },
+      "power": {
+        "total_on_chip_w": 1.732,
+        "dynamic_w": 1.584,
+        "device_static_w": 0.148,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 65.0,
+        "junction_temp_c": 45.0,
+        "confidence_level": "Low",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_iir_live/gesture_snn_iir_live_power.rpt"
+      },
+      "elf": {
+        "bytes": 242208,
+        "sha256": "ba0384823133bbdae41f1fdf82983117d6f3ece30533e94fbd99215c35d0e694",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "a7e2f10d7051dbed22b83e07edd24282ce7571331429dca0f8ae7a9c35f6e854"
+      }
+    },
+    {
+      "project": "gesture_snn_iir_replay",
+      "model": "snn",
+      "filter": "iir",
+      "source": "replay",
+      "variant_id": "0x47530019",
+      "vivado_pass": true,
+      "timing": {
+        "wns_ns": 0.592,
+        "whs_ns": 0.009,
+        "timing_met": true
+      },
+      "utilization": {
+        "lut": 10711,
+        "ff": 14278,
+        "bram": 18,
+        "dsp": 85,
+        "io": 0,
+        "bufg": 1
+      },
+      "power": {
+        "total_on_chip_w": 1.629,
+        "dynamic_w": 1.487,
+        "device_static_w": 0.142,
+        "effective_tja_c_per_w": 11.5,
+        "max_ambient_c": 66.2,
+        "junction_temp_c": 43.8,
+        "confidence_level": "Medium",
+        "estimate": true,
+        "label": "Vivado routed vectorless power estimate (default switching activity, no simulation activity file; per-report Confidence Level reported); not a board measurement",
+        "energy_measured": false,
+        "source_report": "results/vivado/gesture_snn_iir_replay/gesture_snn_iir_replay_power.rpt"
+      },
+      "elf": {
+        "bytes": 241720,
+        "sha256": "a6e19f952a90b6e8fef722235eff2589f23630e47e9be25cc607328f29b0e311",
+        "pass": true
+      },
+      "bitstream": {
+        "bytes": 4045771,
+        "sha256": "c2be18931c27ca3e595fc95e2f1fb34ea8d2bb4bdb8228003c01cc05c514e403"
+      }
+    }
+  ],
+  "filtered_minus_raw": [
+    {
+      "model": "cnn",
+      "source": "live",
+      "filter": "fir",
+      "raw_project": "gesture_cnn_raw_live",
+      "filtered_project": "gesture_cnn_fir_live",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 1378,
+        "ff": 1830,
+        "bram": 4.5,
+        "dsp": 1
+      },
+      "wns_ns": 0.17700000000000005,
+      "whs_ns": -0.009999999999999998,
+      "total_on_chip_w": 0.023,
+      "dynamic_w": 0.022
+    },
+    {
+      "model": "cnn",
+      "source": "live",
+      "filter": "iir",
+      "raw_project": "gesture_cnn_raw_live",
+      "filtered_project": "gesture_cnn_iir_live",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 3328,
+        "ff": 5269,
+        "bram": 4.0,
+        "dsp": 84
+      },
+      "wns_ns": -0.636,
+      "whs_ns": -0.009999999999999998,
+      "total_on_chip_w": 0.097,
+      "dynamic_w": 0.094
+    },
+    {
+      "model": "cnn",
+      "source": "replay",
+      "filter": "fir",
+      "raw_project": "gesture_cnn_raw_replay",
+      "filtered_project": "gesture_cnn_fir_replay",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 373,
+        "ff": 714,
+        "bram": 0.5,
+        "dsp": 1
+      },
+      "wns_ns": 0.8680000000000001,
+      "whs_ns": 0.007000000000000001,
+      "total_on_chip_w": 0.007,
+      "dynamic_w": 0.007
+    },
+    {
+      "model": "cnn",
+      "source": "replay",
+      "filter": "iir",
+      "raw_project": "gesture_cnn_raw_replay",
+      "filtered_project": "gesture_cnn_iir_replay",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 2337,
+        "ff": 4120,
+        "bram": 0.0,
+        "dsp": 84
+      },
+      "wns_ns": -0.20499999999999996,
+      "whs_ns": 0.01,
+      "total_on_chip_w": 0.119,
+      "dynamic_w": 0.116
+    },
+    {
+      "model": "snn",
+      "source": "live",
+      "filter": "fir",
+      "raw_project": "gesture_snn_raw_live",
+      "filtered_project": "gesture_snn_fir_live",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 1365,
+        "ff": 1830,
+        "bram": 4.5,
+        "dsp": 1
+      },
+      "wns_ns": -0.28,
+      "whs_ns": 0.013,
+      "total_on_chip_w": 0.025,
+      "dynamic_w": 0.025
+    },
+    {
+      "model": "snn",
+      "source": "live",
+      "filter": "iir",
+      "raw_project": "gesture_snn_raw_live",
+      "filtered_project": "gesture_snn_iir_live",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 3415,
+        "ff": 5308,
+        "bram": 4,
+        "dsp": 84
+      },
+      "wns_ns": -1.024,
+      "whs_ns": 0.006,
+      "total_on_chip_w": 0.127,
+      "dynamic_w": 0.124
+    },
+    {
+      "model": "snn",
+      "source": "replay",
+      "filter": "fir",
+      "raw_project": "gesture_snn_raw_replay",
+      "filtered_project": "gesture_snn_fir_replay",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 374,
+        "ff": 714,
+        "bram": 0.5,
+        "dsp": 1
+      },
+      "wns_ns": -0.42799999999999994,
+      "whs_ns": -0.012,
+      "total_on_chip_w": 0.009,
+      "dynamic_w": 0.008
+    },
+    {
+      "model": "snn",
+      "source": "replay",
+      "filter": "iir",
+      "raw_project": "gesture_snn_raw_replay",
+      "filtered_project": "gesture_snn_iir_replay",
+      "note": "filtered variant minus raw variant of the same model/source; includes the PL filter, filter state, filtered ring path and timing-closure effects - not the filter alone",
+      "utilization": {
+        "lut": 2451,
+        "ff": 4693,
+        "bram": 0,
+        "dsp": 84
+      },
+      "wns_ns": -1.1139999999999999,
+      "whs_ns": -0.019000000000000003,
+      "total_on_chip_w": 0.121,
+      "dynamic_w": 0.117
+    }
+  ],
+  "fir_compiler_standalone": {
+    "source": "results/fir_compiler/fir_qualification.json",
+    "note": "standalone FIR Compiler IP qualification at 100 MHz (results/fir_compiler/); separate from the filter inside the integrated variants",
+    "clock_mhz": 100.0,
+    "latency_cycles": "37",
+    "wns_ns": 5.9144439697265625,
+    "whs_ns": 0.01277905516326427,
+    "timing_met": true,
+    "utilization": {
+      "lut": 96,
+      "ff": 196,
+      "bram": 0.5,
+      "dsp": 1
+    },
+    "mif_check": "PASS",
+    "pass": true
+  },
+  "hls_ips": [
+    {
+      "build": "iir_filter",
+      "kind": "filter",
+      "model": "iir",
+      "condition": "",
+      "top": "iir_filter",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 2137,
+      "ff": 3617,
+      "dsp": 84,
+      "bram_equiv": 0,
+      "bram_tiles": 0,
+      "fmax_est_mhz": 139.82,
+      "compile_latency_cycles": 6196,
+      "compile_latency_us": 61.96,
+      "cosim_latency_min_cycles": 16,
+      "cosim_latency_avg_cycles": 30,
+      "cosim_latency_max_cycles": 32,
+      "cosim_latency_avg_us": 0.3,
+      "wns_ns": 0.608,
+      "whs_ns": 0.098,
+      "timing_met": true
+    },
+    {
+      "build": "cnn_accel_raw",
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "raw",
+      "top": "cnn_accel_raw",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 4803,
+      "ff": 4229,
+      "dsp": 82,
+      "bram_equiv": 65,
+      "bram_tiles": 32.5,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 200504,
+      "compile_latency_us": 2005.04,
+      "cosim_latency_min_cycles": 195695,
+      "cosim_latency_avg_cycles": 195695,
+      "cosim_latency_max_cycles": 195695,
+      "cosim_latency_avg_us": 1956.95,
+      "wns_ns": 1.503,
+      "whs_ns": 0.091,
+      "timing_met": true
+    },
+    {
+      "build": "cnn_accel_fir",
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "fir",
+      "top": "cnn_accel_fir",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 4812,
+      "ff": 4229,
+      "dsp": 82,
+      "bram_equiv": 65,
+      "bram_tiles": 32.5,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 200504,
+      "compile_latency_us": 2005.04,
+      "cosim_latency_min_cycles": 195695,
+      "cosim_latency_avg_cycles": 195695,
+      "cosim_latency_max_cycles": 195695,
+      "cosim_latency_avg_us": 1956.95,
+      "wns_ns": 1.047,
+      "whs_ns": 0.071,
+      "timing_met": true
+    },
+    {
+      "build": "cnn_accel_iir",
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "iir",
+      "top": "cnn_accel_iir",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 4716,
+      "ff": 4185,
+      "dsp": 82,
+      "bram_equiv": 65,
+      "bram_tiles": 32.5,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 200504,
+      "compile_latency_us": 2005.04,
+      "cosim_latency_min_cycles": 195695,
+      "cosim_latency_avg_cycles": 195695,
+      "cosim_latency_max_cycles": 195695,
+      "cosim_latency_avg_us": 1956.95,
+      "wns_ns": 1.554,
+      "whs_ns": 0.106,
+      "timing_met": true
+    },
+    {
+      "build": "snn_accel_raw",
+      "kind": "inference",
+      "model": "snn",
+      "condition": "raw",
+      "top": "snn_accel_raw",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 2574,
+      "ff": 2748,
+      "dsp": 1,
+      "bram_equiv": 24,
+      "bram_tiles": 12,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 263386,
+      "compile_latency_us": 2633.86,
+      "cosim_latency_min_cycles": 262685,
+      "cosim_latency_avg_cycles": 262685,
+      "cosim_latency_max_cycles": 262685,
+      "cosim_latency_avg_us": 2626.85,
+      "wns_ns": 1.676,
+      "whs_ns": 0.098,
+      "timing_met": true
+    },
+    {
+      "build": "snn_accel_fir",
+      "kind": "inference",
+      "model": "snn",
+      "condition": "fir",
+      "top": "snn_accel_fir",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 2572,
+      "ff": 2748,
+      "dsp": 1,
+      "bram_equiv": 24,
+      "bram_tiles": 12,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 263386,
+      "compile_latency_us": 2633.86,
+      "cosim_latency_min_cycles": 262685,
+      "cosim_latency_avg_cycles": 262685,
+      "cosim_latency_max_cycles": 262685,
+      "cosim_latency_avg_us": 2626.85,
+      "wns_ns": 1.897,
+      "whs_ns": 0.07,
+      "timing_met": true
+    },
+    {
+      "build": "snn_accel_iir",
+      "kind": "inference",
+      "model": "snn",
+      "condition": "iir",
+      "top": "snn_accel_iir",
+      "csim_pass": true,
+      "cosim_pass": true,
+      "lut": 2571,
+      "ff": 2745,
+      "dsp": 1,
+      "bram_equiv": 24,
+      "bram_tiles": 12,
+      "fmax_est_mhz": 136.99,
+      "compile_latency_cycles": 263386,
+      "compile_latency_us": 2633.86,
+      "cosim_latency_min_cycles": 262685,
+      "cosim_latency_avg_cycles": 262685,
+      "cosim_latency_max_cycles": 262685,
+      "cosim_latency_avg_us": 2626.85,
+      "wns_ns": 1.295,
+      "whs_ns": 0.071,
+      "timing_met": true
+    }
+  ],
+  "checks": {
+    "n_variants": 12,
+    "all_variants_present": true,
+    "all_power_parsed": true,
+    "confidence_levels": [
+      "Low",
+      "Medium"
+    ],
+    "all_timing_met": true,
+    "all_vivado_pass": true,
+    "n_hls_rows": 7,
+    "n_deltas": 8,
+    "errors": []
+  }
+}

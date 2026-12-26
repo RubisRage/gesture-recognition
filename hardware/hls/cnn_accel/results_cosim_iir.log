@@ -1,0 +1,757 @@
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:16:19
+  **** Start of session at: Thu Dec 24 18:33:42 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir'.
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-2174] Applying component config ini file hls_config_iir.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=cnn_accel.cpp' from hls_config_iir.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/cnn_accel.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=tb_cnn_accel.cpp' from hls_config_iir.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/tb_cnn_accel.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.cflags=-DCNN_COND=2' from hls_config_iir.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'syn.top=cnn_accel_iir' from hls_config_iir.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config_iir.cfg(1)
+INFO: [HLS 200-1465] Applying config ini 'clock=10' from hls_config_iir.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=27%' from hls_config_iir.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.7ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config_iir.cfg(5)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/vitis-comp.json
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/home/rubisrage/xilinx-sdu/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++"
+   Compiling apatb_cnn_accel_iir.cpp
+   Compiling cnn_accel.cpp_pre.cpp
+   Compiling tb_cnn_accel.cpp_pre.cpp
+   Compiling apatb_cnn_accel_iir_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+CNN iir golden: 5/50 vectors, 25/25 logit fields, 5/5 predictions agree, 0 deviations
+CNN iir boundary: 5/5 cases, 0 deviations
+CNN iir back-to-back: 0 deviations
+PASS cnn_accel_iir testbench
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+find not read role field
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/rubisrage/xilinx-sdu/2026.1/Vivado/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_cnn_accel_iir_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj cnn_accel_iir.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_22 -L floating_point_v7_0_27 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./svtb -i ./file_agent -i ./cnn_accel_iir_subsystem -s cnn_accel_iir 
+Multi-threading is on. Using 10 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_16s_8s_24_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_16s_8s_24_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_p_ZZ13cnn_accel_iirPKsPiPsE3img_0_0_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_p_ZZ13cnn_accel_iirPKsPiPsE3img_0_0_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_78_13_PW_W_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_78_13_PW_W_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_14_ROMgi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_14_ROMgi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_short_const_int_short_pooled_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_short_const_int_short_pooled_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_26_ROYie.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_26_ROYie
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_urem_7ns_3ns_2_11_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_urem_7ns_3ns_2_11_1_divider
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_urem_7ns_3ns_2_11_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mac_muladd_8ns_7ns_8ns_14_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_8ns_7ns_8ns_14_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_8ns_7ns_8ns_14_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_11s_16s_27_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_11s_16s_27_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_9s_16s_25_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_9s_16s_25_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_sparsemux_7_2_16_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_sparsemux_7_2_16_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLeOg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLeOg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_78_13.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_78_13
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLfYi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLfYi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLtde.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLtde
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_iir_weights_PW_B_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_iir_weights_PW_B_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLvdy.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLvdy
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLxdS.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLxdS
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_13_ROLf8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_13_ROLf8
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_10_ROIfE.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_10_ROIfE
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_10s_16s_26_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_10s_16s_26_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_16_ROOgC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_16_ROOgC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_p_ZZ13cnn_accel_iirPKsPiPsE3img_1_0_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_p_ZZ13cnn_accel_iirPKsPiPsE3img_1_0_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLhbi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLhbi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_29_RO1iI.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_29_RO1iI
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLjbC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLjbC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLocq.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLocq
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_short_const_int_short_pw_out_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_short_const_int_short_pw_out_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_22_ROUhA.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_22_ROUhA
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLqcK.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLqcK
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_urem_8ns_3ns_2_12_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_urem_8ns_3ns_2_12_1_divider
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_urem_8ns_3ns_2_12_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_7_ROMFfa.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_7_ROMFfa
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_7ns_9ns_15_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_7ns_9ns_15_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_5_ROMDeQ.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_5_ROMDeQ
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_9_ROMHfu.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_9_ROMHfu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_0_ROMyd2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_0_ROMyd2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLg8j.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLg8j
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_23_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_23_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_8ns_10ns_17_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_8ns_10ns_17_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_15_RONgs.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_15_RONgs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_7ns_6ns_11_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_7ns_6ns_11_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_7ns_9ns_14_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_7ns_9ns_14_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_17_ROPgM.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_17_ROPgM
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_3_ROMBew.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_3_ROMBew
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLlbW.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLlbW
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_89_14_VITIS_LOOP_90_15.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_89_14_VITIS_LOOP_90_15
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_25_ROXh4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_25_ROXh4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_31_RO3i2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_31_RO3i2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_cnn_accel_iir_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_18_ROQgW.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_18_ROQgW
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_fp_round_shift_even.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_fp_round_shift_even
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_23_ROVhK.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_23_ROVhK
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_16s_10s_26_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_16s_10s_26_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLmb6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLmb6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_conv1_out_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_conv1_out_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mac_muladd_7ns_5ns_6ns_11_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_7ns_5ns_6ns_11_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_7ns_5ns_6ns_11_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLcud.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLcud
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_24_ROWhU.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_24_ROWhU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_28_RO0iy.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_28_RO0iy
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_21_ROThq.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_21_ROThq
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_11s_15ns_26_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_11s_15ns_26_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLkbM.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLkbM
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_6_ROMEe0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_6_ROMEe0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLdEe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLdEe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_15ns_12s_27_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_15ns_12s_27_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_103_17.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_103_17
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLpcA.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLpcA
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_64ns_66ns_129_5_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_64ns_66ns_129_5_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLwdI.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_p_ZN15cnn_iir_weightsLwdI
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_short_const_int_short_bins_RAM_2P_LUTRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_short_const_int_short_bins_RAM_2P_LUTRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_20_ROShg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_20_ROShg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_sparsemux_7_2_15_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_sparsemux_7_2_15_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_1_ROMzec.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_1_ROMzec
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_cnn_iir_weights_CONV1_bkb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_cnn_iir_weights_CONV1_bkb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_30_RO2iS.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_30_RO2iS
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_12_ROKfY.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_12_ROKfY
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_2_ROMAem.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_2_ROMAem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLibs.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLibs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_19_RORg6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_19_RORg6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mac_muladd_7ns_7ns_7ns_13_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_7ns_7ns_7ns_13_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mac_muladd_7ns_7ns_7ns_13_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_4_ROMCeG.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_4_ROMCeG
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_16s_9s_25_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_16s_9s_25_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_dw_out_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_dw_out_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_mul_19ns_21ns_39_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_mul_19ns_21ns_39_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLrcU.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLrcU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_27_ROZio.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_27_ROZio
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLsc4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLsc4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLncg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_28_2_VITIS_LOOP_29_3_p_ZN15cnn_iir_weightsLncg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_control_s_axi
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_control_s_axi_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_gmem_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_load
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_read
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_burst_interleave
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_burst_sequential
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_srl
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_gmem_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_11_ROJfO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_11_ROJfO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_cnn_iir_weights_DW_B_Rudo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_57_8_VITIS_LOOP_58_9_cnn_iir_weights_DW_B_Rudo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_48_6_VITIS_LOOP_49_7.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_48_6_VITIS_LOOP_49_7
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_8_ROMGfk.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_p_ZN15cnn_iir_weightsL6HEAD_WE_8_ROMGfk
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_cnn_iir_weights_HEAD_B_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cnn_accel_iir_cnn_accel_iir_Pipeline_VITIS_LOOP_114_19_cnn_iir_weights_HEAD_B_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_subsystem/cnn_accel_iir_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-9543] actual bit length 16 differs from formal bit length 32 for port 'd1' [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/cnn_accel/build_iir/hls/sim/verilog/cnn_accel_iir_control_s_axi.v:170]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.axi_pkg
+Compiling package xil_defaultlib.cnn_accel_iir_subsystem_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.cnn_accel_iir_p_ZZ13cnn_accel_ii...
+Compiling module xil_defaultlib.cnn_accel_iir_p_ZZ13cnn_accel_ii...
+Compiling module xil_defaultlib.cnn_accel_iir_conv1_out_RAM_2P_B...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_shor...
+Compiling module xil_defaultlib.cnn_accel_iir_dw_out_RAM_2P_BRAM...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_shor...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_shor...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_iir_weights_PW...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_8ns_10ns_17_1_...
+Compiling module xil_defaultlib.cnn_accel_iir_flow_control_loop_...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_urem_8ns_3ns_2_12_...
+Compiling module xil_defaultlib.cnn_accel_iir_urem_8ns_3ns_2_12_...
+Compiling module xil_defaultlib.cnn_accel_iir_sparsemux_7_2_16_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_16s_9s_25_1_1(...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_16s_10s_26_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_16s_8s_24_1_1(...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_8ns_7ns...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_8ns_7ns...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_urem_7ns_3ns_2_11_...
+Compiling module xil_defaultlib.cnn_accel_iir_urem_7ns_3ns_2_11_...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_7ns_9ns_14_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_7ns_9ns_15_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_7ns_5ns...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_7ns_5ns...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_7ns_6ns_11_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_sparsemux_7_2_15_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_15ns_12s_27_1_...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_7ns_7ns...
+Compiling module xil_defaultlib.cnn_accel_iir_mac_muladd_7ns_7ns...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_19ns_21ns_39_1...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_11s_15ns_26_1_...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_fp_round_shift_eve...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_9s_16s_25_1_1(...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_11s_16s_27_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_10s_16s_26_1_1...
+Compiling module xil_defaultlib.cnn_accel_iir_cnn_accel_iir_Pipe...
+Compiling module xil_defaultlib.cnn_accel_iir_control_s_axi_ram(...
+Compiling module xil_defaultlib.cnn_accel_iir_control_s_axi
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_srl(DAT...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_fifo(DA...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_mem(MEM...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_fifo(ME...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_srl(DAT...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_fifo(DA...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_reg_sli...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_load(NU...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_reg_sli...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_burst_s...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_reg_sli...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_srl(DAT...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_fifo(DA...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi_read(C_...
+Compiling module xil_defaultlib.cnn_accel_iir_gmem_m_axi(C_M_AXI...
+Compiling module xil_defaultlib.cnn_accel_iir_mul_64ns_66ns_129_...
+Compiling module xil_defaultlib.cnn_accel_iir
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=64,STRB_WIDTH=...
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=6,STRB_WIDTH=4...
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=32)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_cnn_accel_iir_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot cnn_accel_iir
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 18:34:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/cnn_accel_iir/xsim_script.tcl
+# xsim {cnn_accel_iir} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=cnn_accel_iir_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {cnn_accel_iir.tcl}
+Time resolution is 1 ps
+source cnn_accel_iir.tcl
+## run all
+UVM_INFO /home/rubisrage/xilinx-sdu/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /home/rubisrage/xilinx-sdu/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO /home/rubisrage/xilinx-sdu/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+----------------------------------------------------------------------------------------
+Name                           Type                              Size  Value            
+----------------------------------------------------------------------------------------
+uvm_test_top                   cnn_accel_iir_test_lib            -     @368             
+  top_env                      cnn_accel_iir_env                 -     @379             
+    axi_lite_control           uvm_env                           -     @432             
+      item_rtr_port            uvm_analysis_port                 -     @451             
+      item_wtr_port            uvm_analysis_port                 -     @441             
+      master                   uvm_agent                         -     @844             
+        ardrv                  uvm_driver #(REQ,RSP)             -     @1519            
+          item_read_imp        uvm_analysis_port                 -     @1548            
+          rsp_port             uvm_analysis_port                 -     @1538            
+          seq_item_port        uvm_seq_item_pull_port            -     @1528            
+          m_num_sent           integral                          32    'h0              
+        arsqr                  axi_sequencer                     -     @1558            
+          rsp_export           uvm_analysis_export               -     @1567            
+          seq_item_export      uvm_seq_item_pull_imp             -     @1685            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        awdrv                  uvm_driver #(REQ,RSP)             -     @991             
+          item_read_imp        uvm_analysis_port                 -     @1020            
+          rsp_port             uvm_analysis_port                 -     @1010            
+          seq_item_port        uvm_seq_item_pull_port            -     @1000            
+          m_num_sent           integral                          32    'h0              
+        awsqr                  axi_sequencer                     -     @1030            
+          rsp_export           uvm_analysis_export               -     @1039            
+          seq_item_export      uvm_seq_item_pull_imp             -     @1157            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        bdrv                   uvm_driver #(REQ,RSP)             -     @1343            
+          item_read_imp        uvm_analysis_port                 -     @1372            
+          rsp_port             uvm_analysis_port                 -     @1362            
+          seq_item_port        uvm_seq_item_pull_port            -     @1352            
+          m_num_sent           integral                          32    'h0              
+        bsqr                   axi_sequencer                     -     @1382            
+          rsp_export           uvm_analysis_export               -     @1391            
+          seq_item_export      uvm_seq_item_pull_imp             -     @1509            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        rdrv                   uvm_driver #(REQ,RSP)             -     @1695            
+          item_read_imp        uvm_analysis_port                 -     @1724            
+          rsp_port             uvm_analysis_port                 -     @1714            
+          seq_item_port        uvm_seq_item_pull_port            -     @1704            
+          m_num_sent           integral                          32    'h0              
+        rsqr                   axi_sequencer                     -     @1734            
+          rsp_export           uvm_analysis_export               -     @1743            
+          seq_item_export      uvm_seq_item_pull_imp             -     @1861            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        wdrv                   uvm_driver #(REQ,RSP)             -     @1167            
+          item_read_imp        uvm_analysis_port                 -     @1196            
+          rsp_port             uvm_analysis_port                 -     @1186            
+          seq_item_port        uvm_seq_item_pull_port            -     @1176            
+          m_num_sent           integral                          32    'h0              
+        wsqr                   axi_sequencer                     -     @1206            
+          rsp_export           uvm_analysis_export               -     @1215            
+          seq_item_export      uvm_seq_item_pull_imp             -     @1333            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+      monitor                  uvm_monitor                       -     @666             
+        item_ar2r_port         uvm_analysis_port                 -     @735             
+        item_ar_port           uvm_analysis_port                 -     @705             
+        item_aw2b_port         uvm_analysis_port                 -     @725             
+        item_aw_port           uvm_analysis_port                 -     @675             
+        item_b_port            uvm_analysis_port                 -     @695             
+        item_r_port            uvm_analysis_port                 -     @715             
+        item_w_port            uvm_analysis_port                 -     @685             
+        checks_enable          integral                          1     'h1              
+        coverage_enable        integral                          1     'h1              
+      state                    axi_state                         -     @745             
+        ar2r_imp               uvm_analysis_imp_ar2r             -     @814             
+        ar_imp                 uvm_analysis_imp_ar               -     @784             
+        aw2b_imp               uvm_analysis_imp_aw2b             -     @804             
+        aw_imp                 uvm_analysis_imp_aw               -     @754             
+        b_imp                  uvm_analysis_imp_b                -     @774             
+        item_rtr_port          uvm_analysis_port                 -     @834             
+        item_wtr_port          uvm_analysis_port                 -     @824             
+        r_imp                  uvm_analysis_imp_r                -     @794             
+        w_imp                  uvm_analysis_imp_w                -     @764             
+        avg_rate               integral                          32    'h0              
+        exp_rate               integral                          32    'h0              
+        win_size               integral                          32    'h0              
+        bqnum_for_slaseq       integral                          32    'h0              
+        rq_from_model_num      integral                          32    'h0              
+      vsqr                     axi_virtual_sequencer             -     @853             
+        rsp_export             uvm_analysis_export               -     @862             
+        seq_item_export        uvm_seq_item_pull_imp             -     @980             
+        arbitration_queue      array                             0     -                
+        lock_queue             array                             0     -                
+        num_last_reqs          integral                          32    'd1              
+        num_last_rsps          integral                          32    'd1              
+      cfg                      axi_cfg                           -     @395             
+        has_checker            integral                          1     'h1              
+        has_coverage           integral                          1     'h1              
+        id_num                 integral                          32    'h1              
+        reset_level            reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type               drv_type_enum                     32    MASTER           
+        write_latency_mode     latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode      latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency               axi_latency                       -     @430             
+          wr_latency           integral                          32    'h0              
+          rd_latency           integral                          32    'h0              
+    axi_master_gmem            uvm_env                           -     @401             
+      item_rtr_port            uvm_analysis_port                 -     @420             
+      item_wtr_port            uvm_analysis_port                 -     @410             
+      monitor                  uvm_monitor                       -     @1944            
+        item_ar2r_port         uvm_analysis_port                 -     @2013            
+        item_ar_port           uvm_analysis_port                 -     @1983            
+        item_aw2b_port         uvm_analysis_port                 -     @2003            
+        item_aw_port           uvm_analysis_port                 -     @1953            
+        item_b_port            uvm_analysis_port                 -     @1973            
+        item_r_port            uvm_analysis_port                 -     @1993            
+        item_w_port            uvm_analysis_port                 -     @1963            
+        checks_enable          integral                          1     'h1              
+        coverage_enable        integral                          1     'h1              
+      slave                    uvm_agent                         -     @2122            
+        ardrv                  uvm_driver #(REQ,RSP)             -     @2799            
+          item_read_imp        uvm_analysis_port                 -     @2828            
+          rsp_port             uvm_analysis_port                 -     @2818            
+          seq_item_port        uvm_seq_item_pull_port            -     @2808            
+          m_num_sent           integral                          32    'h0              
+        arsqr                  axi_sequencer                     -     @2838            
+          rsp_export           uvm_analysis_export               -     @2847            
+          seq_item_export      uvm_seq_item_pull_imp             -     @2965            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        awdrv                  uvm_driver #(REQ,RSP)             -     @2271            
+          item_read_imp        uvm_analysis_port                 -     @2300            
+          rsp_port             uvm_analysis_port                 -     @2290            
+          seq_item_port        uvm_seq_item_pull_port            -     @2280            
+          m_num_sent           integral                          32    'h0              
+        awsqr                  axi_sequencer                     -     @2310            
+          rsp_export           uvm_analysis_export               -     @2319            
+          seq_item_export      uvm_seq_item_pull_imp             -     @2437            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        bdrv                   uvm_driver #(REQ,RSP)             -     @2623            
+          item_read_imp        uvm_analysis_port                 -     @2652            
+          rsp_port             uvm_analysis_port                 -     @2642            
+          seq_item_port        uvm_seq_item_pull_port            -     @2632            
+          m_num_sent           integral                          32    'h0              
+        bsqr                   axi_sequencer                     -     @2662            
+          rsp_export           uvm_analysis_export               -     @2671            
+          seq_item_export      uvm_seq_item_pull_imp             -     @2789            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        rdrv                   uvm_driver #(REQ,RSP)             -     @2975            
+          item_read_imp        uvm_analysis_port                 -     @3004            
+          rsp_port             uvm_analysis_port                 -     @2994            
+          seq_item_port        uvm_seq_item_pull_port            -     @2984            
+          m_num_sent           integral                          32    'h0              
+        rsqr                   axi_sequencer                     -     @3014            
+          rsp_export           uvm_analysis_export               -     @3023            
+          seq_item_export      uvm_seq_item_pull_imp             -     @3141            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+        wdrv                   uvm_driver #(REQ,RSP)             -     @2447            
+          item_read_imp        uvm_analysis_port                 -     @2476            
+          rsp_port             uvm_analysis_port                 -     @2466            
+          seq_item_port        uvm_seq_item_pull_port            -     @2456            
+          m_num_sent           integral                          32    'h0              
+        wsqr                   axi_sequencer                     -     @2486            
+          rsp_export           uvm_analysis_export               -     @2495            
+          seq_item_export      uvm_seq_item_pull_imp             -     @2613            
+          arbitration_queue    array                             0     -                
+          lock_queue           array                             0     -                
+          num_last_reqs        integral                          32    'd1              
+          num_last_rsps        integral                          32    'd1              
+      state                    axi_state                         -     @2023            
+        ar2r_imp               uvm_analysis_imp_ar2r             -     @2092            
+        ar_imp                 uvm_analysis_imp_ar               -     @2062            
+        aw2b_imp               uvm_analysis_imp_aw2b             -     @2082            
+        aw_imp                 uvm_analysis_imp_aw               -     @2032            
+        b_imp                  uvm_analysis_imp_b                -     @2052            
+        item_rtr_port          uvm_analysis_port                 -     @2112            
+        item_wtr_port          uvm_analysis_port                 -     @2102            
+        r_imp                  uvm_analysis_imp_r                -     @2072            
+        w_imp                  uvm_analysis_imp_w                -     @2042            
+        avg_rate               integral                          32    'h0              
+        exp_rate               integral                          32    'h0              
+        win_size               integral                          32    'h0              
+        bqnum_for_slaseq       integral                          32    'h0              
+        rq_from_model_num      integral                          32    'h0              
+      vsqr                     axi_virtual_sequencer             -     @2131            
+        rsp_export             uvm_analysis_export               -     @2140            
+        seq_item_export        uvm_seq_item_pull_imp             -     @2258            
+        arbitration_queue      array                             0     -                
+        lock_queue             array                             0     -                
+        num_last_reqs          integral                          32    'd1              
+        num_last_rsps          integral                          32    'd1              
+      cfg                      axi_cfg                           -     @394             
+        has_checker            integral                          1     'h1              
+        has_coverage           integral                          1     'h1              
+        id_num                 integral                          32    'h1              
+        reset_level            reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type               drv_type_enum                     32    SLAVE            
+        write_latency_mode     latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode      latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency               axi_latency                       -     @396             
+          wr_latency           integral                          32    'h0              
+          rd_latency           integral                          32    'h0              
+    cnn_accel_iir_virtual_sqr  cnn_accel_iir_virtual_sequencer   -     @523             
+      rsp_export               uvm_analysis_export               -     @532             
+      seq_item_export          uvm_seq_item_pull_imp             -     @650             
+      arbitration_queue        array                             0     -                
+      lock_queue               array                             0     -                
+      num_last_reqs            integral                          32    'd1              
+      num_last_rsps            integral                          32    'd1              
+    refm                       cnn_accel_iir_reference_model     -     @461             
+      trans_num_idx            integral                          32    'h0              
+    subsys_mon                 cnn_accel_iir_subsystem_monitor   -     @474             
+      control_rtr_imp          uvm_analysis_imp_axi_rtr_control  -     @513             
+      control_wtr_imp          uvm_analysis_imp_axi_wtr_control  -     @503             
+      gmem_rtr_imp             uvm_analysis_imp_axi_rtr_gmem     -     @493             
+      gmem_wtr_imp             uvm_analysis_imp_axi_wtr_gmem     -     @483             
+      scbd                     cnn_accel_iir_scoreboard          -     @3227            
+        refm                   cnn_accel_iir_reference_model     -     @461             
+          trans_num_idx        integral                          32    'h0              
+    refm                       cnn_accel_iir_reference_model     -     @461             
+    cnn_accel_iir_virtual_sqr  cnn_accel_iir_virtual_sequencer   -     @523             
+    cnn_accel_iir_cfg          cnn_accel_iir_config              -     @393             
+      gmem_cfg                 axi_cfg                           -     @394             
+        has_checker            integral                          1     'h1              
+        has_coverage           integral                          1     'h1              
+        id_num                 integral                          32    'h1              
+        reset_level            reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type               drv_type_enum                     32    SLAVE            
+        write_latency_mode     latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode      latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency               axi_latency                       -     @396             
+          wr_latency           integral                          32    'h0              
+          rd_latency           integral                          32    'h0              
+      control_cfg              axi_cfg                           -     @395             
+        has_checker            integral                          1     'h1              
+        has_coverage           integral                          1     'h1              
+        id_num                 integral                          32    'h1              
+        reset_level            reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type               drv_type_enum                     32    MASTER           
+        write_latency_mode     latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode      latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency               axi_latency                       -     @430             
+          wr_latency           integral                          32    'h0              
+          rd_latency           integral                          32    'h0              
+      check_ena                integral                          32    'h0              
+      cover_ena                integral                          32    'h0              
+----------------------------------------------------------------------------------------
+
+UVM_INFO /home/rubisrage/xilinx-sdu/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 12 [0.00%] @ "125000"
+// RTL Simulation : 1 / 12 [100.00%] @ "1957195000"
+// RTL Simulation : 2 / 12 [100.00%] @ "3914375000"
+// RTL Simulation : 3 / 12 [100.00%] @ "5871555000"
+// RTL Simulation : 4 / 12 [100.00%] @ "7828735000"
+// RTL Simulation : 5 / 12 [100.00%] @ "9785915000"
+// RTL Simulation : 6 / 12 [100.00%] @ "11743095000"
+// RTL Simulation : 7 / 12 [100.00%] @ "13700275000"
+// RTL Simulation : 8 / 12 [100.00%] @ "15657455000"
+// RTL Simulation : 9 / 12 [100.00%] @ "17614635000"
+// RTL Simulation : 10 / 12 [100.00%] @ "19571815000"
+// RTL Simulation : 11 / 12 [100.00%] @ "21528995000"
+// RTL Simulation : 12 / 12 [100.00%] @ "23486175000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 23486395 ns : File "/home/rubisrage/xilinx-sdu/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:36 . Memory (MB): peak = 1417.629 ; gain = 0.000 ; free physical = 7333 ; free virtual = 26006
+## quit
+INFO: xsimkernel Simulation Memory Usage: 298876 KB (Peak: 298876 KB), Simulation CPU Usage: 36260 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 24 18:35:03 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+CNN iir golden: 5/50 vectors, 25/25 logit fields, 5/5 predictions agree, 0 deviations
+CNN iir boundary: 5/5 cases, 0 deviations
+CNN iir back-to-back: 0 deviations
+PASS cnn_accel_iir testbench
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-112] Total CPU user time: 188.93 seconds. Total CPU system time: 2.32 seconds. Total elapsed time: 79.04 seconds; peak allocated memory: 334.789 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 22s

@@ -1,0 +1,26 @@
+
+=== gesture_cnn_raw_live (cnn/raw/live) ===
+  programming board ...
+  [PASS] boot_info: ping ok, info=gesture_cnn_raw_live, variant_id=0x47530000, scratch ok
+  [PASS] direct_golden_50: all 50 frozen vectors match logits/pred, flags=0 (2.2s)
+  [PASS] direct_boundary_5: 5 boundary vectors match: all_zero, all_max, all_min, alternating_rails, edge_pattern
+  [PASS] direct_repeat_and_guards: 4x back-to-back direct calls identical; guard-before/after/window flags all 0
+  [PASS] command_gating: variant-inappropriate commands rejected with ERR_CMD/ERR_STATE
+  [PASS] source_stall_drop_gap: source+ring stall -> drops=84, accepted=111, seq gaps=[85], overflow sticky set/cleared
+  [PASS] live_acquire_10s: 11 s: 1138 samples (103.5 Hz), 40 windows, q verified on 35 retained windows, idle 40/40, counts reconciled, last-window software+direct match
+  [PASS] source_ring_overwrite: 10.5 s unread acquisition: 1088 samples, wrap=1, old slots overwritten, all 1024 retained seqs contiguous
+  [PASS] known_vector_through_core: known golden vector runs through core in live build
+
+=== gesture_snn_raw_live (snn/raw/live) ===
+  programming board ...
+  [PASS] boot_info: ping ok, info=gesture_snn_raw_live, variant_id=0x47530001, scratch ok
+  [PASS] direct_golden_50: all 50 frozen vectors match logits/pred/activity/encoder, flags=0 (2.3s)
+  [PASS] direct_boundary_5: 5 boundary vectors match: all_zero, all_max, all_min, alternating_rails, edge_pattern
+  [PASS] direct_repeat_and_guards: 4x back-to-back direct calls identical; guard-before/after/window flags all 0
+  [PASS] command_gating: variant-inappropriate commands rejected with ERR_CMD/ERR_STATE
+  [PASS] source_stall_drop_gap: source+ring stall -> drops=84, accepted=111, seq gaps=[85], overflow sticky set/cleared
+  [PASS] live_acquire_10s: 11 s: 1138 samples (103.5 Hz), 40 windows, q verified on 35 retained windows, idle 40/40, counts reconciled, last-window software+direct match
+  [PASS] source_ring_overwrite: 10.5 s unread acquisition: 1088 samples, wrap=1, old slots overwritten, all 1024 retained seqs contiguous
+  [PASS] known_vector_through_core: known golden vector runs through core in live build
+
+board verification summary: 11/11 variants PASS

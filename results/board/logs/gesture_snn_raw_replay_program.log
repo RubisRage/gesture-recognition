@@ -1,0 +1,7 @@
+INFO: reset system
+INFO: program PL: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_snn_raw_replay/gesture_snn_raw_replay.bit
+INFO: PS initialisation
+INFO: download /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/firmware/gesture_snn_raw_replay.elf
+INFO: PC = pc: 00104ffc
+
+INFO: PHASE3 BOARD PROGRAMMED: gesture_snn_raw_replay (UART /dev/ttyUSB1, 921600 baud)

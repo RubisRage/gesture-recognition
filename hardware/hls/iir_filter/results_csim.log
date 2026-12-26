@@ -1,0 +1,46 @@
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:16:19
+  **** Start of session at: Thu Dec 24 18:13:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_csim 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_csim/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_csim'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=iir_filter.cpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/iir_filter.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=tb_iir_filter.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/tb_iir_filter.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=iir_filter' from hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=10' from hls_config.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=27%' from hls_config.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.7ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(5)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_csim/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../tb_iir_filter.cpp in debug mode
+   Compiling ../../../../iir_filter.cpp in debug mode
+   Generating csim.exe
+case impulse_zero             len= 64 framing_err=0
+case step_zero                len=128 framing_err=0
+case constant_warm            len= 32 framing_err=0
+case real_slice_warm          len=150 framing_err=0
+case rail_alternating_zero    len=128 framing_err=0
+case restart_boundary_warm    len=128 framing_err=0
+IIR golden: 3780 values, 0 mismatches, 0 framing errors
+IIR framing/reset: 0 mismatches, 0 protocol errors
+IIR back-to-back 16 samples: 0 mismatches
+PASS iir_filter testbench
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 9
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 2.37 seconds. Total CPU system time: 0.3 seconds. Total elapsed time: 2.59 seconds; peak allocated memory: 261.738 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 5s

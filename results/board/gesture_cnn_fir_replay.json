@@ -1,0 +1,250 @@
+{
+  "variant": "gesture_cnn_fir_replay",
+  "spec": {
+    "project": "gesture_cnn_fir_replay",
+    "model": "cnn",
+    "filter": "fir",
+    "source": "replay",
+    "input_f": 8,
+    "variant_id": 1196621844,
+    "has_filter": true,
+    "has_ring1": false,
+    "has_live": false
+  },
+  "passed": true,
+  "n_tests": 8,
+  "n_passed": 8,
+  "tests": [
+    {
+      "test": "boot_info",
+      "passed": true,
+      "detail": "ping ok, info=gesture_cnn_fir_replay, variant_id=0x47530014, scratch ok",
+      "elapsed_s": 0.111
+    },
+    {
+      "test": "direct_golden_50",
+      "passed": true,
+      "detail": "all 50 frozen vectors match logits/pred, flags=0 (2.2s)",
+      "elapsed_s": 2.151
+    },
+    {
+      "test": "direct_boundary_5",
+      "passed": true,
+      "detail": "5 boundary vectors match: all_zero, all_max, all_min, alternating_rails, edge_pattern",
+      "elapsed_s": 0.215
+    },
+    {
+      "test": "direct_repeat_and_guards",
+      "passed": true,
+      "detail": "4x back-to-back direct calls identical; guard-before/after/window flags all 0",
+      "elapsed_s": 0.127
+    },
+    {
+      "test": "command_gating",
+      "passed": true,
+      "detail": "variant-inappropriate commands rejected with ERR_CMD/ERR_STATE",
+      "elapsed_s": 0.044
+    },
+    {
+      "test": "replay_mailbox_path",
+      "passed": true,
+      "detail": "400 samples -> 11 windows, start seqs 0..250, q bit-exact vs host, all core results == direct, counters reconciled",
+      "elapsed_s": 1.088
+    },
+    {
+      "test": "replay_repeatable",
+      "passed": true,
+      "detail": "two identical 260-sample replay sessions give bit-identical q and model results",
+      "elapsed_s": 0.653
+    },
+    {
+      "test": "filter_parity_warm_cold_reset",
+      "passed": true,
+      "detail": "300 real samples: warm, cold and warm-after-reset bit-exact vs ml.filters.fir_fixed; preload invisible",
+      "elapsed_s": 1.521
+    }
+  ],
+  "evidence": {
+    "info": {
+      "variant_id": 1196621844,
+      "model": 0,
+      "filter": 1,
+      "source": 1,
+      "window": 150,
+      "hop": 25,
+      "input_f": 8,
+      "has_ring1": 0,
+      "has_filter": 1,
+      "has_live": 0,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_cnn_fir_replay"
+    },
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "golden_pass": 50,
+    "golden_example": {
+      "idx": 0,
+      "pred": 0,
+      "logits": [
+        15,
+        -4038,
+        -390,
+        -364,
+        -277
+      ]
+    },
+    "boundary": [
+      {
+        "name": "all_zero",
+        "pred": 1,
+        "logits": [
+          -1143,
+          2384,
+          -791,
+          283,
+          -806
+        ]
+      },
+      {
+        "name": "all_max",
+        "pred": 0,
+        "logits": [
+          32767,
+          -32768,
+          -22562,
+          2852,
+          -11889
+        ]
+      },
+      {
+        "name": "all_min",
+        "pred": 0,
+        "logits": [
+          32767,
+          -32768,
+          -21956,
+          2969,
+          -32768
+        ]
+      },
+      {
+        "name": "alternating_rails",
+        "pred": 0,
+        "logits": [
+          32767,
+          -32768,
+          -8877,
+          5560,
+          -12168
+        ]
+      },
+      {
+        "name": "edge_pattern",
+        "pred": 0,
+        "logits": [
+          31879,
+          -32768,
+          21705,
+          26883,
+          -32768
+        ]
+      }
+    ],
+    "replay_path": {
+      "n_samples": 400,
+      "n_windows": 11,
+      "starts": [
+        0,
+        25,
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "summary": {
+        "variant_id": 1196621844,
+        "duration_ms": 0,
+        "elapsed_ms": 441,
+        "stop_reason": 2,
+        "n_samples_written": 400,
+        "n_samples_read": 400,
+        "n_missing": 0,
+        "n_pending_unread": 0,
+        "n_gap_events": 0,
+        "n_windows_used": 11,
+        "n_windows_rejected": 0,
+        "n_predictions": 11,
+        "ring0_wrap_count": 0,
+        "ring1_wrap_count": 0,
+        "ring1_write_count": 0,
+        "src_count": 400,
+        "src_drop_count": 0,
+        "filter_out_count": 400,
+        "filter_err_count": 0,
+        "status_final": 0,
+        "ctrl_final": 0,
+        "first_seq_read": 0,
+        "last_seq_read": 399,
+        "reserved": 0
+      },
+      "first_pred": 0,
+      "first_logits": [
+        1006,
+        -7784,
+        -1399,
+        -317,
+        187
+      ]
+    },
+    "repeat_summary": {
+      "variant_id": 1196621844,
+      "duration_ms": 0,
+      "elapsed_ms": 296,
+      "stop_reason": 2,
+      "n_samples_written": 260,
+      "n_samples_read": 260,
+      "n_missing": 0,
+      "n_pending_unread": 0,
+      "n_gap_events": 0,
+      "n_windows_used": 5,
+      "n_windows_rejected": 0,
+      "n_predictions": 5,
+      "ring0_wrap_count": 0,
+      "ring1_wrap_count": 0,
+      "ring1_write_count": 0,
+      "src_count": 260,
+      "src_drop_count": 0,
+      "filter_out_count": 260,
+      "filter_err_count": 0,
+      "status_final": 0,
+      "ctrl_final": 0,
+      "first_seq_read": 0,
+      "last_seq_read": 259,
+      "reserved": 0
+    },
+    "filter_parity": {
+      "model": "fir",
+      "samples": 300,
+      "modes": [
+        "warm",
+        "cold",
+        "warm_after_reset"
+      ],
+      "exact": true
+    }
+  },
+  "timestamp_utc": "2026-12-24T21:13:21.847776+00:00"
+}

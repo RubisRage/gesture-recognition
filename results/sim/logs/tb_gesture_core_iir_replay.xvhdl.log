@@ -1,0 +1,101 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/imu_ctrl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'imu_controller'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/spi_master.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spi_master'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_live_source.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_live_source'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_axi_ctrl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_axi_ctrl'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_replay_source.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_replay_source'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_ring_writer.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_ring_writer'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_fir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_fir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_iir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_iir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_pl_core.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_pl_core'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_emit_frame.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_emit_frame'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_flow_control_loop_pipe_sequential_init.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_flow_control_loop_pipe_sequential_init'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_fp_round_shift_even.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_fp_round_shift_even'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_fp_sat_i32.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_fp_sat_i32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_iir_filter_Pipeline_VITIS_LOOP_96_4.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_iir_filter_Pipeline_VITIS_LOOP_96_4'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_11ns_29s_29_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_11ns_29s_29_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_11ns_29s_29_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_11ns_32s_33_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_11ns_32s_33_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_11ns_32s_33_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_12ns_32s_33_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_12ns_32s_33_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_12ns_32s_33_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_13ns_32s_33_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_13ns_32s_33_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_13ns_32s_33_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_14ns_33s_33_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_14ns_33s_33_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_15s_29s_30_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_15s_29s_30_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_11s_26_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_11s_26_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_13ns_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_13ns_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_13s_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_13s_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_14s_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_14s_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_15ns_30_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_15ns_30_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_regslice_both.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_regslice_both'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_sparsemux_13_3_16_1_1'
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:78]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:81]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:84]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:87]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:90]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:93]
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_iir_replay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'tb_gesture_core_iir_replay'
+hdl/iir_filter_mac_muladd_16s_14ns_33s_33_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_14ns_33s_33_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_14ns_33s_33_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mac_muladd_16s_15s_29s_30_4_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_15s_29s_30_4_1_DSP48_0'
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mac_muladd_16s_15s_29s_30_4_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_11s_26_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_11s_26_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_13ns_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_13ns_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_13s_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_13s_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_14s_29_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_14s_29_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_mul_16s_15ns_30_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_mul_16s_15ns_30_1_1'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_regslice_both.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_regslice_both'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'iir_filter_sparsemux_13_3_16_1_1'
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:78]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:81]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:84]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:87]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:90]
+WARNING: [VRFC 10-471] case choice must be a locally static expression [/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/iir_filter/build_syn/hls/impl/ip/hdl/vhdl/iir_filter_sparsemux_13_3_16_1_1.vhd:93]
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_iir_replay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'tb_gesture_core_iir_replay'
+
+[exit code 0]

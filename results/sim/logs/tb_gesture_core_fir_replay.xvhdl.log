@@ -1,0 +1,37 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/imu_ctrl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'imu_controller'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/spi_master.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spi_master'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_live_source.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_live_source'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_axi_ctrl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_axi_ctrl'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_replay_source.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_replay_source'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_ring_writer.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_ring_writer'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_fir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_fir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_iir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_iir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_pl_core.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_pl_core'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/sim/work/tests/tb_gesture_core_fir_replay/d_fir_0_0.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'd_fir_0_0'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_replay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'tb_gesture_core_fir_replay'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_ring_writer.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_ring_writer'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_fir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_fir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_iir_filter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_iir_filter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/rtl/gesture_pl_core.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gesture_pl_core'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/sim/work/tests/tb_gesture_core_fir_replay/d_fir_0_0.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'd_fir_0_0'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/tb/tb_gesture_core_fir_replay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'tb_gesture_core_fir_replay'
+
+[exit code 0]

@@ -1,0 +1,995 @@
+{
+  "condition": "iir",
+  "train_args": {
+    "condition": null,
+    "all": true,
+    "configs": [
+      "ds_cnn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 80,
+    "batch": 64,
+    "lr": 0.01,
+    "weight_decay": 0.01,
+    "grad_clip": 5.0,
+    "patience": 15,
+    "augment": true,
+    "augment_prob": 0.5,
+    "verbose": true
+  },
+  "selection": "fixed-point validation macro-F1, accuracy, float macro-F1, lower MACs",
+  "runs": [
+    {
+      "config_name": "ds_cnn",
+      "seed": 0,
+      "val_metrics_float": {
+        "accuracy": 0.836779586449626,
+        "macro_f1": 0.821123430590595,
+        "per_class": {
+          "circle": {
+            "precision": 0.8970873786407767,
+            "recall": 0.927710843373494,
+            "f1": 0.912142152023692,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.8517034068136272,
+            "recall": 0.6630265210608425,
+            "f1": 0.7456140350877193,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.593607305936073,
+            "recall": 0.935251798561151,
+            "f1": 0.7262569832402235,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6921529175050302,
+            "recall": 0.7577092511013216,
+            "f1": 0.7234490010515248,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            462,
+            0,
+            1,
+            30,
+            5
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            41,
+            2,
+            425,
+            28,
+            145
+          ],
+          [
+            2,
+            0,
+            4,
+            130,
+            3
+          ],
+          [
+            10,
+            0,
+            69,
+            31,
+            344
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.45156298337354306
+      },
+      "val_metrics_fixed": {
+        "accuracy": 0.8380994280686318,
+        "macro_f1": 0.8232109176293229,
+        "per_class": {
+          "circle": {
+            "precision": 0.8992248062015504,
+            "recall": 0.9317269076305221,
+            "f1": 0.9151873767258383,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.852,
+            "recall": 0.6645865834633385,
+            "f1": 0.7467134092900964,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.6009174311926605,
+            "recall": 0.9424460431654677,
+            "f1": 0.7338935574229691,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6915322580645161,
+            "recall": 0.7555066079295154,
+            "f1": 0.7221052631578947,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            464,
+            0,
+            1,
+            28,
+            5
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            40,
+            2,
+            426,
+            28,
+            145
+          ],
+          [
+            2,
+            0,
+            3,
+            131,
+            3
+          ],
+          [
+            10,
+            0,
+            70,
+            31,
+            343
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "float_fixed_agreement": 0.9978002639683238,
+      "best_epoch": 53,
+      "epochs_run": 68,
+      "train_time_s": 31.394469499588013,
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "n_params_train": 3877,
+      "checkpoint": "ml/results/models/cnn/iir/ds_cnn_s0.pt",
+      "fixed_bundle": "ml/results/models/cnn/iir/ds_cnn_s0_fixed.npz",
+      "fixed_meta": "ml/results/models/cnn/iir/ds_cnn_s0_fixed.json"
+    },
+    {
+      "config_name": "ds_cnn",
+      "seed": 1,
+      "val_metrics_float": {
+        "accuracy": 0.8402991641003079,
+        "macro_f1": 0.8161236934117964,
+        "per_class": {
+          "circle": {
+            "precision": 0.9085365853658537,
+            "recall": 0.8975903614457831,
+            "f1": 0.9030303030303031,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.7178477690288714,
+            "recall": 0.8533541341653667,
+            "f1": 0.7797576621525303,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.7175572519083969,
+            "recall": 0.6762589928057554,
+            "f1": 0.6962962962962963,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.8144927536231884,
+            "recall": 0.6189427312775331,
+            "f1": 0.7033792240300375,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            447,
+            0,
+            35,
+            7,
+            9
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            38,
+            2,
+            547,
+            16,
+            38
+          ],
+          [
+            1,
+            0,
+            27,
+            94,
+            17
+          ],
+          [
+            6,
+            0,
+            153,
+            14,
+            281
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.4327379760372969
+      },
+      "val_metrics_fixed": {
+        "accuracy": 0.8402991641003079,
+        "macro_f1": 0.8153202553090864,
+        "per_class": {
+          "circle": {
+            "precision": 0.9122448979591836,
+            "recall": 0.8975903614457831,
+            "f1": 0.9048582995951417,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.716710182767624,
+            "recall": 0.8564742589703588,
+            "f1": 0.7803837953091685,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.7153846153846154,
+            "recall": 0.6690647482014388,
+            "f1": 0.6914498141263941,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.813953488372093,
+            "recall": 0.6167400881057269,
+            "f1": 0.7017543859649122,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            447,
+            0,
+            35,
+            7,
+            9
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            36,
+            2,
+            549,
+            16,
+            38
+          ],
+          [
+            1,
+            0,
+            28,
+            93,
+            17
+          ],
+          [
+            6,
+            0,
+            154,
+            14,
+            280
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "float_fixed_agreement": 0.998240211174659,
+      "best_epoch": 20,
+      "epochs_run": 35,
+      "train_time_s": 14.988760471343994,
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "n_params_train": 3877,
+      "checkpoint": "ml/results/models/cnn/iir/ds_cnn_s1.pt",
+      "fixed_bundle": "ml/results/models/cnn/iir/ds_cnn_s1_fixed.npz",
+      "fixed_meta": "ml/results/models/cnn/iir/ds_cnn_s1_fixed.json"
+    },
+    {
+      "config_name": "ds_cnn",
+      "seed": 2,
+      "val_metrics_float": {
+        "accuracy": 0.8345798504179498,
+        "macro_f1": 0.80501948977589,
+        "per_class": {
+          "circle": {
+            "precision": 0.8494423791821561,
+            "recall": 0.9176706827309237,
+            "f1": 0.8822393822393823,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.8458715596330275,
+            "recall": 0.719188767550702,
+            "f1": 0.7774030354131535,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.68,
+            "recall": 0.6115107913669064,
+            "f1": 0.6439393939393939,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6762452107279694,
+            "recall": 0.7775330396475771,
+            "f1": 0.7233606557377049,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            457,
+            0,
+            26,
+            9,
+            6
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            25,
+            2,
+            461,
+            9,
+            144
+          ],
+          [
+            7,
+            0,
+            28,
+            85,
+            19
+          ],
+          [
+            49,
+            0,
+            30,
+            22,
+            353
+          ]
+        ],
+        "n": 2273,
+        "loss": 0.4053034787260904
+      },
+      "val_metrics_fixed": {
+        "accuracy": 0.836779586449626,
+        "macro_f1": 0.8076521975129701,
+        "per_class": {
+          "circle": {
+            "precision": 0.8526119402985075,
+            "recall": 0.9176706827309237,
+            "f1": 0.8839458413926499,
+            "support": 498
+          },
+          "idle": {
+            "precision": 0.996316758747698,
+            "recall": 1.0,
+            "f1": 0.9981549815498155,
+            "support": 541
+          },
+          "square": {
+            "precision": 0.8469945355191257,
+            "recall": 0.7254290171606864,
+            "f1": 0.7815126050420168,
+            "support": 641
+          },
+          "stroke": {
+            "precision": 0.6825396825396826,
+            "recall": 0.6187050359712231,
+            "f1": 0.6490566037735849,
+            "support": 139
+          },
+          "triangle": {
+            "precision": 0.6801541425818882,
+            "recall": 0.7775330396475771,
+            "f1": 0.7255909558067831,
+            "support": 454
+          }
+        },
+        "confusion_matrix": [
+          [
+            457,
+            0,
+            26,
+            9,
+            6
+          ],
+          [
+            0,
+            541,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            2,
+            465,
+            9,
+            141
+          ],
+          [
+            6,
+            0,
+            28,
+            86,
+            19
+          ],
+          [
+            49,
+            0,
+            30,
+            22,
+            353
+          ]
+        ],
+        "n": 2273,
+        "loss": null
+      },
+      "float_fixed_agreement": 0.9964804223493181,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "train_time_s": 11.156667470932007,
+      "complexity": {
+        "architecture": "ds_cnn_1d",
+        "params_deploy": 3717,
+        "params_trainable": 3877,
+        "bn_folded_params": 320,
+        "dense_params": 165,
+        "dense_macs": 160,
+        "macs_per_window": 340960,
+        "max_activation_elements": 9600,
+        "avg_pool_bins": 5,
+        "global_pool": "max",
+        "layers": [
+          {
+            "name": "conv1",
+            "type": "conv1d",
+            "in": 6,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 1,
+            "t_in": 150,
+            "t_out": 75,
+            "params": 1216,
+            "macs": 172800
+          },
+          {
+            "name": "dw",
+            "type": "depthwise_conv1d",
+            "in": 64,
+            "out": 64,
+            "kernel": 3,
+            "padding": 1,
+            "groups": 64,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 256,
+            "macs": 14400
+          },
+          {
+            "name": "pw",
+            "type": "pointwise_conv1d",
+            "in": 64,
+            "out": 32,
+            "kernel": 1,
+            "padding": 0,
+            "groups": 1,
+            "t_in": 75,
+            "t_out": 75,
+            "params": 2080,
+            "macs": 153600
+          },
+          {
+            "name": "avgpool",
+            "type": "average_pool1d",
+            "kernel": 15,
+            "stride": 15,
+            "t_in": 75,
+            "t_out": 5,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "gmp",
+            "type": "global_max_pool1d",
+            "in": 32,
+            "bins": 5,
+            "out": 32,
+            "params": 0,
+            "macs": 0
+          },
+          {
+            "name": "head",
+            "type": "linear_1x1",
+            "in": 32,
+            "out": 5,
+            "params": 165,
+            "macs": 160
+          }
+        ]
+      },
+      "n_params_train": 3877,
+      "checkpoint": "ml/results/models/cnn/iir/ds_cnn_s2.pt",
+      "fixed_bundle": "ml/results/models/cnn/iir/ds_cnn_s2_fixed.npz",
+      "fixed_meta": "ml/results/models/cnn/iir/ds_cnn_s2_fixed.json"
+    }
+  ],
+  "selected": {
+    "config_name": "ds_cnn",
+    "seed": 0,
+    "val_metrics_float": {
+      "accuracy": 0.836779586449626,
+      "macro_f1": 0.821123430590595,
+      "per_class": {
+        "circle": {
+          "precision": 0.8970873786407767,
+          "recall": 0.927710843373494,
+          "f1": 0.912142152023692,
+          "support": 498
+        },
+        "idle": {
+          "precision": 0.996316758747698,
+          "recall": 1.0,
+          "f1": 0.9981549815498155,
+          "support": 541
+        },
+        "square": {
+          "precision": 0.8517034068136272,
+          "recall": 0.6630265210608425,
+          "f1": 0.7456140350877193,
+          "support": 641
+        },
+        "stroke": {
+          "precision": 0.593607305936073,
+          "recall": 0.935251798561151,
+          "f1": 0.7262569832402235,
+          "support": 139
+        },
+        "triangle": {
+          "precision": 0.6921529175050302,
+          "recall": 0.7577092511013216,
+          "f1": 0.7234490010515248,
+          "support": 454
+        }
+      },
+      "confusion_matrix": [
+        [
+          462,
+          0,
+          1,
+          30,
+          5
+        ],
+        [
+          0,
+          541,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          2,
+          425,
+          28,
+          145
+        ],
+        [
+          2,
+          0,
+          4,
+          130,
+          3
+        ],
+        [
+          10,
+          0,
+          69,
+          31,
+          344
+        ]
+      ],
+      "n": 2273,
+      "loss": 0.45156298337354306
+    },
+    "val_metrics_fixed": {
+      "accuracy": 0.8380994280686318,
+      "macro_f1": 0.8232109176293229,
+      "per_class": {
+        "circle": {
+          "precision": 0.8992248062015504,
+          "recall": 0.9317269076305221,
+          "f1": 0.9151873767258383,
+          "support": 498
+        },
+        "idle": {
+          "precision": 0.996316758747698,
+          "recall": 1.0,
+          "f1": 0.9981549815498155,
+          "support": 541
+        },
+        "square": {
+          "precision": 0.852,
+          "recall": 0.6645865834633385,
+          "f1": 0.7467134092900964,
+          "support": 641
+        },
+        "stroke": {
+          "precision": 0.6009174311926605,
+          "recall": 0.9424460431654677,
+          "f1": 0.7338935574229691,
+          "support": 139
+        },
+        "triangle": {
+          "precision": 0.6915322580645161,
+          "recall": 0.7555066079295154,
+          "f1": 0.7221052631578947,
+          "support": 454
+        }
+      },
+      "confusion_matrix": [
+        [
+          464,
+          0,
+          1,
+          28,
+          5
+        ],
+        [
+          0,
+          541,
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          2,
+          426,
+          28,
+          145
+        ],
+        [
+          2,
+          0,
+          3,
+          131,
+          3
+        ],
+        [
+          10,
+          0,
+          70,
+          31,
+          343
+        ]
+      ],
+      "n": 2273,
+      "loss": null
+    },
+    "float_fixed_agreement": 0.9978002639683238,
+    "best_epoch": 53,
+    "epochs_run": 68,
+    "train_time_s": 31.394469499588013,
+    "complexity": {
+      "architecture": "ds_cnn_1d",
+      "params_deploy": 3717,
+      "params_trainable": 3877,
+      "bn_folded_params": 320,
+      "dense_params": 165,
+      "dense_macs": 160,
+      "macs_per_window": 340960,
+      "max_activation_elements": 9600,
+      "avg_pool_bins": 5,
+      "global_pool": "max",
+      "layers": [
+        {
+          "name": "conv1",
+          "type": "conv1d",
+          "in": 6,
+          "out": 64,
+          "kernel": 3,
+          "padding": 1,
+          "groups": 1,
+          "t_in": 150,
+          "t_out": 75,
+          "params": 1216,
+          "macs": 172800
+        },
+        {
+          "name": "dw",
+          "type": "depthwise_conv1d",
+          "in": 64,
+          "out": 64,
+          "kernel": 3,
+          "padding": 1,
+          "groups": 64,
+          "t_in": 75,
+          "t_out": 75,
+          "params": 256,
+          "macs": 14400
+        },
+        {
+          "name": "pw",
+          "type": "pointwise_conv1d",
+          "in": 64,
+          "out": 32,
+          "kernel": 1,
+          "padding": 0,
+          "groups": 1,
+          "t_in": 75,
+          "t_out": 75,
+          "params": 2080,
+          "macs": 153600
+        },
+        {
+          "name": "avgpool",
+          "type": "average_pool1d",
+          "kernel": 15,
+          "stride": 15,
+          "t_in": 75,
+          "t_out": 5,
+          "params": 0,
+          "macs": 0
+        },
+        {
+          "name": "gmp",
+          "type": "global_max_pool1d",
+          "in": 32,
+          "bins": 5,
+          "out": 32,
+          "params": 0,
+          "macs": 0
+        },
+        {
+          "name": "head",
+          "type": "linear_1x1",
+          "in": 32,
+          "out": 5,
+          "params": 165,
+          "macs": 160
+        }
+      ]
+    },
+    "n_params_train": 3877,
+    "checkpoint": "ml/results/models/cnn/iir/ds_cnn_s0.pt",
+    "fixed_bundle": "ml/results/models/cnn/iir/ds_cnn_s0_fixed.npz",
+    "fixed_meta": "ml/results/models/cnn/iir/ds_cnn_s0_fixed.json"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "model": "snn",
+  "condition": "iir",
+  "config_name": "snn_64",
+  "config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "seed": 0,
+  "encoding": {
+    "mode": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+    "time_steps": 50,
+    "theta_i": 19,
+    "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+  },
+  "qmodel": {
+    "kind": "snn_fixed_class_scale128",
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "weight_bits": 16,
+    "bias_bits": 16,
+    "weight_scale": 128,
+    "act_bits": 32,
+    "shift": 7,
+    "beta_q": 115,
+    "beta_out_q": 128,
+    "beta_frac": 7,
+    "threshold": 0.3,
+    "threshold_q": [
+      38,
+      38
+    ],
+    "reset": "subtract",
+    "reset_timing": "immediate",
+    "comparison": ">=",
+    "readout": "spike_count",
+    "readout_threshold": 1.0,
+    "readout_threshold_q": 128,
+    "quantization": {
+      "scheme": "lecture8_scale128_int16_weights_int32_accum_shift7",
+      "per_layer_scaling": false,
+      "n_saturated_weights": 0,
+      "n_saturated_biases": 0,
+      "max_abs_weight": 1.3315138816833496,
+      "max_abs_bias": 0.4392983317375183
+    },
+    "config": {
+      "hidden": [
+        64,
+        64
+      ],
+      "beta": 0.9,
+      "beta_out": 1.0,
+      "threshold": 0.3,
+      "reset": "subtract",
+      "readout": "spike_count",
+      "readout_threshold": 1.0
+    },
+    "layers": [
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          64,
+          12
+        ],
+        "b_shape": [
+          64
+        ],
+        "weight_tensor": "l1_w",
+        "bias_tensor": "l1_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          64,
+          64
+        ],
+        "b_shape": [
+          64
+        ],
+        "weight_tensor": "l2_w",
+        "bias_tensor": "l2_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          5,
+          64
+        ],
+        "b_shape": [
+          5
+        ],
+        "weight_tensor": "l3_w",
+        "bias_tensor": "l3_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      }
+    ]
+  },
+  "note": "single-baseline class-PTQ bundle (final freeze in ml/weights/)"
+}

@@ -1,0 +1,97 @@
+{
+  "spec": {
+    "project": "gesture_snn_raw_replay",
+    "model": "snn",
+    "filter": "raw",
+    "source": "replay",
+    "has_ring1": false,
+    "expected_variant_id": 1196621841,
+    "expected_variant_id_hex": "0x47530011"
+  },
+  "stage": "full",
+  "result_dir": "results/vivado/gesture_snn_raw_replay",
+  "log": "results/vivado/logs/gesture_snn_raw_replay_full.log",
+  "log_meta": {
+    "log_exists": true,
+    "bd_validated": true,
+    "bd_project": "gesture_snn_raw_replay",
+    "bd_model": "snn",
+    "bd_filter": "raw",
+    "bd_source": "replay",
+    "bd_has_ring1": false,
+    "build_done_line": {
+      "project": "gesture_snn_raw_replay",
+      "wns": "1.706",
+      "whs": "0.028"
+    },
+    "errors": []
+  },
+  "address_map": {
+    "segments": {
+      "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_model_core_Reg": {
+        "offset": "0x43C00000",
+        "range": "0x10000"
+      },
+      "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+        "offset": "0x40004000",
+        "range": "0x4000"
+      },
+      "/processing_system7_0/Data/SEG_u_pl_reg0": {
+        "offset": "0x43C10000",
+        "range": "0x1000"
+      }
+    },
+    "check": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "artifacts": {
+    "required": [
+      "gesture_snn_raw_replay_address_map.txt",
+      "gesture_snn_raw_replay_synth_utilization.rpt",
+      "gesture_snn_raw_replay_synth_utilization_hierarchical.rpt",
+      "gesture_snn_raw_replay_synth_timing_summary.rpt",
+      "gesture_snn_raw_replay.bit",
+      "gesture_snn_raw_replay.xsa",
+      "gesture_snn_raw_replay_utilization.rpt",
+      "gesture_snn_raw_replay_utilization_hierarchical.rpt",
+      "gesture_snn_raw_replay_timing_summary.rpt",
+      "gesture_snn_raw_replay_timing_setup.rpt",
+      "gesture_snn_raw_replay_timing_hold.rpt",
+      "gesture_snn_raw_replay_timing_slack.txt",
+      "gesture_snn_raw_replay_clock_utilization.rpt",
+      "gesture_snn_raw_replay_route_status.rpt",
+      "gesture_snn_raw_replay_drc.rpt",
+      "gesture_snn_raw_replay_power.rpt"
+    ],
+    "missing": [],
+    "empty": []
+  },
+  "timing": {
+    "wns_ns": 1.706,
+    "whs_ns": 0.028,
+    "timing_met": true
+  },
+  "utilization": {
+    "lut": 8260,
+    "ff": 9585,
+    "bram": 18,
+    "dsp": 1,
+    "io": 0,
+    "bufg": 1
+  },
+  "xsa_entries": 25,
+  "xsa_has_bit": true,
+  "errors": [],
+  "pass": true,
+  "return_code": 0
+}

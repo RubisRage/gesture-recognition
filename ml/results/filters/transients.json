@@ -1,0 +1,194 @@
+{
+  "impulse_response": {
+    "fir": {
+      "init": "zero",
+      "peak_counts_for_10000_input": 3361,
+      "last_nonzero_sample": 54,
+      "nonzero_samples": 55,
+      "last_abs_ge_1count_sample": 54,
+      "tail_max_abs_counts_after_200": 0
+    },
+    "iir": {
+      "init": "zero",
+      "peak_counts_for_10000_input": 3284,
+      "last_nonzero_sample": 1999,
+      "nonzero_samples": 1342,
+      "last_abs_ge_1count_sample": 1999,
+      "tail_max_abs_counts_after_200": 1
+    }
+  },
+  "step_response": {
+    "fir": {
+      "init": "zero",
+      "target_value": 10000,
+      "settling_samples_1pct": 42,
+      "settling_ms_1pct": 403.84615384615387,
+      "settling_samples_0.1pct": 52,
+      "settling_ms_0.1pct": 500.0,
+      "settling_samples_1count": 54,
+      "settling_ms_1count": 519.2307692307693,
+      "final_value": 10000
+    },
+    "iir": {
+      "init": "zero",
+      "target_value": 10000,
+      "settling_samples_1pct": 14,
+      "settling_ms_1pct": 134.6153846153846,
+      "settling_samples_0.1pct": 21,
+      "settling_ms_0.1pct": 201.92307692307693,
+      "settling_samples_1count": 26,
+      "settling_ms_1count": 250.0,
+      "final_value": 9999
+    }
+  },
+  "zero_vs_warm": {
+    "fir": {
+      "definition": "difference between zero-initialised and warm-initialised fixed-point filtering of the same recording (start-up step from 0 to the sensor DC level: gravity ~8192 counts on az, gyro bias). This is the transient removed by the warm start.",
+      "by_split": {
+        "train": {
+          "n_recordings": 980,
+          "samples_diff_gt_1count_median": 54.0,
+          "samples_diff_gt_1count_p90": 54.0,
+          "samples_diff_gt_1count_max": 54,
+          "samples_diff_gt_1count_ms_median": 519.2307692307693,
+          "max_abs_diff_counts": 15366.0,
+          "max_abs_diff_gyro_counts": 15366.0,
+          "max_abs_diff_accel_counts": 13384.0,
+          "rms_diff_counts_median": 1109.2985357014827,
+          "rms_diff_counts_max": 3129.85927613332,
+          "frac_samples_diff_gt_1count_median": 0.22641608944833164,
+          "raw_abs_max_counts": 32764.0
+        },
+        "val": {
+          "n_recordings": 494,
+          "samples_diff_gt_1count_median": 54.0,
+          "samples_diff_gt_1count_p90": 54.0,
+          "samples_diff_gt_1count_max": 54,
+          "samples_diff_gt_1count_ms_median": 519.2307692307693,
+          "max_abs_diff_counts": 10565.0,
+          "max_abs_diff_gyro_counts": 4170.0,
+          "max_abs_diff_accel_counts": 10565.0,
+          "rms_diff_counts_median": 1138.5066703782782,
+          "rms_diff_counts_max": 1949.7547020223474,
+          "frac_samples_diff_gt_1count_median": 0.23736378390911198,
+          "raw_abs_max_counts": 32764.0
+        }
+      }
+    },
+    "iir": {
+      "definition": "difference between zero-initialised and warm-initialised fixed-point filtering of the same recording (start-up step from 0 to the sensor DC level: gravity ~8192 counts on az, gyro bias). This is the transient removed by the warm start.",
+      "by_split": {
+        "train": {
+          "n_recordings": 980,
+          "samples_diff_gt_1count_median": 26.0,
+          "samples_diff_gt_1count_p90": 29.0,
+          "samples_diff_gt_1count_max": 33,
+          "samples_diff_gt_1count_ms_median": 250.0,
+          "max_abs_diff_counts": 14009.0,
+          "max_abs_diff_gyro_counts": 14009.0,
+          "max_abs_diff_accel_counts": 12202.0,
+          "rms_diff_counts_median": 329.14806918081865,
+          "rms_diff_counts_max": 928.6880159338907,
+          "frac_samples_diff_gt_1count_median": 0.10416666666666667,
+          "raw_abs_max_counts": 32764.0
+        },
+        "val": {
+          "n_recordings": 494,
+          "samples_diff_gt_1count_median": 26.0,
+          "samples_diff_gt_1count_p90": 29.0,
+          "samples_diff_gt_1count_max": 36,
+          "samples_diff_gt_1count_ms_median": 250.0,
+          "max_abs_diff_counts": 9632.0,
+          "max_abs_diff_gyro_counts": 3802.0,
+          "max_abs_diff_accel_counts": 9632.0,
+          "rms_diff_counts_median": 337.8349831720371,
+          "rms_diff_counts_max": 578.5097051600787,
+          "frac_samples_diff_gt_1count_median": 0.10762331838565023,
+          "raw_abs_max_counts": 32764.0
+        }
+      }
+    }
+  },
+  "warm_start_memory": {
+    "fir": {
+      "samples": 54,
+      "ms": 519.2307692307693,
+      "basis": "exact FIR memory: y[n] uses x[n-54..n]; y[54] is the first output that does not use the preloaded constant"
+    },
+    "iir": {
+      "samples": 36,
+      "ms": 346.15384615384613,
+      "basis": "max over train/val recordings of the last sample where zero-init and warm-init differ by > 1 count: response to a full-scale initial-state step has decayed below 1 count (poles max |p| = 0.733)"
+    }
+  },
+  "windows_starting_in_initialization_region": {
+    "fir": {
+      "train": {
+        "memory_length_samples": 54,
+        "n_windows": 3387,
+        "n_windows_start_in_region": 1497,
+        "frac_windows_start_in_region": 0.4419840566873339,
+        "n_gesture_windows": 2171,
+        "n_gesture_windows_start_in_region": 945,
+        "frac_gesture_windows_start_in_region": 0.43528327959465685,
+        "note": "windows whose first samples lie in the filter memory region after the start of a recording (initialization = constant x[0] assumed before t=0); in live operation the filters run continuously so this region exists only after a filter reset"
+      },
+      "val": {
+        "memory_length_samples": 54,
+        "n_windows": 2273,
+        "n_windows_start_in_region": 950,
+        "frac_windows_start_in_region": 0.4179498460184778,
+        "n_gesture_windows": 1732,
+        "n_gesture_windows_start_in_region": 664,
+        "frac_gesture_windows_start_in_region": 0.3833718244803695,
+        "note": "windows whose first samples lie in the filter memory region after the start of a recording (initialization = constant x[0] assumed before t=0); in live operation the filters run continuously so this region exists only after a filter reset"
+      }
+    },
+    "iir": {
+      "train": {
+        "memory_length_samples": 36,
+        "n_windows": 3387,
+        "n_windows_start_in_region": 848,
+        "frac_windows_start_in_region": 0.2503690581635666,
+        "n_gesture_windows": 2171,
+        "n_gesture_windows_start_in_region": 474,
+        "frac_gesture_windows_start_in_region": 0.21833256563795486,
+        "note": "windows whose first samples lie in the filter memory region after the start of a recording (initialization = constant x[0] assumed before t=0); in live operation the filters run continuously so this region exists only after a filter reset"
+      },
+      "val": {
+        "memory_length_samples": 36,
+        "n_windows": 2273,
+        "n_windows_start_in_region": 605,
+        "frac_windows_start_in_region": 0.26616805983282005,
+        "n_gesture_windows": 1732,
+        "n_gesture_windows_start_in_region": 407,
+        "frac_gesture_windows_start_in_region": 0.23498845265588914,
+        "note": "windows whose first samples lie in the filter memory region after the start of a recording (initialization = constant x[0] assumed before t=0); in live operation the filters run continuously so this region exists only after a filter reset"
+      }
+    }
+  },
+  "active_start_distribution": {
+    "train": {
+      "n_gesture_recordings": 795,
+      "min": 0,
+      "p10": 0.0,
+      "median": 44.0,
+      "p90": 65.0,
+      "max": 155,
+      "frac_active_start_zero": 0.11069182389937107,
+      "n_active_start_lt_54": 585,
+      "n_active_start_lt_36": 265
+    },
+    "val": {
+      "n_gesture_recordings": 397,
+      "min": 0,
+      "p10": 0.0,
+      "median": 22.0,
+      "p90": 50.0,
+      "max": 102,
+      "frac_active_start_zero": 0.11083123425692695,
+      "n_active_start_lt_54": 372,
+      "n_active_start_lt_36": 279
+    }
+  }
+}

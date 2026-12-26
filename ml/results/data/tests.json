@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "n_tests": 10,
+  "tests": [
+    {
+      "test": "test_constants",
+      "passed": true,
+      "detail": "W=150 (1.442 s), hop=25 (0.240 s)"
+    },
+    {
+      "test": "test_loading_and_units",
+      "passed": true,
+      "detail": "circle_001 shape=(189, 6); idle_001 mean |accel|=0.989 g"
+    },
+    {
+      "test": "test_activity_threshold_consistency",
+      "passed": true,
+      "detail": "max kept idle active_frac=0.0444 < 0.05 < min gesture=0.2143"
+    },
+    {
+      "test": "test_idle_rule_matches_saved_and_audit",
+      "passed": true,
+      "detail": "excluded=44 kept=415 (incl. 60 recorded idle); max kept active_frac=0.0444 < 0.05 < min excluded=0.0522; matches 1.1 audit list"
+    },
+    {
+      "test": "test_split_integrity",
+      "passed": true,
+      "detail": "kept=2246 excluded=44; users unique to one split"
+    },
+    {
+      "test": "test_window_placement_and_counts",
+      "passed": true,
+      "detail": "recordings checked=2246, windows=9672, padded recordings=46"
+    },
+    {
+      "test": "test_extraction_and_mirror_padding",
+      "passed": true,
+      "detail": "mirror indexing verified; padded example session_john/circle/circle_003 n=121; windows=(3, 150, 6)"
+    },
+    {
+      "test": "test_normalization_train_only",
+      "passed": true,
+      "detail": "train-only fit reproduced (n=257274 samples, 1280 recordings); all-split mean differs by 2.853"
+    },
+    {
+      "test": "test_rotation_augmentation",
+      "passed": true,
+      "detail": "200 SO(3) matrices verified; norm-preserving; commutes with causal per-channel IIR; deterministic"
+    },
+    {
+      "test": "test_window_analysis_consistency",
+      "passed": true,
+      "detail": "window_analysis.json consistent: W=150 windows=9672 padded=46"
+    }
+  ]
+}

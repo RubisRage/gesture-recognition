@@ -1,0 +1,41 @@
+
+=== Vivado verification summary ===
++ /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/.venv/bin/python /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/scripts/build_phase3_vivado.py --verify-only
+
+Wrote results/vivado/phase3_vivado_summary.json and .md
+gesture_cnn_raw_live           PASS
+gesture_cnn_raw_replay         PASS
+gesture_cnn_fir_live           PASS
+gesture_cnn_fir_replay         PASS
+gesture_cnn_iir_live           PASS
+gesture_cnn_iir_replay         PASS
+gesture_snn_raw_live           PASS
+gesture_snn_raw_replay         PASS
+gesture_snn_fir_live           PASS
+gesture_snn_fir_replay         PASS
+gesture_snn_iir_live           PASS
+gesture_snn_iir_replay         PASS
+
+=== Vitis verification summary ===
++ /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/.venv/bin/python /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/scripts/build_phase3_vitis.py --verify-only
+verified 12 ELF(s)
+
+=== Host protocol/reference tests ===
++ /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/.venv/bin/python /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/host/test_gesture_host.py
+[PASS] test_framing_matches_recorder: request/response bytes identical to recorder; parser junk/CRC handling OK
+[PASS] test_protocol_header_parity: 87 defines + 12 status bits + 12 variant IDs match C header
+[PASS] test_norm_constants_up_to_date: norm_constants.h matches ml/norm_stats.json via gen_firmware_assets.py --check
+[PASS] test_preprocessing_c_vs_python_bit_exact: 192 windows bit-exact across 3 conditions x input_f 7/8
+[PASS] test_snn_encoder_reference_matches_golden: 150 golden SNN vectors, 90000 spike bits match extractor
+[PASS] test_struct_pack_unpack_roundtrips: result/live_pred/mailbox/ring/summary/direct/mailbox sample codecs round-trip
+[PASS] test_client_flows_with_fake_board: ping/info/registers/direct/live(auto+stop)/replay(2 chunks)/ring flows OK
+
+7/7 tests passed
+
+=== Board verification summary collection ===
++ /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/.venv/bin/python /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/host/verify_phase3_board.py --summary-only
+summary: 12/12 variants PASS
+
+Wrote results/phase3_build_summary.json and results/phase3_build_summary.md
+
+Phase 3 build/report flow complete.

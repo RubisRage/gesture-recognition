@@ -1,0 +1,376 @@
+{
+  "variant": "gesture_snn_fir_live",
+  "spec": {
+    "project": "gesture_snn_fir_live",
+    "model": "snn",
+    "filter": "fir",
+    "source": "live",
+    "input_f": 7,
+    "variant_id": 1196621829,
+    "has_filter": true,
+    "has_ring1": true,
+    "has_live": true
+  },
+  "passed": true,
+  "n_tests": 8,
+  "n_passed": 8,
+  "tests": [
+    {
+      "test": "boot_info",
+      "passed": true,
+      "detail": "ping ok, info=gesture_snn_fir_live, variant_id=0x47530005, scratch ok",
+      "elapsed_s": 0.106
+    },
+    {
+      "test": "direct_golden_50",
+      "passed": true,
+      "detail": "all 50 frozen vectors match logits/pred/activity/encoder, flags=0 (2.1s)",
+      "elapsed_s": 2.147
+    },
+    {
+      "test": "direct_boundary_5",
+      "passed": true,
+      "detail": "5 boundary vectors match: all_zero, all_max, all_min, alternating_rails, edge_pattern",
+      "elapsed_s": 0.235
+    },
+    {
+      "test": "direct_repeat_and_guards",
+      "passed": true,
+      "detail": "4x back-to-back direct calls identical; guard-before/after/window flags all 0",
+      "elapsed_s": 0.128
+    },
+    {
+      "test": "command_gating",
+      "passed": true,
+      "detail": "variant-inappropriate commands rejected with ERR_CMD/ERR_STATE",
+      "elapsed_s": 0.043
+    },
+    {
+      "test": "filter_output_stall",
+      "passed": true,
+      "detail": "ring stall 1.5 s -> drops=94, overflow sticky set, filter_err=0, accepted seq gaps=[95], next valid sample and full accepted filtered stream bit-exact",
+      "elapsed_s": 2.886
+    },
+    {
+      "test": "live_acquire_10s",
+      "passed": true,
+      "detail": "11 s: 1138 samples (103.5 Hz), 40 windows, q verified on 35 retained windows, idle 40/40, counts reconciled, last-window software+direct match",
+      "elapsed_s": 11.805
+    },
+    {
+      "test": "live_filter_warm_cold_parity",
+      "passed": true,
+      "detail": "live fir warm/cold verified bit-exact over full short capture (258/258 samples)",
+      "elapsed_s": 5.594
+    }
+  ],
+  "evidence": {
+    "info": {
+      "variant_id": 1196621829,
+      "model": 1,
+      "filter": 1,
+      "source": 0,
+      "window": 150,
+      "hop": 25,
+      "input_f": 7,
+      "has_ring1": 1,
+      "has_filter": 1,
+      "has_live": 1,
+      "fw_version": 256,
+      "reserved": 0,
+      "project": "gesture_snn_fir_live"
+    },
+    "ping": {
+      "magic": 827540807,
+      "version": 256,
+      "fs": 104,
+      "n_ch": 6,
+      "period_us": 9615,
+      "build_id": 20261224,
+      "features": 0
+    },
+    "golden_pass": 50,
+    "golden_example": {
+      "idx": 0,
+      "pred": 0,
+      "logits": [
+        17,
+        0,
+        10,
+        16,
+        10
+      ]
+    },
+    "boundary": [
+      {
+        "name": "all_zero",
+        "pred": 1,
+        "logits": [
+          11,
+          39,
+          2,
+          26,
+          4
+        ]
+      },
+      {
+        "name": "all_max",
+        "pred": 1,
+        "logits": [
+          11,
+          35,
+          3,
+          23,
+          4
+        ]
+      },
+      {
+        "name": "all_min",
+        "pred": 1,
+        "logits": [
+          12,
+          35,
+          3,
+          24,
+          5
+        ]
+      },
+      {
+        "name": "alternating_rails",
+        "pred": 3,
+        "logits": [
+          16,
+          0,
+          16,
+          23,
+          1
+        ]
+      },
+      {
+        "name": "edge_pattern",
+        "pred": 2,
+        "logits": [
+          18,
+          0,
+          23,
+          22,
+          4
+        ]
+      }
+    ],
+    "filter_output_stall": {
+      "src_count": 111,
+      "src_drop_snapshot": 94,
+      "filter_out_count": 111,
+      "ring0_write_count": 111,
+      "ring1_write_count": 111,
+      "ring0_wrap_count": 0,
+      "accepted_seq_gaps": [
+        95
+      ],
+      "accepted_last_seq": 204,
+      "filtered_exact_after_gap": true,
+      "next_valid_raw_sample": [
+        -11,
+        12,
+        -54,
+        -96,
+        -472,
+        -8221
+      ]
+    },
+    "live_acquire": {
+      "summary": {
+        "variant_id": 1196621829,
+        "duration_ms": 11000,
+        "elapsed_ms": 11000,
+        "stop_reason": 0,
+        "n_samples_written": 1138,
+        "n_samples_read": 1138,
+        "n_missing": 0,
+        "n_pending_unread": 0,
+        "n_gap_events": 0,
+        "n_windows_used": 40,
+        "n_windows_rejected": 0,
+        "n_predictions": 40,
+        "ring0_wrap_count": 1,
+        "ring1_wrap_count": 1,
+        "ring1_write_count": 1138,
+        "src_count": 1138,
+        "src_drop_count": 0,
+        "filter_out_count": 1138,
+        "filter_err_count": 0,
+        "status_final": 16,
+        "ctrl_final": 0,
+        "first_seq_read": 0,
+        "last_seq_read": 1137,
+        "reserved": 0
+      },
+      "pred_counts": {
+        "1": 40
+      },
+      "still_idle_dominant": true,
+      "ring_windows_q_verified": 35,
+      "raw_channel_means": [
+        -10.5634765625,
+        10.4931640625,
+        -52.869140625,
+        -92.2626953125,
+        -470.9306640625,
+        -8212.8037109375
+      ],
+      "raw_channel_maxabs": [
+        13.0,
+        14.0,
+        57.0,
+        118.0,
+        493.0,
+        8231.0
+      ],
+      "off_board_last_window": {
+        "software_pred": 1,
+        "software_logits": [
+          10,
+          37,
+          2,
+          24,
+          4
+        ],
+        "direct_core_pred": 1,
+        "direct_core_logits": [
+          10,
+          37,
+          2,
+          24,
+          4
+        ],
+        "board_pred": 1,
+        "board_logits": [
+          10,
+          37,
+          2,
+          24,
+          4
+        ]
+      },
+      "timing_us": {
+        "ring_read": {
+          "min": 53,
+          "median": 53,
+          "max": 323
+        },
+        "win_prep": {
+          "min": 391,
+          "median": 393,
+          "max": 397
+        },
+        "input_write": {
+          "min": 257,
+          "median": 257,
+          "max": 257
+        },
+        "core_exec": {
+          "min": 2628,
+          "median": 2628,
+          "max": 2628
+        },
+        "result_read": {
+          "min": 280,
+          "median": 280,
+          "max": 281
+        },
+        "uart_tx": {
+          "min": 8,
+          "median": 21147,
+          "max": 21147
+        },
+        "total": {
+          "min": 3609,
+          "median": 3611,
+          "max": 3883
+        }
+      },
+      "host_elapsed_s": 11.018872310000006,
+      "status_final": {
+        "variant_id": 1196621829,
+        "ctrl": 0,
+        "status": 16,
+        "status_clear": 0,
+        "mbox_w0": 0,
+        "mbox_w1": 0,
+        "mbox_w2": 0,
+        "mbox_push": 0,
+        "src_count": 1138,
+        "src_drop_count": 0,
+        "filter_busy_cycles": 217326,
+        "filter_last_latency": 182,
+        "filter_out_count": 1138,
+        "filter_err_count": 0,
+        "ring0_write_count": 1138,
+        "ring1_write_count": 1138,
+        "ring0_wrap_count": 1,
+        "ring1_wrap_count": 1,
+        "debug_cfg": 0,
+        "scratch": 0,
+        "status_bits": {
+          "src_ready": false,
+          "filter_busy": false,
+          "filter_warm_done": false,
+          "framing_error": false,
+          "live_fifo_empty": true,
+          "live_overflow": false,
+          "live_cfg_done": false,
+          "live_timeout": false,
+          "ring_stall": false,
+          "mbox_ready": false,
+          "mbox_overflow": false,
+          "live_busy": false
+        }
+      }
+    },
+    "live_filter_parity": {
+      "filter": "fir",
+      "warm": {
+        "n_samples": 258,
+        "exact": true,
+        "first_raw": [
+          -12,
+          11,
+          -52,
+          -92,
+          -473,
+          -8209
+        ],
+        "first_filtered": [
+          -12,
+          11,
+          -52,
+          -92,
+          -473,
+          -8209
+        ]
+      },
+      "cold": {
+        "n_samples": 258,
+        "exact": true,
+        "first_raw": [
+          -10,
+          11,
+          -53,
+          -80,
+          -476,
+          -8210
+        ],
+        "first_filtered": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-24T21:21:28.321650+00:00"
+}

@@ -1,0 +1,11 @@
+source,user,label,epoch_ms,rep,samples,dropped_rows,still_check,glitches_256,mean_accel_g,output,status
+stroke/stroke_chris_1796660750446_r043.csv,chris,stroke,1796660750446,43,12,0,,,,,skipped: 12 samples < 104
+triangle/triangle_chris_1796661397281_r038.csv,chris,triangle,1796661397281,38,16,0,,,,,skipped: 16 samples < 104
+triangle/triangle_chris_1796661447778_r054.csv,chris,triangle,1796661447778,54,13,0,,,,,skipped: 13 samples < 104
+idle/idle_igor_1796732710880_r088.csv,igor,idle,1796732710880,88,51,0,,,,,skipped: 51 samples < 104
+stroke/stroke_igor_1796733628592_r080.csv,igor,stroke,1796733628592,80,83,0,,,,,skipped: 83 samples < 104
+circle/circle_john_1796677442448_r005.csv,john,circle,1796677442448,5,96,0,,,,,skipped: 96 samples < 104
+circle/circle_john_1796677557936_r045.csv,john,circle,1796677557936,45,103,0,,,,,skipped: 103 samples < 104
+circle/circle_john_1796677624882_r063.csv,john,circle,1796677624882,63,80,0,,,,,skipped: 80 samples < 104
+square/square_john_1796677903494_r029.csv,john,square,1796677903494,29,103,0,,,,,skipped: 103 samples < 104
+square/square_john_1796678036720_r060.csv,john,square,1796678036720,60,66,0,,,,,skipped: 66 samples < 104

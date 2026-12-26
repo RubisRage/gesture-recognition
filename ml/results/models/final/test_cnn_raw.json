@@ -1,0 +1,181 @@
+{
+  "model": "cnn",
+  "condition": "raw",
+  "config_name": "ds_cnn",
+  "config": {
+    "conv_ch": 64,
+    "dw_ch": 64,
+    "pw_ch": 32,
+    "kernel": 3,
+    "maxpool": 2,
+    "avg_pool": 15,
+    "avg_bins": 5,
+    "pool": "max"
+  },
+  "seed": 1,
+  "test_split": {
+    "users": [
+      "igor"
+    ],
+    "n_windows": 2745,
+    "includes_idle": true
+  },
+  "metrics_float": {
+    "accuracy": 0.6171220400728598,
+    "macro_f1": 0.6087753806250643,
+    "per_class": {
+      "circle": {
+        "precision": 0.6375227686703097,
+        "recall": 0.6283662477558348,
+        "f1": 0.6329113924050633,
+        "support": 557
+      },
+      "idle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 626
+      },
+      "square": {
+        "precision": 0.7724137931034483,
+        "recall": 0.29906542056074764,
+        "f1": 0.43118383060635224,
+        "support": 749
+      },
+      "stroke": {
+        "precision": 0.42048517520215634,
+        "recall": 0.7188940092165899,
+        "f1": 0.5306122448979592,
+        "support": 217
+      },
+      "triangle": {
+        "precision": 0.3718371837183718,
+        "recall": 0.5671140939597316,
+        "f1": 0.4491694352159468,
+        "support": 596
+      }
+    },
+    "confusion_matrix": [
+      [
+        350,
+        0,
+        3,
+        12,
+        192
+      ],
+      [
+        0,
+        626,
+        0,
+        0,
+        0
+      ],
+      [
+        56,
+        0,
+        224,
+        107,
+        362
+      ],
+      [
+        16,
+        0,
+        28,
+        156,
+        17
+      ],
+      [
+        127,
+        0,
+        35,
+        96,
+        338
+      ]
+    ],
+    "n": 2745
+  },
+  "metrics_fixed": {
+    "accuracy": 0.6174863387978142,
+    "macro_f1": 0.6093023972511451,
+    "per_class": {
+      "circle": {
+        "precision": 0.6353790613718412,
+        "recall": 0.6319569120287253,
+        "f1": 0.6336633663366337,
+        "support": 557
+      },
+      "idle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 626
+      },
+      "square": {
+        "precision": 0.7708333333333334,
+        "recall": 0.2963951935914553,
+        "f1": 0.42815814850530376,
+        "support": 749
+      },
+      "stroke": {
+        "precision": 0.4243243243243243,
+        "recall": 0.7235023041474654,
+        "f1": 0.534923339011925,
+        "support": 217
+      },
+      "triangle": {
+        "precision": 0.37265711135611906,
+        "recall": 0.5671140939597316,
+        "f1": 0.44976713240186295,
+        "support": 596
+      }
+    },
+    "confusion_matrix": [
+      [
+        352,
+        0,
+        3,
+        11,
+        191
+      ],
+      [
+        0,
+        626,
+        0,
+        0,
+        0
+      ],
+      [
+        60,
+        0,
+        222,
+        106,
+        361
+      ],
+      [
+        15,
+        0,
+        28,
+        157,
+        17
+      ],
+      [
+        127,
+        0,
+        35,
+        96,
+        338
+      ]
+    ],
+    "n": 2745
+  },
+  "quantization_gap": {
+    "accuracy": 0.00036429872495447047,
+    "macro_f1": 0.0005270166260807896
+  },
+  "float_fixed_agreement": 0.9959927140255009,
+  "software_cpu_timing_ms_per_window": {
+    "float": 0.04944065865108027,
+    "fixed": 2.4550436663031894,
+    "note": "software CPU reference (PyTorch), NOT FPGA timing"
+  }
+}

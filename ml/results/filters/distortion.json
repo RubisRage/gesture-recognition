@@ -1,0 +1,296 @@
+{
+  "theoretical": {
+    "fir_passband_ripple_db": 0.0915921708915339,
+    "fir_group_delay_samples": 27.0,
+    "fir_group_delay_variation_samples": 3.637978807091713e-12,
+    "iir_passband_gain_variation_db_0_15hz": 3.0102959945182968,
+    "iir_group_delay_min_samples": 2.6836324008742,
+    "iir_group_delay_max_samples": 4.800186540193408,
+    "iir_group_delay_variation_samples": 2.1165541393192084,
+    "iir_group_delay_variation_ms": 20.351482108838542
+  },
+  "sinusoid_probes": {
+    "1hz": {
+      "fir": {
+        "gain_db_fixed": -0.014771151713544227,
+        "gain_db_theory_q": -0.014801123575543937,
+        "phase_rad_fixed": -1.6312115831417142,
+        "phase_rad_theory_q": -1.6312115701331618,
+        "phase_error_fixed_vs_theory_rad": -1.3008552445554576e-08,
+        "delay_gain_phase_mod_period_samples_fixed": 27.000000215319044,
+        "delay_gain_phase_mod_period_samples_theory_q": 27.0,
+        "delay_mod_period_samples": 104.0,
+        "delay_group_theory_samples": 27.0,
+        "fixed_vs_quant_float_rms_counts": 0.2802900527532113,
+        "fixed_vs_quant_float_max_abs_counts": 0.48468017578125,
+        "quant_float_vs_float_gain_db": -0.00014012625569166187,
+        "gain_error_fixed_vs_theory_db": 2.9971861999709623e-05,
+        "delay_error_fixed_vs_theory_samples": 2.1531904411473815e-07
+      },
+      "iir": {
+        "gain_db_fixed": -2.4977705919909677e-05,
+        "gain_db_theory_q": -2.7864219816799008e-06,
+        "phase_rad_fixed": -0.16230635397924617,
+        "phase_rad_theory_q": -0.16226770565803608,
+        "phase_error_fixed_vs_theory_rad": -3.864832121011737e-05,
+        "delay_gain_phase_mod_period_samples_fixed": 2.6865132872260746,
+        "delay_gain_phase_mod_period_samples_theory_q": 2.6858735758043446,
+        "delay_mod_period_samples": 104.0,
+        "delay_group_theory_samples": 2.6903784643414497,
+        "fixed_vs_quant_float_rms_counts": 0.6990472909626875,
+        "fixed_vs_quant_float_max_abs_counts": 1.5647262184356805,
+        "quant_float_vs_float_gain_db": -2.684633628124032e-06,
+        "gain_error_fixed_vs_theory_db": -2.2191283938229775e-05,
+        "delay_error_fixed_vs_theory_samples": 0.0006397114217305263
+      }
+    },
+    "5hz": {
+      "fir": {
+        "gain_db_fixed": -0.01948934910728007,
+        "gain_db_theory_q": -0.01943712051846091,
+        "phase_rad_fixed": -1.8728724762540983,
+        "phase_rad_theory_q": -1.8728725434862232,
+        "phase_error_fixed_vs_theory_rad": 6.723212516798161e-08,
+        "delay_gain_phase_mod_period_samples_fixed": 6.1999997774332405,
+        "delay_gain_phase_mod_period_samples_theory_q": 6.200000000000001,
+        "delay_mod_period_samples": 20.8,
+        "delay_group_theory_samples": 26.99999999999909,
+        "fixed_vs_quant_float_rms_counts": 0.32687565851947536,
+        "fixed_vs_quant_float_max_abs_counts": 0.4927978515625,
+        "quant_float_vs_float_gain_db": 0.0004962444390176637,
+        "gain_error_fixed_vs_theory_db": -5.222858881916148e-05,
+        "delay_error_fixed_vs_theory_samples": -2.2256676114519176e-07
+      },
+      "iir": {
+        "gain_db_fixed": -0.0005533886959453328,
+        "gain_db_theory_q": -0.00045983127300834944,
+        "phase_rad_fixed": -0.8286272678975197,
+        "phase_rad_theory_q": -0.8286430848127077,
+        "phase_error_fixed_vs_theory_rad": 1.581691518775403e-05,
+        "delay_gain_phase_mod_period_samples_fixed": 2.743106613865747,
+        "delay_gain_phase_mod_period_samples_theory_q": 2.743158974542669,
+        "delay_mod_period_samples": 20.8,
+        "delay_group_theory_samples": 2.87003289069429,
+        "fixed_vs_quant_float_rms_counts": 0.5275280932206744,
+        "fixed_vs_quant_float_max_abs_counts": 1.2294028313535819,
+        "quant_float_vs_float_gain_db": -6.438585801164406e-05,
+        "gain_error_fixed_vs_theory_db": -9.355742293698331e-05,
+        "delay_error_fixed_vs_theory_samples": -5.2360676921203614e-05
+      }
+    },
+    "10hz": {
+      "fir": {
+        "gain_db_fixed": -0.02344337390431411,
+        "gain_db_theory_q": -0.023576551039487612,
+        "phase_rad_fixed": 2.5374402387116315,
+        "phase_rad_theory_q": 2.53744022020714,
+        "phase_error_fixed_vs_theory_rad": 1.8504491272690904e-08,
+        "delay_gain_phase_mod_period_samples_fixed": -4.2000000306288445,
+        "delay_gain_phase_mod_period_samples_theory_q": -4.199999999999999,
+        "delay_mod_period_samples": 10.4,
+        "delay_group_theory_samples": 27.00000000000091,
+        "fixed_vs_quant_float_rms_counts": 0.2774787426583826,
+        "fixed_vs_quant_float_max_abs_counts": 0.481964111328125,
+        "quant_float_vs_float_gain_db": 0.000882725120707127,
+        "gain_error_fixed_vs_theory_db": 0.00013317713517350255,
+        "delay_error_fixed_vs_theory_samples": -3.0628845056675785e-08
+      },
+      "iir": {
+        "gain_db_fixed": -0.12089627778884414,
+        "gain_db_theory_q": -0.12072060781501248,
+        "phase_rad_fixed": -1.8003753673859002,
+        "phase_rad_theory_q": -1.8003840275452254,
+        "phase_error_fixed_vs_theory_rad": 8.660159325252375e-06,
+        "delay_gain_phase_mod_period_samples_fixed": 2.9800018470596723,
+        "delay_gain_phase_mod_period_samples_theory_q": 2.9800161814541837,
+        "delay_mod_period_samples": 10.4,
+        "delay_group_theory_samples": 3.7450140303819808,
+        "fixed_vs_quant_float_rms_counts": 0.526625590497219,
+        "fixed_vs_quant_float_max_abs_counts": 1.2203281016873007,
+        "quant_float_vs_float_gain_db": -0.0001802401348207731,
+        "gain_error_fixed_vs_theory_db": -0.0001756699738316575,
+        "delay_error_fixed_vs_theory_samples": -1.4334394511603799e-05
+      }
+    },
+    "13hz": {
+      "fir": {
+        "gain_db_fixed": -0.045905198785253364,
+        "gain_db_theory_q": -0.0458352997012704,
+        "phase_rad_fixed": -2.3561944901924288,
+        "phase_rad_theory_q": -2.356194490192347,
+        "phase_error_fixed_vs_theory_rad": -8.178449211906142e-14,
+        "delay_gain_phase_mod_period_samples_fixed": 3.0000000000001066,
+        "delay_gain_phase_mod_period_samples_theory_q": 3.000000000000002,
+        "delay_mod_period_samples": 8.0,
+        "delay_group_theory_samples": 27.0,
+        "fixed_vs_quant_float_rms_counts": 0.2056715146097609,
+        "fixed_vs_quant_float_max_abs_counts": 0.3214111328125,
+        "quant_float_vs_float_gain_db": 0.0012200682426219934,
+        "gain_error_fixed_vs_theory_db": -6.989908398296468e-05,
+        "delay_error_fixed_vs_theory_samples": 1.0413124951207025e-13
+      },
+      "iir": {
+        "gain_db_fixed": -1.0532683549940036,
+        "gain_db_theory_q": -1.0529382259785627,
+        "phase_rad_fixed": -2.566483123118778,
+        "phase_rad_theory_q": -2.566405757457057,
+        "phase_error_fixed_vs_theory_rad": -7.736566172076233e-05,
+        "delay_gain_phase_mod_period_samples_fixed": 3.267747803250231,
+        "delay_gain_phase_mod_period_samples_theory_q": 3.2676492982303236,
+        "delay_mod_period_samples": 8.0,
+        "delay_group_theory_samples": 4.676996334281853,
+        "fixed_vs_quant_float_rms_counts": 0.5346850489978048,
+        "fixed_vs_quant_float_max_abs_counts": 0.8479354583005261,
+        "quant_float_vs_float_gain_db": -0.00014174605748698823,
+        "gain_error_fixed_vs_theory_db": -0.00033012901544093864,
+        "delay_error_fixed_vs_theory_samples": 9.850501990747803e-05
+      }
+    },
+    "15hz": {
+      "fir": {
+        "gain_db_fixed": -0.05597259999719272,
+        "gain_db_theory_q": -0.056103022468701684,
+        "phase_rad_fixed": 0.664567679644351,
+        "phase_rad_theory_q": 0.6645676767209223,
+        "phase_error_fixed_vs_theory_rad": 2.9234286577337277e-09,
+        "delay_gain_phase_mod_period_samples_fixed": -0.7333333365592668,
+        "delay_gain_phase_mod_period_samples_theory_q": -0.7333333333333384,
+        "delay_mod_period_samples": 6.933333333333334,
+        "delay_group_theory_samples": 26.99999999999818,
+        "fixed_vs_quant_float_rms_counts": 0.2990696562363276,
+        "fixed_vs_quant_float_max_abs_counts": 0.494598388671875,
+        "quant_float_vs_float_gain_db": 0.0005523652297729712,
+        "gain_error_fixed_vs_theory_db": 0.0001304224715089619,
+        "delay_error_fixed_vs_theory_samples": -3.225928310140137e-09
+      },
+      "iir": {
+        "gain_db_fixed": -3.0099933359876667,
+        "gain_db_theory_q": -3.0102959945182968,
+        "phase_rad_fixed": 3.1415172145315626,
+        "phase_rad_theory_q": 3.141473840060639,
+        "phase_error_fixed_vs_theory_rad": 4.337447092358703e-05,
+        "delay_gain_phase_mod_period_samples_fixed": -3.466583421606798,
+        "delay_gain_phase_mod_period_samples_theory_q": -3.4665355589940674,
+        "delay_mod_period_samples": 6.933333333333334,
+        "delay_group_theory_samples": 4.694704066670056,
+        "fixed_vs_quant_float_rms_counts": 0.6283378062569854,
+        "fixed_vs_quant_float_max_abs_counts": 1.597017440707532,
+        "quant_float_vs_float_gain_db": 3.81180397115688e-06,
+        "gain_error_fixed_vs_theory_db": 0.0003026585306300511,
+        "delay_error_fixed_vs_theory_samples": -4.7862612730292973e-05
+      }
+    }
+  },
+  "delay_alignment": {
+    "fir": {
+      "n_gesture_recordings": 1164,
+      "lag_samples_mean": 27.0,
+      "lag_samples_median": 27.0,
+      "lag_samples_std": 0.0,
+      "lag_samples_min": 27.0,
+      "lag_samples_max": 27.0,
+      "lag_s_mean": 0.25961538461538464,
+      "lag_s_median": 0.25961538461538464,
+      "theoretical_group_delay_samples": 27.0,
+      "by_split": {
+        "train": {
+          "n_recordings": 773,
+          "lag_samples_mean": 27.0,
+          "lag_samples_std": 0.0,
+          "lag_samples_median": 27.0,
+          "lag_samples_min": 27.0,
+          "lag_samples_max": 27.0,
+          "residual_rel_rms_median": 0.0102980587946679,
+          "residual_rel_rms_mean": 0.01137219468957289
+        },
+        "val": {
+          "n_recordings": 391,
+          "lag_samples_mean": 27.0,
+          "lag_samples_std": 0.0,
+          "lag_samples_median": 27.0,
+          "lag_samples_min": 27.0,
+          "lag_samples_max": 27.0,
+          "residual_rel_rms_median": 0.012733718021816907,
+          "residual_rel_rms_mean": 0.014589287696622894
+        }
+      },
+      "note": "lag = integer shift d minimising RMS(raw[n] - filtered[n+d]) over the gesture active interval (all channels, physical units); residual_rel_rms is the RMS difference at that lag divided by raw RMS"
+    },
+    "iir": {
+      "n_gesture_recordings": 1164,
+      "lag_samples_mean": 3.0,
+      "lag_samples_median": 3.0,
+      "lag_samples_std": 0.0,
+      "lag_samples_min": 3.0,
+      "lag_samples_max": 3.0,
+      "lag_s_mean": 0.028846153846153848,
+      "lag_s_median": 0.028846153846153848,
+      "theoretical_group_delay_samples": 3.741909470533804,
+      "by_split": {
+        "train": {
+          "n_recordings": 773,
+          "lag_samples_mean": 3.0,
+          "lag_samples_std": 0.0,
+          "lag_samples_median": 3.0,
+          "lag_samples_min": 3.0,
+          "lag_samples_max": 3.0,
+          "residual_rel_rms_median": 0.026675584562433644,
+          "residual_rel_rms_mean": 0.02778579486099353
+        },
+        "val": {
+          "n_recordings": 391,
+          "lag_samples_mean": 3.0,
+          "lag_samples_std": 0.0,
+          "lag_samples_median": 3.0,
+          "lag_samples_min": 3.0,
+          "lag_samples_max": 3.0,
+          "residual_rel_rms_median": 0.025959196960547496,
+          "residual_rel_rms_mean": 0.028129318495708974
+        }
+      },
+      "note": "lag = integer shift d minimising RMS(raw[n] - filtered[n+d]) over the gesture active interval (all channels, physical units); residual_rel_rms is the RMS difference at that lag divided by raw RMS"
+    }
+  },
+  "residual_vs_out_of_band_noise": {
+    "fir": {
+      "predicted_rms_fraction_from_out_of_band_noise": {
+        "train": {
+          "raw_power_fraction_above_20hz_amplitude": 0.015181186804831298,
+          "raw_power_fraction_above_20hz_by_group": {
+            "gyro": 0.015181041272242006,
+            "accel": 0.016954632377069467
+          }
+        },
+        "val": {
+          "raw_power_fraction_above_20hz_amplitude": 0.024834251569620273,
+          "raw_power_fraction_above_20hz_by_group": {
+            "gyro": 0.02483411264191829,
+            "accel": 0.026110970605676916
+          }
+        }
+      },
+      "measured_residual_median": 0.0102980587946679,
+      "note": "if the delay-aligned residual is dominated by removed out-of-band noise, the measured residual RMS fraction should be close to sqrt(power fraction > 20 Hz); excess indicates passband distortion (e.g. IIR droop near 13-15 Hz)"
+    },
+    "iir": {
+      "predicted_rms_fraction_from_out_of_band_noise": {
+        "train": {
+          "raw_power_fraction_above_20hz_amplitude": 0.015363365977421842,
+          "raw_power_fraction_above_20hz_by_group": {
+            "gyro": 0.015363205836651732,
+            "accel": 0.017331371370341738
+          }
+        },
+        "val": {
+          "raw_power_fraction_above_20hz_amplitude": 0.02559615476389993,
+          "raw_power_fraction_above_20hz_by_group": {
+            "gyro": 0.025595864905895514,
+            "accel": 0.028233722340940976
+          }
+        }
+      },
+      "measured_residual_median": 0.026675584562433644,
+      "note": "if the delay-aligned residual is dominated by removed out-of-band noise, the measured residual RMS fraction should be close to sqrt(power fraction > 20 Hz); excess indicates passband distortion (e.g. IIR droop near 13-15 Hz)"
+    }
+  }
+}

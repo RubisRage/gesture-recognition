@@ -1,0 +1,69 @@
+{
+  "schema": "gesture-hls-assets-test-v1",
+  "utc": "2026-12-24T17:39:27Z",
+  "pass": true,
+  "checks": {
+    "generator_check": {
+      "pass": true,
+      "stdout": "OK: 22 generated files up to date; 19 source files verified",
+      "stderr": ""
+    },
+    "deterministic_regeneration": {
+      "pass": true,
+      "files": 22
+    },
+    "generated_manifest": {
+      "pass": true,
+      "generated_files": 21,
+      "mismatches": []
+    },
+    "frozen_sources": {
+      "pass": true,
+      "sources": 19,
+      "protocol_version": "1.1",
+      "source_manifest_created_utc": "2026-12-24T16:37:45Z"
+    },
+    "vector_counts": {
+      "pass": true,
+      "counts": {
+        "cnn_vectors": {
+          "raw": 50,
+          "fir": 50,
+          "iir": 50
+        },
+        "snn_vectors": {
+          "raw": 50,
+          "fir": 50,
+          "iir": 50
+        },
+        "iir_cases": 6,
+        "boundary_vectors": {
+          "per_condition": 5,
+          "cases": [
+            "all_zero",
+            "all_max",
+            "all_min",
+            "alternating_rails",
+            "edge_pattern"
+          ]
+        },
+        "fixed_point": {
+          "shift": 803,
+          "floor": 152,
+          "div": 349,
+          "sat": 37,
+          "relu": 24
+        }
+      }
+    },
+    "header_smoke_compile": {
+      "pass": true,
+      "stderr": ""
+    },
+    "cpp_fixed_point_test": {
+      "pass": true,
+      "compile_stderr": "",
+      "stdout": "fixed_point round_shift_even             803 cases, 0 errors\nfixed_point floor_rshift                 152 cases, 0 errors\nfixed_point div_round_even               349 cases, 0 errors\nfixed_point sat_i16                      37 cases, 0 errors\nfixed_point sat_s24                      37 cases, 0 errors\nfixed_point sat_i32                      37 cases, 0 errors\nfixed_point q12_12_relu_to_q8_8          24 cases, 0 errors\ntest_fixed_point: PASS (0 total mismatches)"
+    }
+  }
+}

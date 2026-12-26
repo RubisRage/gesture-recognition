@@ -1,0 +1,1072 @@
+{
+  "fs_hz": 104.0,
+  "method": "Welch PSD (nperseg=64, hann, noverlap=32, density) of protocol regions; attenuation = 10*log10(integrated raw PSD / integrated filtered PSD) over the band; theoretical = raw PSD weighted by |H|^2; raw and filtered spans are delay-aligned (filtered[n+d] vs raw[n], d=27 FIR / 3 IIR) so both cover the same signal interval; stopband_attenuation_float_ref_db is the same measurement on the double-precision filter with quantized coefficients: its excess over theoretical is Welch spectral leakage from the passband; fixed_excess_over_float_ref_stopband_db is the excess caused by the fixed-point output (rounding noise floor = (1 LSB)^2/12/(fs/2))",
+  "stopband_hz": [
+    20.0,
+    52.0
+  ],
+  "passband_hz": [
+    0.0,
+    13.0
+  ],
+  "splits": {
+    "train": {
+      "gesture": {
+        "n_segments": 3975,
+        "groups": {
+          "fir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 16.92914349946146,
+              "attenuation_limit_from_output_rounding_db": 48.2056101986805,
+              "stopband_attenuation_float_ref_db": 31.365880848565677,
+              "fixed_excess_over_float_ref_stopband_db": 0.08941414934663798,
+              "leakage_excess_over_theory_db": 26.268230374443405,
+              "floor_limited": false,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 31.276466699219036,
+              "stopband_attenuation_theoretical_db": 57.63411122300908,
+              "stopband_attenuation_measured_minus_theory_db": -26.357644523790043,
+              "inband_gain_0_13hz_db": -0.018585958294935784,
+              "inband_gain_0_15hz_db": -0.018628181580206567,
+              "raw_out_of_band_power_fraction": 0.0002304640141095151,
+              "filtered_out_of_band_power_fraction": 1.725830296685668e-07,
+              "raw_out_of_band_fraction_db": -36.37396878056361,
+              "filtered_out_of_band_fraction_db": -67.63001911307036,
+              "subband_attenuation_measured_db": {
+                "20-26": 28.457802729072537,
+                "26-40": 34.38897870917697,
+                "40-52": 43.09419637144622
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 30.470213960453844,
+              "attenuation_limit_from_output_rounding_db": 51.18877292795992,
+              "stopband_attenuation_float_ref_db": 33.91262087601675,
+              "fixed_excess_over_float_ref_stopband_db": 13.19406190851068,
+              "leakage_excess_over_theory_db": 23.701679481747778,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 20.718558967506073,
+              "stopband_attenuation_theoretical_db": 57.61430035776453,
+              "stopband_attenuation_measured_minus_theory_db": -36.89574139025845,
+              "inband_gain_0_13hz_db": -0.022171034525676772,
+              "inband_gain_0_15hz_db": -0.022197109239893334,
+              "raw_out_of_band_power_fraction": 0.00028745955904157215,
+              "filtered_out_of_band_power_fraction": 2.449837374770175e-06,
+              "raw_out_of_band_fraction_db": -35.414232449585825,
+              "filtered_out_of_band_fraction_db": -56.108627440371286,
+              "subband_attenuation_measured_db": {
+                "20-26": 20.25571536222445,
+                "26-40": 20.446068548696243,
+                "40-52": 22.43061987432884
+              }
+            }
+          },
+          "iir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 28.587810808541292,
+              "attenuation_limit_from_output_rounding_db": 48.329473216371895,
+              "stopband_attenuation_float_ref_db": 19.74588851930988,
+              "fixed_excess_over_float_ref_stopband_db": 0.004226111479277783,
+              "leakage_excess_over_theory_db": 1.0862394279728436,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 19.741662407830603,
+              "stopband_attenuation_theoretical_db": 20.83212794728272,
+              "stopband_attenuation_measured_minus_theory_db": -1.0904655394521185,
+              "inband_gain_0_13hz_db": -0.002807332916793755,
+              "inband_gain_0_15hz_db": -0.0037613055769817384,
+              "raw_out_of_band_power_fraction": 0.00023602809357932986,
+              "filtered_out_of_band_power_fraction": 2.508424926807129e-06,
+              "raw_out_of_band_fraction_db": -36.27036301435245,
+              "filtered_out_of_band_fraction_db": -56.005988921890655,
+              "subband_attenuation_measured_db": {
+                "20-26": 16.339758560108628,
+                "26-40": 28.56896822460105,
+                "40-52": 45.84193010986805
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 35.88688073592886,
+              "attenuation_limit_from_output_rounding_db": 51.340173483168655,
+              "stopband_attenuation_float_ref_db": 20.056561706587267,
+              "fixed_excess_over_float_ref_stopband_db": 4.603268959347478,
+              "leakage_excess_over_theory_db": 0.8989821459716623,
+              "floor_limited": true,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 15.453292747239791,
+              "stopband_attenuation_theoretical_db": 20.955543852558932,
+              "stopband_attenuation_measured_minus_theory_db": -5.502251105319141,
+              "inband_gain_0_13hz_db": -0.004351499543410706,
+              "inband_gain_0_15hz_db": -0.005048035839500881,
+              "raw_out_of_band_power_fraction": 0.00030037643357670117,
+              "filtered_out_of_band_power_fraction": 8.571913231412727e-06,
+              "raw_out_of_band_fraction_db": -35.22334143469059,
+              "filtered_out_of_band_fraction_db": -50.6692223372323,
+              "subband_attenuation_measured_db": {
+                "20-26": 12.790522990155328,
+                "26-40": 18.80733466460027,
+                "40-52": 22.76157601930469
+              }
+            }
+          }
+        },
+        "channels": {
+          "fir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 30.454472416633223,
+              "stopband_attenuation_theoretical_db": 58.05617078002289,
+              "inband_gain_0_13hz_db": -0.018688201671815525
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 32.65682621564588,
+              "stopband_attenuation_theoretical_db": 57.357282257135566,
+              "inband_gain_0_13hz_db": -0.016323690791920163
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 29.968524722599696,
+              "stopband_attenuation_theoretical_db": 57.8749134955506,
+              "inband_gain_0_13hz_db": -0.019096065692440413
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 18.252390179040557,
+              "stopband_attenuation_theoretical_db": 57.543002142389135,
+              "inband_gain_0_13hz_db": -0.023684299880015677
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 23.497971958620386,
+              "stopband_attenuation_theoretical_db": 57.83765566120085,
+              "inband_gain_0_13hz_db": -0.020458897970565694
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 24.58051383734823,
+              "stopband_attenuation_theoretical_db": 57.60728032824285,
+              "inband_gain_0_13hz_db": -0.02045833233937717
+            }
+          },
+          "iir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 20.76745206642358,
+              "stopband_attenuation_theoretical_db": 21.963771026928693,
+              "inband_gain_0_13hz_db": 0.0008162234357249917
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 19.212023126978632,
+              "stopband_attenuation_theoretical_db": 20.242460190767563,
+              "inband_gain_0_13hz_db": -0.026430237234753767
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 20.176480847934393,
+              "stopband_attenuation_theoretical_db": 21.344884150863912,
+              "inband_gain_0_13hz_db": 0.0010022996212599817
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 13.251334872215018,
+              "stopband_attenuation_theoretical_db": 20.783799110379114,
+              "inband_gain_0_13hz_db": -0.0038294366555264372
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 18.582823660941926,
+              "stopband_attenuation_theoretical_db": 21.644656281262517,
+              "inband_gain_0_13hz_db": -0.0036472726112279576
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 18.536699551292607,
+              "stopband_attenuation_theoretical_db": 20.905650582538517,
+              "inband_gain_0_13hz_db": -0.005572421489198169
+            }
+          }
+        }
+      },
+      "idle": {
+        "n_segments": 185,
+        "groups": {
+          "fir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 0.5465538480122671,
+              "attenuation_limit_from_output_rounding_db": 28.905389203143447,
+              "stopband_attenuation_float_ref_db": 36.86160316853349,
+              "fixed_excess_over_float_ref_stopband_db": 8.50276781340231,
+              "leakage_excess_over_theory_db": 20.95944228091374,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 28.358835355131184,
+              "stopband_attenuation_theoretical_db": 57.82104544944723,
+              "stopband_attenuation_measured_minus_theory_db": -29.46221009431605,
+              "inband_gain_0_13hz_db": -0.015703863012171054,
+              "inband_gain_0_15hz_db": -0.0161306756438537,
+              "raw_out_of_band_power_fraction": 0.0035530022345991374,
+              "filtered_out_of_band_power_fraction": 5.233704613242857e-06,
+              "raw_out_of_band_fraction_db": -24.494045193686034,
+              "filtered_out_of_band_fraction_db": -52.81190792292,
+              "subband_attenuation_measured_db": {
+                "20-26": 29.254519581571536,
+                "26-40": 28.9695630338773,
+                "40-52": 26.70674916887423
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 1.2256003914150158,
+              "attenuation_limit_from_output_rounding_db": 34.45629186610171,
+              "stopband_attenuation_float_ref_db": 38.97064082372436,
+              "fixed_excess_over_float_ref_stopband_db": 5.739949349037666,
+              "leakage_excess_over_theory_db": 19.43868832089215,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 33.230691474686694,
+              "stopband_attenuation_theoretical_db": 58.40932914461651,
+              "stopband_attenuation_measured_minus_theory_db": -25.178637669929813,
+              "inband_gain_0_13hz_db": -0.013914503465300425,
+              "inband_gain_0_15hz_db": -0.014316867142113198,
+              "raw_out_of_band_power_fraction": 0.007737702236320701,
+              "filtered_out_of_band_power_fraction": 3.729252929755591e-06,
+              "raw_out_of_band_fraction_db": -21.1138798689327,
+              "filtered_out_of_band_fraction_db": -54.28378160411279,
+              "subband_attenuation_measured_db": {
+                "20-26": 32.32584994746337,
+                "26-40": 34.4978943586291,
+                "40-52": 32.998742915533775
+              }
+            }
+          },
+          "iir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 8.54655328741472,
+              "attenuation_limit_from_output_rounding_db": 29.9609051333885,
+              "stopband_attenuation_float_ref_db": 21.796767375911436,
+              "fixed_excess_over_float_ref_stopband_db": 0.38241552993765215,
+              "leakage_excess_over_theory_db": 0.7975053987700362,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 21.414351845973783,
+              "stopband_attenuation_theoretical_db": 22.59427277468147,
+              "stopband_attenuation_measured_minus_theory_db": -1.1799209287076877,
+              "inband_gain_0_13hz_db": -0.02626130953806004,
+              "inband_gain_0_15hz_db": -0.035230731544683924,
+              "raw_out_of_band_power_fraction": 0.0045956959704695375,
+              "filtered_out_of_band_power_fraction": 3.371225435259519e-05,
+              "raw_out_of_band_fraction_db": -23.376487099043,
+              "filtered_out_of_band_fraction_db": -44.7221220505373,
+              "subband_attenuation_measured_db": {
+                "20-26": 16.749664988464616,
+                "26-40": 28.900195722852985,
+                "40-52": 35.22184357607649
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 13.397427475949693,
+              "attenuation_limit_from_output_rounding_db": 35.60729260805281,
+              "stopband_attenuation_float_ref_db": 22.332573027518947,
+              "fixed_excess_over_float_ref_stopband_db": 0.12270789541583318,
+              "leakage_excess_over_theory_db": 0.7653426243301789,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 22.209865132103115,
+              "stopband_attenuation_theoretical_db": 23.097915651849128,
+              "stopband_attenuation_measured_minus_theory_db": -0.8880505197460131,
+              "inband_gain_0_13hz_db": -0.027623859821912802,
+              "inband_gain_0_15hz_db": -0.03628212024732579,
+              "raw_out_of_band_power_fraction": 0.010203651923452718,
+              "filtered_out_of_band_power_fraction": 6.27473741269982e-05,
+              "raw_out_of_band_fraction_db": -19.912443648703743,
+              "filtered_out_of_band_fraction_db": -42.024044439667094,
+              "subband_attenuation_measured_db": {
+                "20-26": 17.017800937571778,
+                "26-40": 30.17433319871102,
+                "40-52": 42.21745926626143
+              }
+            }
+          }
+        },
+        "channels": {
+          "fir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 29.558102178102498,
+              "stopband_attenuation_theoretical_db": 58.72547020240792,
+              "inband_gain_0_13hz_db": -0.013590227542100654
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 29.512769271896673,
+              "stopband_attenuation_theoretical_db": 57.16350193952934,
+              "inband_gain_0_13hz_db": -0.016098830958079024
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 22.569978355499686,
+              "stopband_attenuation_theoretical_db": 58.263208166180156,
+              "inband_gain_0_13hz_db": -0.017190713106926034
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 32.27849179176743,
+              "stopband_attenuation_theoretical_db": 58.46369333177514,
+              "inband_gain_0_13hz_db": -0.01520175097965244
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 31.97365979987513,
+              "stopband_attenuation_theoretical_db": 59.02166304063485,
+              "inband_gain_0_13hz_db": -0.01400502337941782
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 34.31059183646144,
+              "stopband_attenuation_theoretical_db": 58.19249748343739,
+              "inband_gain_0_13hz_db": -0.012773002741645055
+            }
+          },
+          "iir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 24.887405045485593,
+              "stopband_attenuation_theoretical_db": 25.821727500070125,
+              "inband_gain_0_13hz_db": -0.01716369060963629
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 19.28808501534875,
+              "stopband_attenuation_theoretical_db": 20.426549104634226,
+              "inband_gain_0_13hz_db": -0.05004825400053411
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 19.89636885890593,
+              "stopband_attenuation_theoretical_db": 22.242722454070343,
+              "inband_gain_0_13hz_db": -0.007319313678627102
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 21.903573043187933,
+              "stopband_attenuation_theoretical_db": 22.819612287756993,
+              "inband_gain_0_13hz_db": -0.009699906073713755
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 23.622970792087532,
+              "stopband_attenuation_theoretical_db": 24.451030232974023,
+              "inband_gain_0_13hz_db": -0.025920712855776167
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 21.99908624778096,
+              "stopband_attenuation_theoretical_db": 22.88957271709675,
+              "inband_gain_0_13hz_db": -0.04363119001245645
+            }
+          }
+        }
+      }
+    },
+    "val": {
+      "gesture": {
+        "n_segments": 1985,
+        "groups": {
+          "fir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 15.95125958523105,
+              "attenuation_limit_from_output_rounding_db": 48.585654443876436,
+              "stopband_attenuation_float_ref_db": 32.742563928456924,
+              "fixed_excess_over_float_ref_stopband_db": 0.10816906981153829,
+              "leakage_excess_over_theory_db": 24.293066881135598,
+              "floor_limited": false,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 32.634394858645386,
+              "stopband_attenuation_theoretical_db": 57.035630809592526,
+              "stopband_attenuation_measured_minus_theory_db": -24.40123595094714,
+              "inband_gain_0_13hz_db": -0.01700122182334726,
+              "inband_gain_0_15hz_db": -0.01713702821091756,
+              "raw_out_of_band_power_fraction": 0.000616733150711486,
+              "filtered_out_of_band_power_fraction": 3.3799661926178787e-07,
+              "raw_out_of_band_fraction_db": -32.09902706699164,
+              "filtered_out_of_band_fraction_db": -64.71087643637414,
+              "subband_attenuation_measured_db": {
+                "20-26": 30.356117013940317,
+                "26-40": 37.363893552632334,
+                "40-52": 42.35950979777675
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 29.365379521243433,
+              "attenuation_limit_from_output_rounding_db": 52.40640082205823,
+              "stopband_attenuation_float_ref_db": 34.20373773763465,
+              "fixed_excess_over_float_ref_stopband_db": 11.16271643681985,
+              "leakage_excess_over_theory_db": 23.02719428632434,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 23.041021300814798,
+              "stopband_attenuation_theoretical_db": 57.230932023958985,
+              "stopband_attenuation_measured_minus_theory_db": -34.18991072314419,
+              "inband_gain_0_13hz_db": -0.02213564197285077,
+              "inband_gain_0_15hz_db": -0.022267887176732785,
+              "raw_out_of_band_power_fraction": 0.0006817827859705239,
+              "filtered_out_of_band_power_fraction": 3.4067080647292293e-06,
+              "raw_out_of_band_fraction_db": -31.663539682763716,
+              "filtered_out_of_band_fraction_db": -54.67665081374718,
+              "subband_attenuation_measured_db": {
+                "20-26": 23.53635415388738,
+                "26-40": 22.447611414538176,
+                "40-52": 23.19335319470494
+              }
+            }
+          },
+          "iir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 29.89032312785817,
+              "attenuation_limit_from_output_rounding_db": 48.96529178758349,
+              "stopband_attenuation_float_ref_db": 19.077771949812355,
+              "fixed_excess_over_float_ref_stopband_db": 0.002803290087041801,
+              "leakage_excess_over_theory_db": 0.9790758067917932,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 19.074968659725315,
+              "stopband_attenuation_theoretical_db": 20.05684775660415,
+              "stopband_attenuation_measured_minus_theory_db": -0.9818790968788349,
+              "inband_gain_0_13hz_db": -0.0038209026826896315,
+              "inband_gain_0_15hz_db": -0.007068429755646214,
+              "raw_out_of_band_power_fraction": 0.0006551483002808536,
+              "filtered_out_of_band_power_fraction": 8.133547765037071e-06,
+              "raw_out_of_band_fraction_db": -31.836603813768058,
+              "filtered_out_of_band_fraction_db": -50.897199785516605,
+              "subband_attenuation_measured_db": {
+                "20-26": 16.39534170392634,
+                "26-40": 28.76909205186617,
+                "40-52": 46.61638593023962
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 35.69797661291708,
+              "attenuation_limit_from_output_rounding_db": 53.13742401716177,
+              "stopband_attenuation_float_ref_db": 19.713389096488477,
+              "fixed_excess_over_float_ref_stopband_db": 2.2739416922437843,
+              "leakage_excess_over_theory_db": 0.874938018467788,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 17.43944740424469,
+              "stopband_attenuation_theoretical_db": 20.58832711495626,
+              "stopband_attenuation_measured_minus_theory_db": -3.1488797107115722,
+              "inband_gain_0_13hz_db": -0.008937810290485085,
+              "inband_gain_0_15hz_db": -0.011857208265639733,
+              "raw_out_of_band_power_fraction": 0.0007971430772253495,
+              "filtered_out_of_band_power_fraction": 1.4440104473508131e-05,
+              "raw_out_of_band_fraction_db": -30.98463721172701,
+              "filtered_out_of_band_fraction_db": -48.40429664653918,
+              "subband_attenuation_measured_db": {
+                "20-26": 14.809761868683367,
+                "26-40": 21.85423876657123,
+                "40-52": 24.832551069076523
+              }
+            }
+          }
+        },
+        "channels": {
+          "fir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 33.886993113655194,
+              "stopband_attenuation_theoretical_db": 57.625926217904926,
+              "inband_gain_0_13hz_db": -0.017033304318261822
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 32.83159586174524,
+              "stopband_attenuation_theoretical_db": 56.52039429137222,
+              "inband_gain_0_13hz_db": -0.016285911246140195
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 29.047101344420632,
+              "stopband_attenuation_theoretical_db": 57.526128090985424,
+              "inband_gain_0_13hz_db": -0.017216129779212847
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 19.344297523787482,
+              "stopband_attenuation_theoretical_db": 57.10417664503301,
+              "inband_gain_0_13hz_db": -0.024287477324213158
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 34.98473606227832,
+              "stopband_attenuation_theoretical_db": 57.09892770533689,
+              "inband_gain_0_13hz_db": -0.018811486855301048
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 25.86200262205456,
+              "stopband_attenuation_theoretical_db": 57.37732872958283,
+              "inband_gain_0_13hz_db": -0.02052136666531206
+            }
+          },
+          "iir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 20.654902206519704,
+              "stopband_attenuation_theoretical_db": 21.37767962671997,
+              "inband_gain_0_13hz_db": 0.0014924681381514341
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 18.091876065521046,
+              "stopband_attenuation_theoretical_db": 19.148967128058658,
+              "inband_gain_0_13hz_db": -0.03477116077209735
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 19.327382740423747,
+              "stopband_attenuation_theoretical_db": 20.62613524610171,
+              "inband_gain_0_13hz_db": 0.0012664674309104673
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 14.262531799089235,
+              "stopband_attenuation_theoretical_db": 19.85231731784901,
+              "inband_gain_0_13hz_db": -0.017338369062857857
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 19.336850443119648,
+              "stopband_attenuation_theoretical_db": 20.13132736586008,
+              "inband_gain_0_13hz_db": 0.0011719476788190327
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 20.13260892858065,
+              "stopband_attenuation_theoretical_db": 21.287404727492437,
+              "inband_gain_0_13hz_db": -0.001842039886056522
+            }
+          }
+        }
+      },
+      "idle": {
+        "n_segments": 97,
+        "groups": {
+          "fir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 0.566374079342493,
+              "attenuation_limit_from_output_rounding_db": 25.332925048446683,
+              "stopband_attenuation_float_ref_db": 33.26470965336051,
+              "fixed_excess_over_float_ref_stopband_db": 8.498158684256328,
+              "leakage_excess_over_theory_db": 23.623350333205888,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 24.766550969104188,
+              "stopband_attenuation_theoretical_db": 56.888059986566404,
+              "stopband_attenuation_measured_minus_theory_db": -32.121509017462216,
+              "inband_gain_0_13hz_db": -0.014756786734988429,
+              "inband_gain_0_15hz_db": -0.017286813080151883,
+              "raw_out_of_band_power_fraction": 0.007050522518401382,
+              "filtered_out_of_band_power_fraction": 2.407729238317625e-05,
+              "raw_out_of_band_fraction_db": -21.51778695994507,
+              "filtered_out_of_band_fraction_db": -46.18392353342842,
+              "subband_attenuation_measured_db": {
+                "20-26": 27.435122428478632,
+                "26-40": 23.921009239731195,
+                "40-52": 21.549482974963684
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 1.0406565353513597,
+              "attenuation_limit_from_output_rounding_db": 32.53719992829369,
+              "stopband_attenuation_float_ref_db": 38.09078848085798,
+              "fixed_excess_over_float_ref_stopband_db": 6.5942450879156524,
+              "leakage_excess_over_theory_db": 19.93991448863946,
+              "floor_limited": true,
+              "leakage_limited": true,
+              "stopband_attenuation_measured_db": 31.49654339294233,
+              "stopband_attenuation_theoretical_db": 58.03070296949744,
+              "stopband_attenuation_measured_minus_theory_db": -26.534159576555112,
+              "inband_gain_0_13hz_db": -0.013321092819225552,
+              "inband_gain_0_15hz_db": -0.015134929928221385,
+              "raw_out_of_band_power_fraction": 0.018245384152011844,
+              "filtered_out_of_band_power_fraction": 1.3361168504155676e-05,
+              "raw_out_of_band_fraction_db": -17.38846988241092,
+              "filtered_out_of_band_fraction_db": -48.7415555887278,
+              "subband_attenuation_measured_db": {
+                "20-26": 31.427355356773283,
+                "26-40": 32.65752367684542,
+                "40-52": 30.236461979700163
+              }
+            }
+          },
+          "iir": {
+            "gyro": {
+              "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+              "measured_stopband_psd_over_floor_db": 7.468184167657693,
+              "attenuation_limit_from_output_rounding_db": 25.293210044173936,
+              "stopband_attenuation_float_ref_db": 18.298647515584634,
+              "fixed_excess_over_float_ref_stopband_db": 0.47362163906838906,
+              "leakage_excess_over_theory_db": 0.9874589374184756,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 17.825025876516243,
+              "stopband_attenuation_theoretical_db": 19.286106453003107,
+              "stopband_attenuation_measured_minus_theory_db": -1.4610805764868644,
+              "inband_gain_0_13hz_db": -0.07300641069104793,
+              "inband_gain_0_15hz_db": -0.12570676380779972,
+              "raw_out_of_band_power_fraction": 0.007272398134096679,
+              "filtered_out_of_band_power_fraction": 0.00012688335804914954,
+              "raw_out_of_band_fraction_db": -21.383223532860654,
+              "filtered_out_of_band_fraction_db": -38.965953359933934,
+              "subband_attenuation_measured_db": {
+                "20-26": 15.768180073364116,
+                "26-40": 24.882455460807712,
+                "40-52": 28.773678468406597
+              }
+            },
+            "accel": {
+              "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+              "measured_stopband_psd_over_floor_db": 11.479389410748173,
+              "attenuation_limit_from_output_rounding_db": 32.49166591280533,
+              "stopband_attenuation_float_ref_db": 21.201643828799487,
+              "fixed_excess_over_float_ref_stopband_db": 0.18936732674233278,
+              "leakage_excess_over_theory_db": 0.6934089163535992,
+              "floor_limited": false,
+              "leakage_limited": false,
+              "stopband_attenuation_measured_db": 21.01227650205715,
+              "stopband_attenuation_theoretical_db": 21.895052745153084,
+              "stopband_attenuation_measured_minus_theory_db": -0.8827762430959325,
+              "inband_gain_0_13hz_db": -0.05583385806499753,
+              "inband_gain_0_15hz_db": -0.08740974557910368,
+              "raw_out_of_band_power_fraction": 0.018696625526350995,
+              "filtered_out_of_band_power_fraction": 0.0001562883675350151,
+              "raw_out_of_band_fraction_db": -17.282367703367317,
+              "filtered_out_of_band_fraction_db": -38.06073345098887,
+              "subband_attenuation_measured_db": {
+                "20-26": 16.905131175755656,
+                "26-40": 29.237736553053093,
+                "40-52": 37.67253323508222
+              }
+            }
+          }
+        },
+        "channels": {
+          "fir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 22.6551514730785,
+              "stopband_attenuation_theoretical_db": 58.50083359257649,
+              "inband_gain_0_13hz_db": -0.01408586135027836
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 26.781515126876684,
+              "stopband_attenuation_theoretical_db": 56.2381374983361,
+              "inband_gain_0_13hz_db": -0.015212135541285837
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 22.19004449695386,
+              "stopband_attenuation_theoretical_db": 58.49956700654157,
+              "inband_gain_0_13hz_db": -0.015160780289403793
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 31.182524455992315,
+              "stopband_attenuation_theoretical_db": 57.88020233431976,
+              "inband_gain_0_13hz_db": -0.014272311092956073
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 31.617310198305766,
+              "stopband_attenuation_theoretical_db": 58.159196749591935,
+              "inband_gain_0_13hz_db": -0.01390198802717539
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 31.71403932659913,
+              "stopband_attenuation_theoretical_db": 58.06873001924402,
+              "inband_gain_0_13hz_db": -0.012725370053898323
+            }
+          },
+          "iir": {
+            "gx": {
+              "stopband_attenuation_measured_db": 20.543805777560816,
+              "stopband_attenuation_theoretical_db": 22.97860904487155,
+              "inband_gain_0_13hz_db": -0.024720957989406225
+            },
+            "gy": {
+              "stopband_attenuation_measured_db": 16.998556419406896,
+              "stopband_attenuation_theoretical_db": 18.232509122384723,
+              "inband_gain_0_13hz_db": -0.13572380797181688
+            },
+            "gz": {
+              "stopband_attenuation_measured_db": 19.68858347690922,
+              "stopband_attenuation_theoretical_db": 22.314869538603173,
+              "inband_gain_0_13hz_db": -0.025085598738716255
+            },
+            "ax": {
+              "stopband_attenuation_measured_db": 20.34585686297358,
+              "stopband_attenuation_theoretical_db": 21.324491028760267,
+              "inband_gain_0_13hz_db": -0.04974642084019128
+            },
+            "ay": {
+              "stopband_attenuation_measured_db": 21.724369327763895,
+              "stopband_attenuation_theoretical_db": 22.54386312441863,
+              "inband_gain_0_13hz_db": -0.13393106306800762
+            },
+            "az": {
+              "stopband_attenuation_measured_db": 21.143412006378746,
+              "stopband_attenuation_theoretical_db": 21.96440928379023,
+              "inband_gain_0_13hz_db": -0.05201830267269315
+            }
+          }
+        }
+      }
+    }
+  },
+  "table": [
+    {
+      "split": "train",
+      "region": "gesture",
+      "condition": "fir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 16.92914349946146,
+      "attenuation_limit_from_output_rounding_db": 48.2056101986805,
+      "stopband_attenuation_float_ref_db": 31.365880848565677,
+      "fixed_excess_over_float_ref_stopband_db": 0.08941414934663798,
+      "leakage_excess_over_theory_db": 26.268230374443405,
+      "floor_limited": false,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 31.276466699219036,
+      "stopband_attenuation_theoretical_db": 57.63411122300908,
+      "stopband_attenuation_measured_minus_theory_db": -26.357644523790043,
+      "inband_gain_0_13hz_db": -0.018585958294935784,
+      "inband_gain_0_15hz_db": -0.018628181580206567,
+      "raw_out_of_band_power_fraction": 0.0002304640141095151,
+      "filtered_out_of_band_power_fraction": 1.725830296685668e-07,
+      "raw_out_of_band_fraction_db": -36.37396878056361,
+      "filtered_out_of_band_fraction_db": -67.63001911307036
+    },
+    {
+      "split": "train",
+      "region": "gesture",
+      "condition": "fir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 30.470213960453844,
+      "attenuation_limit_from_output_rounding_db": 51.18877292795992,
+      "stopband_attenuation_float_ref_db": 33.91262087601675,
+      "fixed_excess_over_float_ref_stopband_db": 13.19406190851068,
+      "leakage_excess_over_theory_db": 23.701679481747778,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 20.718558967506073,
+      "stopband_attenuation_theoretical_db": 57.61430035776453,
+      "stopband_attenuation_measured_minus_theory_db": -36.89574139025845,
+      "inband_gain_0_13hz_db": -0.022171034525676772,
+      "inband_gain_0_15hz_db": -0.022197109239893334,
+      "raw_out_of_band_power_fraction": 0.00028745955904157215,
+      "filtered_out_of_band_power_fraction": 2.449837374770175e-06,
+      "raw_out_of_band_fraction_db": -35.414232449585825,
+      "filtered_out_of_band_fraction_db": -56.108627440371286
+    },
+    {
+      "split": "train",
+      "region": "gesture",
+      "condition": "iir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 28.587810808541292,
+      "attenuation_limit_from_output_rounding_db": 48.329473216371895,
+      "stopband_attenuation_float_ref_db": 19.74588851930988,
+      "fixed_excess_over_float_ref_stopband_db": 0.004226111479277783,
+      "leakage_excess_over_theory_db": 1.0862394279728436,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 19.741662407830603,
+      "stopband_attenuation_theoretical_db": 20.83212794728272,
+      "stopband_attenuation_measured_minus_theory_db": -1.0904655394521185,
+      "inband_gain_0_13hz_db": -0.002807332916793755,
+      "inband_gain_0_15hz_db": -0.0037613055769817384,
+      "raw_out_of_band_power_fraction": 0.00023602809357932986,
+      "filtered_out_of_band_power_fraction": 2.508424926807129e-06,
+      "raw_out_of_band_fraction_db": -36.27036301435245,
+      "filtered_out_of_band_fraction_db": -56.005988921890655
+    },
+    {
+      "split": "train",
+      "region": "gesture",
+      "condition": "iir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 35.88688073592886,
+      "attenuation_limit_from_output_rounding_db": 51.340173483168655,
+      "stopband_attenuation_float_ref_db": 20.056561706587267,
+      "fixed_excess_over_float_ref_stopband_db": 4.603268959347478,
+      "leakage_excess_over_theory_db": 0.8989821459716623,
+      "floor_limited": true,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 15.453292747239791,
+      "stopband_attenuation_theoretical_db": 20.955543852558932,
+      "stopband_attenuation_measured_minus_theory_db": -5.502251105319141,
+      "inband_gain_0_13hz_db": -0.004351499543410706,
+      "inband_gain_0_15hz_db": -0.005048035839500881,
+      "raw_out_of_band_power_fraction": 0.00030037643357670117,
+      "filtered_out_of_band_power_fraction": 8.571913231412727e-06,
+      "raw_out_of_band_fraction_db": -35.22334143469059,
+      "filtered_out_of_band_fraction_db": -50.6692223372323
+    },
+    {
+      "split": "train",
+      "region": "idle",
+      "condition": "fir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 0.5465538480122671,
+      "attenuation_limit_from_output_rounding_db": 28.905389203143447,
+      "stopband_attenuation_float_ref_db": 36.86160316853349,
+      "fixed_excess_over_float_ref_stopband_db": 8.50276781340231,
+      "leakage_excess_over_theory_db": 20.95944228091374,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 28.358835355131184,
+      "stopband_attenuation_theoretical_db": 57.82104544944723,
+      "stopband_attenuation_measured_minus_theory_db": -29.46221009431605,
+      "inband_gain_0_13hz_db": -0.015703863012171054,
+      "inband_gain_0_15hz_db": -0.0161306756438537,
+      "raw_out_of_band_power_fraction": 0.0035530022345991374,
+      "filtered_out_of_band_power_fraction": 5.233704613242857e-06,
+      "raw_out_of_band_fraction_db": -24.494045193686034,
+      "filtered_out_of_band_fraction_db": -52.81190792292
+    },
+    {
+      "split": "train",
+      "region": "idle",
+      "condition": "fir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 1.2256003914150158,
+      "attenuation_limit_from_output_rounding_db": 34.45629186610171,
+      "stopband_attenuation_float_ref_db": 38.97064082372436,
+      "fixed_excess_over_float_ref_stopband_db": 5.739949349037666,
+      "leakage_excess_over_theory_db": 19.43868832089215,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 33.230691474686694,
+      "stopband_attenuation_theoretical_db": 58.40932914461651,
+      "stopband_attenuation_measured_minus_theory_db": -25.178637669929813,
+      "inband_gain_0_13hz_db": -0.013914503465300425,
+      "inband_gain_0_15hz_db": -0.014316867142113198,
+      "raw_out_of_band_power_fraction": 0.007737702236320701,
+      "filtered_out_of_band_power_fraction": 3.729252929755591e-06,
+      "raw_out_of_band_fraction_db": -21.1138798689327,
+      "filtered_out_of_band_fraction_db": -54.28378160411279
+    },
+    {
+      "split": "train",
+      "region": "idle",
+      "condition": "iir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 8.54655328741472,
+      "attenuation_limit_from_output_rounding_db": 29.9609051333885,
+      "stopband_attenuation_float_ref_db": 21.796767375911436,
+      "fixed_excess_over_float_ref_stopband_db": 0.38241552993765215,
+      "leakage_excess_over_theory_db": 0.7975053987700362,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 21.414351845973783,
+      "stopband_attenuation_theoretical_db": 22.59427277468147,
+      "stopband_attenuation_measured_minus_theory_db": -1.1799209287076877,
+      "inband_gain_0_13hz_db": -0.02626130953806004,
+      "inband_gain_0_15hz_db": -0.035230731544683924,
+      "raw_out_of_band_power_fraction": 0.0045956959704695375,
+      "filtered_out_of_band_power_fraction": 3.371225435259519e-05,
+      "raw_out_of_band_fraction_db": -23.376487099043,
+      "filtered_out_of_band_fraction_db": -44.7221220505373
+    },
+    {
+      "split": "train",
+      "region": "idle",
+      "condition": "iir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 13.397427475949693,
+      "attenuation_limit_from_output_rounding_db": 35.60729260805281,
+      "stopband_attenuation_float_ref_db": 22.332573027518947,
+      "fixed_excess_over_float_ref_stopband_db": 0.12270789541583318,
+      "leakage_excess_over_theory_db": 0.7653426243301789,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 22.209865132103115,
+      "stopband_attenuation_theoretical_db": 23.097915651849128,
+      "stopband_attenuation_measured_minus_theory_db": -0.8880505197460131,
+      "inband_gain_0_13hz_db": -0.027623859821912802,
+      "inband_gain_0_15hz_db": -0.03628212024732579,
+      "raw_out_of_band_power_fraction": 0.010203651923452718,
+      "filtered_out_of_band_power_fraction": 6.27473741269982e-05,
+      "raw_out_of_band_fraction_db": -19.912443648703743,
+      "filtered_out_of_band_fraction_db": -42.024044439667094
+    },
+    {
+      "split": "val",
+      "region": "gesture",
+      "condition": "fir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 15.95125958523105,
+      "attenuation_limit_from_output_rounding_db": 48.585654443876436,
+      "stopband_attenuation_float_ref_db": 32.742563928456924,
+      "fixed_excess_over_float_ref_stopband_db": 0.10816906981153829,
+      "leakage_excess_over_theory_db": 24.293066881135598,
+      "floor_limited": false,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 32.634394858645386,
+      "stopband_attenuation_theoretical_db": 57.035630809592526,
+      "stopband_attenuation_measured_minus_theory_db": -24.40123595094714,
+      "inband_gain_0_13hz_db": -0.01700122182334726,
+      "inband_gain_0_15hz_db": -0.01713702821091756,
+      "raw_out_of_band_power_fraction": 0.000616733150711486,
+      "filtered_out_of_band_power_fraction": 3.3799661926178787e-07,
+      "raw_out_of_band_fraction_db": -32.09902706699164,
+      "filtered_out_of_band_fraction_db": -64.71087643637414
+    },
+    {
+      "split": "val",
+      "region": "gesture",
+      "condition": "fir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 29.365379521243433,
+      "attenuation_limit_from_output_rounding_db": 52.40640082205823,
+      "stopband_attenuation_float_ref_db": 34.20373773763465,
+      "fixed_excess_over_float_ref_stopband_db": 11.16271643681985,
+      "leakage_excess_over_theory_db": 23.02719428632434,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 23.041021300814798,
+      "stopband_attenuation_theoretical_db": 57.230932023958985,
+      "stopband_attenuation_measured_minus_theory_db": -34.18991072314419,
+      "inband_gain_0_13hz_db": -0.02213564197285077,
+      "inband_gain_0_15hz_db": -0.022267887176732785,
+      "raw_out_of_band_power_fraction": 0.0006817827859705239,
+      "filtered_out_of_band_power_fraction": 3.4067080647292293e-06,
+      "raw_out_of_band_fraction_db": -31.663539682763716,
+      "filtered_out_of_band_fraction_db": -54.67665081374718
+    },
+    {
+      "split": "val",
+      "region": "gesture",
+      "condition": "iir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 29.89032312785817,
+      "attenuation_limit_from_output_rounding_db": 48.96529178758349,
+      "stopband_attenuation_float_ref_db": 19.077771949812355,
+      "fixed_excess_over_float_ref_stopband_db": 0.002803290087041801,
+      "leakage_excess_over_theory_db": 0.9790758067917932,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 19.074968659725315,
+      "stopband_attenuation_theoretical_db": 20.05684775660415,
+      "stopband_attenuation_measured_minus_theory_db": -0.9818790968788349,
+      "inband_gain_0_13hz_db": -0.0038209026826896315,
+      "inband_gain_0_15hz_db": -0.007068429755646214,
+      "raw_out_of_band_power_fraction": 0.0006551483002808536,
+      "filtered_out_of_band_power_fraction": 8.133547765037071e-06,
+      "raw_out_of_band_fraction_db": -31.836603813768058,
+      "filtered_out_of_band_fraction_db": -50.897199785516605
+    },
+    {
+      "split": "val",
+      "region": "gesture",
+      "condition": "iir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 35.69797661291708,
+      "attenuation_limit_from_output_rounding_db": 53.13742401716177,
+      "stopband_attenuation_float_ref_db": 19.713389096488477,
+      "fixed_excess_over_float_ref_stopband_db": 2.2739416922437843,
+      "leakage_excess_over_theory_db": 0.874938018467788,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 17.43944740424469,
+      "stopband_attenuation_theoretical_db": 20.58832711495626,
+      "stopband_attenuation_measured_minus_theory_db": -3.1488797107115722,
+      "inband_gain_0_13hz_db": -0.008937810290485085,
+      "inband_gain_0_15hz_db": -0.011857208265639733,
+      "raw_out_of_band_power_fraction": 0.0007971430772253495,
+      "filtered_out_of_band_power_fraction": 1.4440104473508131e-05,
+      "raw_out_of_band_fraction_db": -30.98463721172701,
+      "filtered_out_of_band_fraction_db": -48.40429664653918
+    },
+    {
+      "split": "val",
+      "region": "idle",
+      "condition": "fir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 0.566374079342493,
+      "attenuation_limit_from_output_rounding_db": 25.332925048446683,
+      "stopband_attenuation_float_ref_db": 33.26470965336051,
+      "fixed_excess_over_float_ref_stopband_db": 8.498158684256328,
+      "leakage_excess_over_theory_db": 23.623350333205888,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 24.766550969104188,
+      "stopband_attenuation_theoretical_db": 56.888059986566404,
+      "stopband_attenuation_measured_minus_theory_db": -32.121509017462216,
+      "inband_gain_0_13hz_db": -0.014756786734988429,
+      "inband_gain_0_15hz_db": -0.017286813080151883,
+      "raw_out_of_band_power_fraction": 0.007050522518401382,
+      "filtered_out_of_band_power_fraction": 2.407729238317625e-05,
+      "raw_out_of_band_fraction_db": -21.51778695994507,
+      "filtered_out_of_band_fraction_db": -46.18392353342842
+    },
+    {
+      "split": "val",
+      "region": "idle",
+      "condition": "fir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 1.0406565353513597,
+      "attenuation_limit_from_output_rounding_db": 32.53719992829369,
+      "stopband_attenuation_float_ref_db": 38.09078848085798,
+      "fixed_excess_over_float_ref_stopband_db": 6.5942450879156524,
+      "leakage_excess_over_theory_db": 19.93991448863946,
+      "floor_limited": true,
+      "leakage_limited": true,
+      "stopband_attenuation_measured_db": 31.49654339294233,
+      "stopband_attenuation_theoretical_db": 58.03070296949744,
+      "stopband_attenuation_measured_minus_theory_db": -26.534159576555112,
+      "inband_gain_0_13hz_db": -0.013321092819225552,
+      "inband_gain_0_15hz_db": -0.015134929928221385,
+      "raw_out_of_band_power_fraction": 0.018245384152011844,
+      "filtered_out_of_band_power_fraction": 1.3361168504155676e-05,
+      "raw_out_of_band_fraction_db": -17.38846988241092,
+      "filtered_out_of_band_fraction_db": -48.7415555887278
+    },
+    {
+      "split": "val",
+      "region": "idle",
+      "condition": "iir",
+      "group": "gyro",
+      "output_rounding_noise_psd_floor": 4.907852564102565e-07,
+      "measured_stopband_psd_over_floor_db": 7.468184167657693,
+      "attenuation_limit_from_output_rounding_db": 25.293210044173936,
+      "stopband_attenuation_float_ref_db": 18.298647515584634,
+      "fixed_excess_over_float_ref_stopband_db": 0.47362163906838906,
+      "leakage_excess_over_theory_db": 0.9874589374184756,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 17.825025876516243,
+      "stopband_attenuation_theoretical_db": 19.286106453003107,
+      "stopband_attenuation_measured_minus_theory_db": -1.4610805764868644,
+      "inband_gain_0_13hz_db": -0.07300641069104793,
+      "inband_gain_0_15hz_db": -0.12570676380779972,
+      "raw_out_of_band_power_fraction": 0.007272398134096679,
+      "filtered_out_of_band_power_fraction": 0.00012688335804914954,
+      "raw_out_of_band_fraction_db": -21.383223532860654,
+      "filtered_out_of_band_fraction_db": -38.965953359933934
+    },
+    {
+      "split": "val",
+      "region": "idle",
+      "condition": "iir",
+      "group": "accel",
+      "output_rounding_noise_psd_floor": 2.38800660157815e-11,
+      "measured_stopband_psd_over_floor_db": 11.479389410748173,
+      "attenuation_limit_from_output_rounding_db": 32.49166591280533,
+      "stopband_attenuation_float_ref_db": 21.201643828799487,
+      "fixed_excess_over_float_ref_stopband_db": 0.18936732674233278,
+      "leakage_excess_over_theory_db": 0.6934089163535992,
+      "floor_limited": false,
+      "leakage_limited": false,
+      "stopband_attenuation_measured_db": 21.01227650205715,
+      "stopband_attenuation_theoretical_db": 21.895052745153084,
+      "stopband_attenuation_measured_minus_theory_db": -0.8827762430959325,
+      "inband_gain_0_13hz_db": -0.05583385806499753,
+      "inband_gain_0_15hz_db": -0.08740974557910368,
+      "raw_out_of_band_power_fraction": 0.018696625526350995,
+      "filtered_out_of_band_power_fraction": 0.0001562883675350151,
+      "raw_out_of_band_fraction_db": -17.282367703367317,
+      "filtered_out_of_band_fraction_db": -38.06073345098887
+    }
+  ]
+}

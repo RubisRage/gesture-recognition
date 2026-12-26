@@ -1,0 +1,194 @@
+{
+  "schema": "phase3-sim-v1",
+  "generated_at": "2026-12-24T20:44:09+00:00",
+  "tool": "Xilinx Vivado 2026.1 xvhdl/xelab/xsim",
+  "vectors": {
+    "fir_rows": 25,
+    "iir_rows": 50,
+    "iir_mid_rows": 3,
+    "live_rows": 8,
+    "reference": "ml/filters.py::fir_fixed, IIRFixed (bit-exact fixed point)",
+    "dataset_slice": "dataset/dataset_converted/session_blanka/circle/circle_001.csv",
+    "fir_warm_saturated_values": 4,
+    "fir_warm_real_rows": 8,
+    "fir_cold_real_rows": 8
+  },
+  "tests": [
+    {
+      "testbench": "tb_gesture_axi_ctrl",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_axi_ctrl.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_axi_ctrl.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_axi_ctrl.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_axi_ctrl.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_replay_source",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_replay_source.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_replay_source.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_replay_source.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_replay_source.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_ring_writer",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_ring_writer.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_ring_writer.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_ring_writer.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_ring_writer.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_fir_filter",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_fir_filter.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_fir_filter.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_fir_filter.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_fir_filter.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_iir_filter",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_iir_filter.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_iir_filter.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_iir_filter.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_iir_filter.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_live_source",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_live_source.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_live_source.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_live_source.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_live_source.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_core_raw",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_core_raw.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_core_raw.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_core_raw.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_core_raw.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_core_fir_replay",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_core_fir_replay.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_core_fir_replay.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_core_fir_replay.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_core_fir_replay.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_core_iir_replay",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_core_iir_replay.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_core_iir_replay.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_core_iir_replay.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_core_iir_replay.simulate.log"
+      }
+    },
+    {
+      "testbench": "tb_gesture_core_fir_live",
+      "pass": true,
+      "pass_marker": true,
+      "stage_return_codes": {
+        "xvhdl": 0,
+        "xvlog_glbl": 0,
+        "xelab": 0,
+        "xsim": 0
+      },
+      "logs": {
+        "xvhdl.log": "results/sim/logs/tb_gesture_core_fir_live.xvhdl.log",
+        "xvlog_glbl.log": "results/sim/logs/tb_gesture_core_fir_live.xvlog_glbl.log",
+        "xelab.log": "results/sim/logs/tb_gesture_core_fir_live.xelab.log",
+        "simulate.log": "results/sim/logs/tb_gesture_core_fir_live.simulate.log"
+      }
+    }
+  ],
+  "fir_ip": {
+    "generated": false,
+    "vhd": "results/sim/work/fir_ip/out/d_fir_0_0.vhd",
+    "mif": "results/sim/work/fir_ip/out/d_fir_0_0.mif"
+  },
+  "all_pass": true
+}

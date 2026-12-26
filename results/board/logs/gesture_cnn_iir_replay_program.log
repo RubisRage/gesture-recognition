@@ -1,0 +1,7 @@
+INFO: reset system
+INFO: program PL: /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/vivado/gesture_cnn_iir_replay/gesture_cnn_iir_replay.bit
+INFO: PS initialisation
+INFO: download /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/results/firmware/gesture_cnn_iir_replay.elf
+INFO: PC = pc: 00104fd4
+
+INFO: PHASE3 BOARD PROGRAMMED: gesture_cnn_iir_replay (UART /dev/ttyUSB1, 921600 baud)

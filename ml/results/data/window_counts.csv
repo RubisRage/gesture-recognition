@@ -1,0 +1,16 @@
+split,label,n_windows
+test,circle,557
+test,idle,626
+test,square,749
+test,stroke,217
+test,triangle,596
+train,circle,631
+train,idle,1696
+train,square,1090
+train,stroke,485
+train,triangle,752
+val,circle,498
+val,idle,541
+val,square,641
+val,stroke,139
+val,triangle,454

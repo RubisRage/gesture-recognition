@@ -1,0 +1,689 @@
+{
+  "schema": "hls-verification-v1",
+  "generated_at": "2026-12-24T17:42:34+00:00",
+  "protocol": "v1.1",
+  "device": {
+    "part": "xc7z020clg400-1",
+    "lut": 53200,
+    "ff": 106400,
+    "bram_tiles": 140,
+    "ramb18": 280,
+    "dsp": 220
+  },
+  "clock_ns": 10.0,
+  "clock_mhz": 100.0,
+  "vitis_version": "2026.1",
+  "tool_commands": {
+    "csim": "vitis-run --mode hls --csim --config <cfg> --work_dir <wd>",
+    "compile": "v++ -c --mode hls --config <cfg> --work_dir <wd>",
+    "cosim_quick": "HLS_TB_QUICK=1 vitis-run --mode hls --cosim --config <cfg> --work_dir <wd>",
+    "cosim_full": "vitis-run --mode hls --cosim --config <cfg> --work_dir <wd>",
+    "impl": "vitis-run --mode hls --impl --config <cfg> --work_dir <wd>",
+    "package": "vitis-run --mode hls --package --config <cfg> --work_dir <wd>"
+  },
+  "assets": {
+    "manifest": "hardware/hls/generated/manifest.json",
+    "manifest_sha256": "35d1891bdea5512f22f664b466dffc8d415043e9474ac4e9ab625a030f902e20",
+    "assets_test": {
+      "present": true,
+      "pass": true,
+      "summary": null
+    }
+  },
+  "cosim_policy": "Full C-sim on all 50 golden vectors (CNN/SNN) or all generated vectors (IIR); quick C/RTL co-sim on 5 golden vectors (one per class: indices 0,10,20,30,40), 5 boundary cases and 2 back-to-back calls per CNN/SNN condition; IIR co-sim covers all golden/warm-start/reset/framing vectors in its testbench.",
+  "builds": {
+    "iir_filter": {
+      "kind": "filter",
+      "model": "iir",
+      "condition": null,
+      "top": "iir_filter",
+      "component": "iir_filter",
+      "config": "hls_config.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "values": 3780,
+          "mismatches": 0,
+          "framing_errors": 0
+        },
+        "boundary": null,
+        "back_to_back": {
+          "samples": 16,
+          "mismatches": 0
+        },
+        "framing_reset": {
+          "mismatches": 0,
+          "protocol_errors": 0
+        },
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "values": 3780,
+          "mismatches": 0,
+          "framing_errors": 0
+        },
+        "boundary": null,
+        "back_to_back": {
+          "samples": 16,
+          "mismatches": 0
+        },
+        "framing_reset": {
+          "mismatches": 0,
+          "protocol_errors": 0
+        },
+        "flow_errors": 0,
+        "quick": false
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 16,
+        "latency_avg_cycles": 30,
+        "latency_max_cycles": 32,
+        "interval_min_cycles": 17,
+        "interval_avg_cycles": 31,
+        "interval_max_cycles": 33,
+        "total_execution_cycles": 21459
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 32,
+        "min_latency": 16,
+        "aver_latency": 30,
+        "max_throughput": 33,
+        "min_throughput": 17,
+        "aver_throughput": 31,
+        "total_execute_time": 21459
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/iir_filter/build_syn/iir_filter.zip",
+      "ip_package_zips": [
+        "hardware/hls/iir_filter/build_syn/iir_filter.zip"
+      ],
+      "component_xml": "hardware/hls/iir_filter/build_syn/hls/impl/ip/component.xml"
+    },
+    "cnn_accel_raw": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "raw",
+      "top": "cnn_accel_raw",
+      "component": "cnn_accel",
+      "config": "hls_config_raw.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 195695,
+        "latency_avg_cycles": 195695,
+        "latency_max_cycles": 195695,
+        "interval_min_cycles": 195718,
+        "interval_avg_cycles": 195718,
+        "interval_max_cycles": 195718,
+        "total_execution_cycles": 2348593
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 195695,
+        "min_latency": 195695,
+        "aver_latency": 195695,
+        "max_throughput": 195718,
+        "min_throughput": 195718,
+        "aver_throughput": 195718,
+        "total_execute_time": 2348593
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/cnn_accel/build_raw/cnn_accel_raw.zip",
+      "ip_package_zips": [
+        "hardware/hls/cnn_accel/build_raw/cnn_accel_raw.zip"
+      ],
+      "component_xml": "hardware/hls/cnn_accel/build_raw/hls/impl/ip/component.xml"
+    },
+    "cnn_accel_fir": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "fir",
+      "top": "cnn_accel_fir",
+      "component": "cnn_accel",
+      "config": "hls_config_fir.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 195695,
+        "latency_avg_cycles": 195695,
+        "latency_max_cycles": 195695,
+        "interval_min_cycles": 195718,
+        "interval_avg_cycles": 195718,
+        "interval_max_cycles": 195718,
+        "total_execution_cycles": 2348593
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 195695,
+        "min_latency": 195695,
+        "aver_latency": 195695,
+        "max_throughput": 195718,
+        "min_throughput": 195718,
+        "aver_throughput": 195718,
+        "total_execute_time": 2348593
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/cnn_accel/build_fir/cnn_accel_fir.zip",
+      "ip_package_zips": [
+        "hardware/hls/cnn_accel/build_fir/cnn_accel_fir.zip"
+      ],
+      "component_xml": "hardware/hls/cnn_accel/build_fir/hls/impl/ip/component.xml"
+    },
+    "cnn_accel_iir": {
+      "kind": "inference",
+      "model": "cnn",
+      "condition": "iir",
+      "top": "cnn_accel_iir",
+      "component": "cnn_accel",
+      "config": "hls_config_iir.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 195695,
+        "latency_avg_cycles": 195695,
+        "latency_max_cycles": 195695,
+        "interval_min_cycles": 195718,
+        "interval_avg_cycles": 195718,
+        "interval_max_cycles": 195718,
+        "total_execution_cycles": 2348593
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 195695,
+        "min_latency": 195695,
+        "aver_latency": 195695,
+        "max_throughput": 195718,
+        "min_throughput": 195718,
+        "aver_throughput": 195718,
+        "total_execute_time": 2348593
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/cnn_accel/build_iir/cnn_accel_iir.zip",
+      "ip_package_zips": [
+        "hardware/hls/cnn_accel/build_iir/cnn_accel_iir.zip"
+      ],
+      "component_xml": "hardware/hls/cnn_accel/build_iir/hls/impl/ip/component.xml"
+    },
+    "snn_accel_raw": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "raw",
+      "top": "snn_accel_raw",
+      "component": "snn_accel",
+      "config": "hls_config_raw.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 262685,
+        "latency_avg_cycles": 262685,
+        "latency_max_cycles": 262685,
+        "interval_min_cycles": 262801,
+        "interval_avg_cycles": 262801,
+        "interval_max_cycles": 262801,
+        "total_execution_cycles": 3153496
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 262685,
+        "min_latency": 262685,
+        "aver_latency": 262685,
+        "max_throughput": 262801,
+        "min_throughput": 262801,
+        "aver_throughput": 262801,
+        "total_execute_time": 3153496
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/snn_accel/build_raw/snn_accel_raw.zip",
+      "ip_package_zips": [
+        "hardware/hls/snn_accel/build_raw/snn_accel_raw.zip"
+      ],
+      "component_xml": "hardware/hls/snn_accel/build_raw/hls/impl/ip/component.xml"
+    },
+    "snn_accel_fir": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "fir",
+      "top": "snn_accel_fir",
+      "component": "snn_accel",
+      "config": "hls_config_fir.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 262685,
+        "latency_avg_cycles": 262685,
+        "latency_max_cycles": 262685,
+        "interval_min_cycles": 262801,
+        "interval_avg_cycles": 262801,
+        "interval_max_cycles": 262801,
+        "total_execution_cycles": 3153496
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 262685,
+        "min_latency": 262685,
+        "aver_latency": 262685,
+        "max_throughput": 262801,
+        "min_throughput": 262801,
+        "aver_throughput": 262801,
+        "total_execute_time": 3153496
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/snn_accel/build_fir/snn_accel_fir.zip",
+      "ip_package_zips": [
+        "hardware/hls/snn_accel/build_fir/snn_accel_fir.zip"
+      ],
+      "component_xml": "hardware/hls/snn_accel/build_fir/hls/impl/ip/component.xml"
+    },
+    "snn_accel_iir": {
+      "kind": "inference",
+      "model": "snn",
+      "condition": "iir",
+      "top": "snn_accel_iir",
+      "component": "snn_accel",
+      "config": "hls_config_iir.cfg",
+      "csim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 50,
+          "total_vectors": 50,
+          "spike_bits": 30000,
+          "total_spike_bits": 30000,
+          "logit_fields": 250,
+          "total_logit_fields": 250,
+          "predictions_agree": 50,
+          "total_predictions": 50,
+          "activity_counters_agree": 200,
+          "total_activity_counters": 200,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0
+      },
+      "cosim": {
+        "present": true,
+        "pass": true,
+        "testbench_pass": true,
+        "flow_pass": true,
+        "golden": {
+          "vectors": 5,
+          "total_vectors": 50,
+          "spike_bits": 3000,
+          "total_spike_bits": 3000,
+          "logit_fields": 25,
+          "total_logit_fields": 25,
+          "predictions_agree": 5,
+          "total_predictions": 5,
+          "activity_counters_agree": 20,
+          "total_activity_counters": 20,
+          "deviations": 0
+        },
+        "boundary": {
+          "cases": 5,
+          "total_cases": 5,
+          "deviations": 0
+        },
+        "back_to_back": {
+          "deviations": 0
+        },
+        "framing_reset": null,
+        "flow_errors": 0,
+        "quick": true
+      },
+      "cosim_report": {
+        "present": true,
+        "status": "Pass",
+        "latency_min_cycles": 262685,
+        "latency_avg_cycles": 262685,
+        "latency_max_cycles": 262685,
+        "interval_min_cycles": 262801,
+        "interval_avg_cycles": 262801,
+        "interval_max_cycles": 262801,
+        "total_execution_cycles": 3153496
+      },
+      "cosim_latency_rpt": {
+        "present": true,
+        "max_latency": 262685,
+        "min_latency": 262685,
+        "aver_latency": 262685,
+        "max_throughput": 262801,
+        "min_throughput": 262801,
+        "aver_throughput": 262801,
+        "total_execute_time": 3153496
+      },
+      "compile_log_present": true,
+      "impl_log_present": true,
+      "package_log": {
+        "present": true,
+        "pass": true
+      },
+      "ip_package": "hardware/hls/snn_accel/build_iir/snn_accel_iir.zip",
+      "ip_package_zips": [
+        "hardware/hls/snn_accel/build_iir/snn_accel_iir.zip"
+      ],
+      "component_xml": "hardware/hls/snn_accel/build_iir/hls/impl/ip/component.xml"
+    }
+  }
+}

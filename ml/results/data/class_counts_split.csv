@@ -1,0 +1,16 @@
+split,label,n_recordings_all,n_recordings_kept,n_windows,n_windows_padded
+train,circle,257,257,631,10
+train,idle,260,245,1696,0
+train,square,258,258,1090,0
+train,stroke,260,260,485,14
+train,triangle,260,260,752,0
+val,circle,100,100,498,8
+val,idle,100,97,541,1
+val,square,100,100,641,2
+val,stroke,99,99,139,2
+val,triangle,98,98,454,1
+test,circle,100,100,557,5
+test,idle,99,73,626,0
+test,square,100,100,749,0
+test,stroke,99,99,217,3
+test,triangle,100,100,596,0

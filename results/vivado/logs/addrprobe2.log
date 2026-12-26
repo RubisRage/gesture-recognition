@@ -1,0 +1,104 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 03-sep-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Dec 24 20:46:01 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/rubisrage/.claude/jobs/45bffe42/tmp/addrprobe2.tcl
+# set work /home/rubisrage/.claude/jobs/45bffe42/tmp/addrprobe2
+# file mkdir $work
+# create_project addrprobe2 $work -part xc7z020clg400-1 -force
+# create_bd_design design_1
+Wrote  : </home/rubisrage/.claude/jobs/45bffe42/tmp/addrprobe2/addrprobe2.srcs/sources_1/bd/design_1/design_1.bd> 
+# create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps7
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable"} [get_bd_cells ps7]
+WARNING: [Boardtcl 53-1] No current board_part set.
+# set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 {1} CONFIG.PCW_EN_CLK0_PORT {1} CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {100} CONFIG.PCW_USE_FABRIC_INTERRUPT {0}] [get_bd_cells ps7]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect sc
+# set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {2}] [get_bd_cells sc]
+# connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins sc/S00_AXI]
+# for {set i 0} {$i < 2} {incr i} {
+#   create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl ctrl$i
+#   set_property -dict [list CONFIG.SINGLE_PORT_BRAM {1} CONFIG.DATA_WIDTH {32} CONFIG.PROTOCOL {AXI4}] [get_bd_cells ctrl$i]
+#   connect_bd_intf_net [get_bd_intf_pins sc/M0${i}_AXI] [get_bd_intf_pins ctrl$i/S_AXI]
+# }
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ctrl0_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ctrl0_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ctrl0_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ctrl0_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ctrl1_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ctrl1_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] design_1_ctrl1_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] design_1_ctrl1_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+# connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins sc/aclk]
+# connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ctrl0/s_axi_aclk]
+# connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ctrl1/s_axi_aclk]
+# connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK]
+# assign_bd_address
+INFO: [BD 41-3093] Triggering Legacy Auto Assign Algorithm
+Slave segment '/ctrl0/S_AXI/Mem0' is being assigned into address space '/ps7/Data' at <0x4000_0000 [ 8K ]>.
+Slave segment '/ctrl1/S_AXI/Mem0' is being assigned into address space '/ps7/Data' at <0x4200_0000 [ 8K ]>.
+# set a [get_bd_addr_segs /ps7/Data/SEG_ctrl0_Mem0]
+# set b [get_bd_addr_segs /ps7/Data/SEG_ctrl1_Mem0]
+# puts "A=$a B=$b"
+A=/ps7/Data/SEG_ctrl0_Mem0 B=/ps7/Data/SEG_ctrl1_Mem0
+# report_property $b
+Property  Type    Read-only  Value
+ACCESS    string  false      read-write
+CLASS     string  true       bd_addr_seg
+EXEIMG    string  false      
+LOCKTYPE  string  false      none
+MEMTYPE   string  false      both
+NAME      string  false      SEG_ctrl1_Mem0
+OFFSET    string  false      0x42000000
+PATH      string  true       /ps7/Data/SEG_ctrl1_Mem0
+RANGE     string  false      0x00002000
+REMAPPED  string  true       0
+SECURE    bool    false      0
+USAGE     string  false      memory
+# foreach prop {offset range OFFSET RANGE} {
+#   if {![catch {set_property $prop 0x40002000 $b} msg]} { puts "SET $prop off OK: $msg" } else { puts "SET $prop off FAIL: $msg" }
+# }
+SET offset off OK: 
+ERROR: [BD 41-70] Exec TCL: The proposed range '1048584K' is greater than the maximum range '1G' from slave segment '/ctrl1/S_AXI/Mem0' to address space '/ps7/Data'.
+WARNING: [BD 41-1642] Cannot set the parameter 'range' on '/ps7/Data/SEG_ctrl1_Mem0' - Parameter does not exist. 
+SET range off FAIL: ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+SET OFFSET off OK: 
+ERROR: [BD 41-70] Exec TCL: The proposed range '1048584K' is greater than the maximum range '1G' from slave segment '/ctrl1/S_AXI/Mem0' to address space '/ps7/Data'.
+WARNING: [BD 41-1642] Cannot set the parameter 'RANGE' on '/ps7/Data/SEG_ctrl1_Mem0' - Parameter does not exist. 
+SET RANGE off FAIL: ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+# foreach prop {range RANGE} {
+#   if {![catch {set_property $prop 16K $b} msg]} { puts "SET $prop rng OK: $msg" } else { puts "SET $prop rng FAIL: $msg" }
+# }
+ERROR: [BD 41-70] Exec TCL: The proposed address '0x4000_2000 [ 16K ]' is misaligned. The maximum range for offset '0x4000_2000' is '8K'. The next aligned offset for this range is '0x4000_4000'.
+WARNING: [BD 41-1642] Cannot set the parameter 'range' on '/ps7/Data/SEG_ctrl1_Mem0' - Parameter does not exist. 
+SET range rng FAIL: ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+ERROR: [BD 41-70] Exec TCL: The proposed address '0x4000_2000 [ 16K ]' is misaligned. The maximum range for offset '0x4000_2000' is '8K'. The next aligned offset for this range is '0x4000_4000'.
+WARNING: [BD 41-1642] Cannot set the parameter 'RANGE' on '/ps7/Data/SEG_ctrl1_Mem0' - Parameter does not exist. 
+SET RANGE rng FAIL: ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+# puts "B after: off=[get_property offset $b] range=[get_property range $b]"
+B after: off=0x40002000 range=0x00002000
+# catch {validate_bd_design} vmsg
+INFO: [BD 5-943] Reserving offset range <0x4000_0000 [ 8K ]> from slave interface '/sc/S00_AXI' to master interface '/sc/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x4000_2000 [ 8K ]> from slave interface '/sc/S00_AXI' to master interface '/sc/M01_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_sc_0: SmartConnect design_1_sc_0 is in High-performance Mode.
+WARNING: [xilinx.com:ip:axi_bram_ctrl:4.1-1] /ctrl0: PORT /ctrl0/BRAM_PORTA is UNCONNECTED in the design. Leaving the BRAM interface unconnected will cause BRAMs not to be initialized by Data2Mem
+WARNING: [xilinx.com:ip:axi_bram_ctrl:4.1-1] /ctrl1: PORT /ctrl1/BRAM_PORTA is UNCONNECTED in the design. Leaving the BRAM interface unconnected will cause BRAMs not to be initialized by Data2Mem
+CRITICAL WARNING: [BD 41-759] The input pins (listed below) are either not connected or do not have a source port, and they don't have a tie-off specified. These pins are tied-off to all 0's to avoid error in Implementation flow.
+Please check your design and connect them as needed: 
+/ctrl0/s_axi_aresetn
+/ctrl1/s_axi_aresetn
+
+# puts "VALIDATE=$vmsg"
+VALIDATE=
+# puts "PROBE2_DONE"
+PROBE2_DONE
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 24 20:46:07 2026...

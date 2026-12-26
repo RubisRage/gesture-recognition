@@ -1,0 +1,126 @@
+{
+  "protocol_version": "1.1",
+  "protocol_scope": "converted users john/blanka/chris/igor plus own recorded train_pool sessions (dataset_recorded/session_ruben, session_aitor) in train only; val chris and test igor unchanged; own_test excluded",
+  "converted_users": [
+    "john",
+    "blanka",
+    "chris",
+    "igor"
+  ],
+  "recorded_train_users": [
+    "aitor",
+    "ruben"
+  ],
+  "constants": {
+    "fs_hz": 104.0,
+    "channel_order": [
+      "gx",
+      "gy",
+      "gz",
+      "ax",
+      "ay",
+      "az"
+    ],
+    "accel_counts_per_g": 8192.0,
+    "gyro_dps_per_count": 0.0175,
+    "active_gyro_dps": 15.0,
+    "active_smooth_samples": 5,
+    "idle_max_active_frac": 0.05,
+    "window": 150,
+    "window_s": 1.4423,
+    "hop": 25,
+    "hop_s": 0.2404,
+    "overlap_frac": 0.8333,
+    "update_rate_hz": 4.16
+  },
+  "recordings": {
+    "total": 2290,
+    "kept": 2246,
+    "excluded_idle": 44,
+    "excluded_idle_by_user": {
+      "john": 11,
+      "blanka": 4,
+      "chris": 3,
+      "igor": 26
+    },
+    "active_fallback_gesture_recordings": 0,
+    "kept_by_split_label": {
+      "test": {
+        "circle": 100,
+        "idle": 73,
+        "square": 100,
+        "stroke": 99,
+        "triangle": 100
+      },
+      "train": {
+        "circle": 257,
+        "idle": 245,
+        "square": 258,
+        "stroke": 260,
+        "triangle": 260
+      },
+      "val": {
+        "circle": 100,
+        "idle": 97,
+        "square": 100,
+        "stroke": 99,
+        "triangle": 98
+      }
+    },
+    "kept_by_source": {
+      "converted": 1946,
+      "recorded": 300
+    },
+    "windows_by_source": {
+      "converted": 8405,
+      "recorded": 1267
+    },
+    "windows_by_split_label": {
+      "test": {
+        "circle": 557,
+        "idle": 626,
+        "square": 749,
+        "stroke": 217,
+        "triangle": 596
+      },
+      "train": {
+        "circle": 631,
+        "idle": 1696,
+        "square": 1090,
+        "stroke": 485,
+        "triangle": 752
+      },
+      "val": {
+        "circle": 498,
+        "idle": 541,
+        "square": 641,
+        "stroke": 139,
+        "triangle": 454
+      }
+    },
+    "windows_total": 9672,
+    "windows_padded": 46,
+    "recordings_with_padding": 46
+  },
+  "normalization_conditions_built": [
+    "raw",
+    "fir",
+    "iir"
+  ],
+  "example_recordings": {
+    "circle": "session_blanka/circle/circle_024",
+    "idle": "session_blanka/idle/idle_017",
+    "square": "session_ruben/square/square_009",
+    "stroke": "session_john/stroke/stroke_017",
+    "triangle": "session_aitor/triangle/triangle_003"
+  },
+  "files": {
+    "splits": "ml/splits.json",
+    "norm_stats": "ml/norm_stats.json",
+    "window_plan": "ml/results/data/window_plan.csv",
+    "windows": "ml/results/data/windows.csv",
+    "excluded_idle": "ml/results/data/excluded_idle.csv",
+    "class_counts_split": "ml/results/data/class_counts_split.csv",
+    "window_analysis": "ml/results/data/window_analysis.json"
+  }
+}

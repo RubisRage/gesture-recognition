@@ -1,0 +1,171 @@
+{
+  "model": "snn",
+  "condition": "raw",
+  "config_name": "snn_64",
+  "config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "beta": 0.9,
+    "beta_out": 1.0,
+    "threshold": 0.3,
+    "reset": "subtract",
+    "readout": "spike_count",
+    "readout_threshold": 1.0
+  },
+  "seed": 0,
+  "encoding": {
+    "mode": "delta",
+    "block": 3,
+    "theta": 0.05,
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "input_quantization": "round(x*128) -> int16 (Lecture 8 feature scale)",
+    "time_steps": 50,
+    "theta_i": 19,
+    "channels": "0..5 positive delta spikes per axis, 6..11 negative delta spikes per axis"
+  },
+  "fixed_point": {
+    "kind": "snn_fixed_class_scale128",
+    "input_f": 7,
+    "input_scale": 128,
+    "input_bits": 16,
+    "weight_bits": 16,
+    "bias_bits": 16,
+    "weight_scale": 128,
+    "act_bits": 32,
+    "shift": 7,
+    "beta_q": 115,
+    "beta_out_q": 128,
+    "beta_frac": 7,
+    "threshold": 0.3,
+    "threshold_q": [
+      38,
+      38
+    ],
+    "reset": "subtract",
+    "reset_timing": "immediate",
+    "comparison": ">=",
+    "readout": "spike_count",
+    "readout_threshold": 1.0,
+    "readout_threshold_q": 128,
+    "quantization": {
+      "scheme": "lecture8_scale128_int16_weights_int32_accum_shift7",
+      "per_layer_scaling": false,
+      "n_saturated_weights": 0,
+      "n_saturated_biases": 0,
+      "max_abs_weight": 1.1825342178344727,
+      "max_abs_bias": 0.4626930058002472
+    },
+    "config": {
+      "hidden": [
+        64,
+        64
+      ],
+      "beta": 0.9,
+      "beta_out": 1.0,
+      "threshold": 0.3,
+      "reset": "subtract",
+      "readout": "spike_count",
+      "readout_threshold": 1.0
+    },
+    "layers": [
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          64,
+          12
+        ],
+        "b_shape": [
+          64
+        ],
+        "weight_tensor": "l1_w",
+        "bias_tensor": "l1_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          64,
+          64
+        ],
+        "b_shape": [
+          64
+        ],
+        "weight_tensor": "l2_w",
+        "bias_tensor": "l2_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      },
+      {
+        "quant_scale": 128,
+        "w_shape": [
+          5,
+          64
+        ],
+        "b_shape": [
+          5
+        ],
+        "weight_tensor": "l3_w",
+        "bias_tensor": "l3_b",
+        "weight_dtype": "int16",
+        "bias_dtype": "int16"
+      }
+    ]
+  },
+  "quantization_rules": {
+    "scheme": "Lecture 8 / teacher-style scale-128 integer SNN quantization: int16 weights/biases, int32 accumulators, >>7 LIF arithmetic, no per-layer scaling",
+    "input": "normalized window quantized to signed int16 feature scale 128 (q = round_half_even(x * 128), saturate int16, INPUT_F=7)",
+    "encoder": "project-specific signed delta-threshold over integer block sums: S_k = sum of b int16 samples; d_k = S_k - S_{k-1} (d_0 = S_0); theta_i = round(theta * 128 * b) = 19; spike if d_k > theta_i (channels 0..5) or d_k < -theta_i (channels 6..11); no floating point",
+    "weights": "signed int16 = round_half_even(128 * w), fixed global scale 128 (resolution 1/128, represented range [-256, 255.9921875]); no per-layer scale",
+    "bias": "signed int16 = round_half_even(128 * b), same global scale 128",
+    "currents": "int32 accumulator: sum of active input weights + bias; for binary spikes represented as 128, (128 * w) >> 7 == w exactly",
+    "membrane": "integer LIF update v = ((beta_q * v) >> 7) + current; arithmetic right shift by 7 (floor for signed integers); beta_q = round(beta * 128) = 115 for beta=0.90",
+    "threshold": "integer threshold_q = round(0.30 * 128) = 38; spike when v >= threshold_q",
+    "reset": "immediate subtract reset v <- v - spike * threshold_q for hidden LIF layers and the spike-count output layer",
+    "readout": "spiking spike-count readout: o = ((beta_out_q * o) >> 7) + dense_current, beta_out_q = 128 for beta_out=1.0; s_out = (o >= 128); immediate subtract reset; logits = integer sum of s_out over T=50 steps",
+    "rounding": "floor arithmetic right shift >>7 everywhere; no floating point in inference; note teacher HLS snn_mlp.cpp uses delayed reset and > comparison, while this project keeps immediate subtract reset and >= matching training BPTT and Lecture 8"
+  },
+  "weights_file": "ml/weights/snn/raw.npz",
+  "selected_on": "validation fixed-point macro-F1 (validation.json)",
+  "validation_activity": {
+    "n_windows": 2273,
+    "time_steps": 50,
+    "input_channels": 12,
+    "input_spikes_total": 353536,
+    "input_spike_rate": 0.25922862589822554,
+    "input_sparse_fraction": 0.7407713741017745,
+    "mean_spikes_per_window": 155.53717553893532,
+    "std_spikes_per_window": 92.18522524744945,
+    "pos_fraction_of_spikes": 0.5018781679942071,
+    "per_axis_positive_mean": [
+      0.28139023317201933,
+      0.3111834579850418,
+      0.2144918609766828,
+      0.25400791904971404,
+      0.21370875494940608,
+      0.2864320281566212
+    ],
+    "per_axis_negative_mean": [
+      0.2491684997800264,
+      0.32117025956885176,
+      0.23636603607567092,
+      0.2566739991201056,
+      0.2113418389793225,
+      0.27480862296524416
+    ],
+    "hidden1_firing_rate": 0.12727700175978882,
+    "hidden2_firing_rate": 0.10610921689397272,
+    "hidden1_sparse_fraction": 0.8727229833602905,
+    "hidden2_sparse_fraction": 0.8938907980918884,
+    "hidden1_total_spikes": 925762,
+    "hidden2_total_spikes": 771796,
+    "synaptic_events_total": 85734052,
+    "synaptic_events_per_window": 37718.456665200174,
+    "dense_synapses": 5184,
+    "neuron_updates_per_window": 6650
+  }
+}

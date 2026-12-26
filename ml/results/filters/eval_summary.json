@@ -1,0 +1,688 @@
+{
+  "data": "train+val protocol samples only; test split never read",
+  "n_recordings": 1474,
+  "filters": {
+    "fir": "55-tap Kaiser low-pass, Q1.15, fs=104 Hz, group delay 27 samples (0.260 s)",
+    "iir": "4th-order Butterworth (2 biquads DF-II transposed), Q2.14, fs=104 Hz, group delay 2.68-4.80 samples (26-46 ms)"
+  },
+  "noise_attenuation_stopband_20_52hz_db": {
+    "train_gesture_fir_gyro": 31.276466699219036,
+    "train_gesture_fir_accel": 20.718558967506073,
+    "train_gesture_iir_gyro": 19.741662407830603,
+    "train_gesture_iir_accel": 15.453292747239791,
+    "train_idle_fir_gyro": 28.358835355131184,
+    "train_idle_fir_accel": 33.230691474686694,
+    "train_idle_iir_gyro": 21.414351845973783,
+    "train_idle_iir_accel": 22.209865132103115,
+    "val_gesture_fir_gyro": 32.634394858645386,
+    "val_gesture_fir_accel": 23.041021300814798,
+    "val_gesture_iir_gyro": 19.074968659725315,
+    "val_gesture_iir_accel": 17.43944740424469,
+    "val_idle_fir_gyro": 24.766550969104188,
+    "val_idle_fir_accel": 31.49654339294233,
+    "val_idle_iir_gyro": 17.825025876516243,
+    "val_idle_iir_accel": 21.01227650205715
+  },
+  "noise_attenuation_theory_db": {
+    "train_gesture_fir_gyro": 57.63411122300908,
+    "train_gesture_fir_accel": 57.61430035776453,
+    "train_gesture_iir_gyro": 20.83212794728272,
+    "train_gesture_iir_accel": 20.955543852558932,
+    "train_idle_fir_gyro": 57.82104544944723,
+    "train_idle_fir_accel": 58.40932914461651,
+    "train_idle_iir_gyro": 22.59427277468147,
+    "train_idle_iir_accel": 23.097915651849128,
+    "val_gesture_fir_gyro": 57.035630809592526,
+    "val_gesture_fir_accel": 57.230932023958985,
+    "val_gesture_iir_gyro": 20.05684775660415,
+    "val_gesture_iir_accel": 20.58832711495626,
+    "val_idle_fir_gyro": 56.888059986566404,
+    "val_idle_fir_accel": 58.03070296949744,
+    "val_idle_iir_gyro": 19.286106453003107,
+    "val_idle_iir_accel": 21.895052745153084
+  },
+  "noise_attenuation_float_ref_db": {
+    "train_gesture_fir_gyro": 31.365880848565677,
+    "train_gesture_fir_accel": 33.91262087601675,
+    "train_gesture_iir_gyro": 19.74588851930988,
+    "train_gesture_iir_accel": 20.056561706587267,
+    "train_idle_fir_gyro": 36.86160316853349,
+    "train_idle_fir_accel": 38.97064082372436,
+    "train_idle_iir_gyro": 21.796767375911436,
+    "train_idle_iir_accel": 22.332573027518947,
+    "val_gesture_fir_gyro": 32.742563928456924,
+    "val_gesture_fir_accel": 34.20373773763465,
+    "val_gesture_iir_gyro": 19.077771949812355,
+    "val_gesture_iir_accel": 19.713389096488477,
+    "val_idle_fir_gyro": 33.26470965336051,
+    "val_idle_fir_accel": 38.09078848085798,
+    "val_idle_iir_gyro": 18.298647515584634,
+    "val_idle_iir_accel": 21.201643828799487
+  },
+  "noise_attenuation_limits": {
+    "train_gesture_fir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.08941414934663798,
+      "leakage_excess_over_theory_db": 26.268230374443405,
+      "measured_stopband_psd_over_floor_db": 16.92914349946146,
+      "floor_limited": false,
+      "leakage_limited": true
+    },
+    "train_gesture_fir_accel": {
+      "fixed_excess_over_float_ref_db": 13.19406190851068,
+      "leakage_excess_over_theory_db": 23.701679481747778,
+      "measured_stopband_psd_over_floor_db": 30.470213960453844,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "train_gesture_iir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.004226111479277783,
+      "leakage_excess_over_theory_db": 1.0862394279728436,
+      "measured_stopband_psd_over_floor_db": 28.587810808541292,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "train_gesture_iir_accel": {
+      "fixed_excess_over_float_ref_db": 4.603268959347478,
+      "leakage_excess_over_theory_db": 0.8989821459716623,
+      "measured_stopband_psd_over_floor_db": 35.88688073592886,
+      "floor_limited": true,
+      "leakage_limited": false
+    },
+    "train_idle_fir_gyro": {
+      "fixed_excess_over_float_ref_db": 8.50276781340231,
+      "leakage_excess_over_theory_db": 20.95944228091374,
+      "measured_stopband_psd_over_floor_db": 0.5465538480122671,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "train_idle_fir_accel": {
+      "fixed_excess_over_float_ref_db": 5.739949349037666,
+      "leakage_excess_over_theory_db": 19.43868832089215,
+      "measured_stopband_psd_over_floor_db": 1.2256003914150158,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "train_idle_iir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.38241552993765215,
+      "leakage_excess_over_theory_db": 0.7975053987700362,
+      "measured_stopband_psd_over_floor_db": 8.54655328741472,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "train_idle_iir_accel": {
+      "fixed_excess_over_float_ref_db": 0.12270789541583318,
+      "leakage_excess_over_theory_db": 0.7653426243301789,
+      "measured_stopband_psd_over_floor_db": 13.397427475949693,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "val_gesture_fir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.10816906981153829,
+      "leakage_excess_over_theory_db": 24.293066881135598,
+      "measured_stopband_psd_over_floor_db": 15.95125958523105,
+      "floor_limited": false,
+      "leakage_limited": true
+    },
+    "val_gesture_fir_accel": {
+      "fixed_excess_over_float_ref_db": 11.16271643681985,
+      "leakage_excess_over_theory_db": 23.02719428632434,
+      "measured_stopband_psd_over_floor_db": 29.365379521243433,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "val_gesture_iir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.002803290087041801,
+      "leakage_excess_over_theory_db": 0.9790758067917932,
+      "measured_stopband_psd_over_floor_db": 29.89032312785817,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "val_gesture_iir_accel": {
+      "fixed_excess_over_float_ref_db": 2.2739416922437843,
+      "leakage_excess_over_theory_db": 0.874938018467788,
+      "measured_stopband_psd_over_floor_db": 35.69797661291708,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "val_idle_fir_gyro": {
+      "fixed_excess_over_float_ref_db": 8.498158684256328,
+      "leakage_excess_over_theory_db": 23.623350333205888,
+      "measured_stopband_psd_over_floor_db": 0.566374079342493,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "val_idle_fir_accel": {
+      "fixed_excess_over_float_ref_db": 6.5942450879156524,
+      "leakage_excess_over_theory_db": 19.93991448863946,
+      "measured_stopband_psd_over_floor_db": 1.0406565353513597,
+      "floor_limited": true,
+      "leakage_limited": true
+    },
+    "val_idle_iir_gyro": {
+      "fixed_excess_over_float_ref_db": 0.47362163906838906,
+      "leakage_excess_over_theory_db": 0.9874589374184756,
+      "measured_stopband_psd_over_floor_db": 7.468184167657693,
+      "floor_limited": false,
+      "leakage_limited": false
+    },
+    "val_idle_iir_accel": {
+      "fixed_excess_over_float_ref_db": 0.18936732674233278,
+      "leakage_excess_over_theory_db": 0.6934089163535992,
+      "measured_stopband_psd_over_floor_db": 11.479389410748173,
+      "floor_limited": false,
+      "leakage_limited": false
+    }
+  },
+  "noise_attenuation_note": "Welch PSD (nperseg=64, hann, noverlap=32, density) of protocol regions; attenuation = 10*log10(integrated raw PSD / integrated filtered PSD) over the band; theoretical = raw PSD weighted by |H|^2; raw and filtered spans are delay-aligned (filtered[n+d] vs raw[n], d=27 FIR / 3 IIR) so both cover the same signal interval; stopband_attenuation_float_ref_db is the same measurement on the double-precision filter with quantized coefficients: its excess over theoretical is Welch spectral leakage from the passband; fixed_excess_over_float_ref_stopband_db is the excess caused by the fixed-point output (rounding noise floor = (1 LSB)^2/12/(fs/2))",
+  "inband_gain_0_13hz_db": {
+    "train_gesture_fir_gyro": -0.018585958294935784,
+    "train_gesture_fir_accel": -0.022171034525676772,
+    "train_gesture_iir_gyro": -0.002807332916793755,
+    "train_gesture_iir_accel": -0.004351499543410706,
+    "train_idle_fir_gyro": -0.015703863012171054,
+    "train_idle_fir_accel": -0.013914503465300425,
+    "train_idle_iir_gyro": -0.02626130953806004,
+    "train_idle_iir_accel": -0.027623859821912802,
+    "val_gesture_fir_gyro": -0.01700122182334726,
+    "val_gesture_fir_accel": -0.02213564197285077,
+    "val_gesture_iir_gyro": -0.0038209026826896315,
+    "val_gesture_iir_accel": -0.008937810290485085,
+    "val_idle_fir_gyro": -0.014756786734988429,
+    "val_idle_fir_accel": -0.013321092819225552,
+    "val_idle_iir_gyro": -0.07300641069104793,
+    "val_idle_iir_accel": -0.05583385806499753
+  },
+  "fixed_vs_float": {
+    "train": {
+      "fir": {
+        "arith": {
+          "all_protocol_samples": {
+            "rms_counts": 8.337480897628524,
+            "max_abs_counts": 3135.192901611328,
+            "sqnr_db": 56.74923425989098,
+            "frac_gt_1_lsb": 0.00019383988998934314
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.28740166739386824,
+            "max_abs_counts": 0.5,
+            "sqnr_db": 85.63300316391519,
+            "frac_gt_1_lsb": 0.0
+          }
+        },
+        "coeff": {
+          "all_protocol_samples": {
+            "rms_counts": 0.11144058252781382,
+            "max_abs_counts": 1.6174344437440595,
+            "sqnr_db": 94.22914216594629,
+            "frac_gt_1_lsb": 6.432355093816769e-05
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.10102391006283577,
+            "max_abs_counts": 1.2172069796597498,
+            "sqnr_db": 94.71437873194148,
+            "frac_gt_1_lsb": 6.607987735574763e-06
+          }
+        },
+        "total": {
+          "all_protocol_samples": {
+            "rms_counts": 8.337850465968282,
+            "max_abs_counts": 3134.126622591066,
+            "sqnr_db": 56.74892759639188,
+            "frac_gt_1_lsb": 0.0007101667718443648
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.30455707235799934,
+            "max_abs_counts": 1.6523266085659998,
+            "sqnr_db": 85.12948842259203,
+            "frac_gt_1_lsb": 0.0002605435164312335
+          }
+        }
+      },
+      "iir": {
+        "arith": {
+          "all_protocol_samples": {
+            "rms_counts": 16.669934495126427,
+            "max_abs_counts": 3680.902850111306,
+            "sqnr_db": 50.846850232016465,
+            "frac_gt_1_lsb": 0.0861848658853963
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.5796558504111119,
+            "max_abs_counts": 2.3930956532585697,
+            "sqnr_db": 79.63460430120338,
+            "frac_gt_1_lsb": 0.08471309355363854
+          }
+        },
+        "coeff": {
+          "all_protocol_samples": {
+            "rms_counts": 0.10315624257483128,
+            "max_abs_counts": 2.3158816629038483,
+            "sqnr_db": 95.01562356568786,
+            "frac_gt_1_lsb": 0.00017732438366738118
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.09239198806166528,
+            "max_abs_counts": 1.3277155935880955,
+            "sqnr_db": 95.58532763060268,
+            "frac_gt_1_lsb": 1.901805954934806e-05
+          }
+        },
+        "total": {
+          "all_protocol_samples": {
+            "rms_counts": 16.672810669305367,
+            "max_abs_counts": 3681.2004051861804,
+            "sqnr_db": 50.845357490670615,
+            "frac_gt_1_lsb": 0.09116124871135589
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.5868000348644139,
+            "max_abs_counts": 2.460723416066685,
+            "sqnr_db": 79.52821125554024,
+            "frac_gt_1_lsb": 0.08885237421455414
+          }
+        }
+      }
+    },
+    "val": {
+      "fir": {
+        "arith": {
+          "all_protocol_samples": {
+            "rms_counts": 6.229520631966703,
+            "max_abs_counts": 1297.7951965332031,
+            "sqnr_db": 57.980545197042645,
+            "frac_gt_1_lsb": 0.000138670197537933
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.28736124450171335,
+            "max_abs_counts": 0.5,
+            "sqnr_db": 84.1750602525908,
+            "frac_gt_1_lsb": 0.0
+          }
+        },
+        "coeff": {
+          "all_protocol_samples": {
+            "rms_counts": 0.08822752459490692,
+            "max_abs_counts": 1.5293194219921133,
+            "sqnr_db": 94.95760530780825,
+            "frac_gt_1_lsb": 0.00010735757228743201
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.07244717545914087,
+            "max_abs_counts": 1.18817695805501,
+            "sqnr_db": 96.14323655918867,
+            "frac_gt_1_lsb": 9.443673211132202e-06
+          }
+        },
+        "total": {
+          "all_protocol_samples": {
+            "rms_counts": 6.230816293959694,
+            "max_abs_counts": 1297.8346492908968,
+            "sqnr_db": 57.9787882564544,
+            "frac_gt_1_lsb": 0.0006680026720106881
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.29632409728968734,
+            "max_abs_counts": 1.48584541508626,
+            "sqnr_db": 83.90832631887582,
+            "frac_gt_1_lsb": 0.00012906353388547344
+          }
+        }
+      },
+      "iir": {
+        "arith": {
+          "all_protocol_samples": {
+            "rms_counts": 12.145916352600901,
+            "max_abs_counts": 2042.9307828338933,
+            "sqnr_db": 52.38575210735271,
+            "frac_gt_1_lsb": 0.08554012787479721
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.5795825381194902,
+            "max_abs_counts": 2.403330360185464,
+            "sqnr_db": 78.29229108691577,
+            "frac_gt_1_lsb": 0.0844730579155913
+          }
+        },
+        "coeff": {
+          "all_protocol_samples": {
+            "rms_counts": 0.08418564121838462,
+            "max_abs_counts": 1.7868250761075615,
+            "sqnr_db": 95.56960258404233,
+            "frac_gt_1_lsb": 0.00022664376371791202
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.06907126326713704,
+            "max_abs_counts": 1.626810589883462,
+            "sqnr_db": 96.76865304680098,
+            "frac_gt_1_lsb": 3.296723998266865e-05
+          }
+        },
+        "total": {
+          "all_protocol_samples": {
+            "rms_counts": 12.148107675772097,
+            "max_abs_counts": 2043.3158822780897,
+            "sqnr_db": 52.384190413532735,
+            "frac_gt_1_lsb": 0.08882348029392118
+          },
+          "no_overflow_recordings": {
+            "rms_counts": 0.5835247016776574,
+            "max_abs_counts": 2.3766712576616555,
+            "sqnr_db": 78.23341612232902,
+            "frac_gt_1_lsb": 0.0867289590515482
+          }
+        }
+      }
+    }
+  },
+  "saturation_events": {
+    "train": {
+      "fir": {
+        "n_recordings": 980,
+        "n_recordings_with_saturation": 77,
+        "n_saturated_samples": 223,
+        "n_protocol_samples": 1150434,
+        "n_saturated_by_channel_fir": [
+          0,
+          0,
+          0,
+          188,
+          23,
+          12
+        ],
+        "n_saturated_by_section_channel_iir": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "max_abs_total_error_on_protocol_samples": 3134.126622591066,
+        "frac_recordings_with_saturation": 0.07857142857142857,
+        "frac_saturated_samples_of_protocol": 0.00019383988998934314,
+        "note": "saturation occurs only on accelerometer channels when the raw sensor is already at/near its +/-4 g rail (raw counts +/-32750..-32764); the filtered overshoot is clipped to int16 by the PL filter_writer"
+      },
+      "iir": {
+        "n_recordings": 980,
+        "n_recordings_with_saturation": 83,
+        "n_saturated_samples": 184,
+        "n_protocol_samples": 1150434,
+        "n_saturated_by_channel_fir": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n_saturated_by_section_channel_iir": [
+          [
+            0,
+            0,
+            0,
+            17,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            139,
+            15,
+            9
+          ]
+        ],
+        "max_abs_total_error_on_protocol_samples": 3681.2004051861804,
+        "frac_recordings_with_saturation": 0.08469387755102041,
+        "frac_saturated_samples_of_protocol": 0.0001599396401705791,
+        "note": "saturation occurs only on accelerometer channels when the raw sensor is already at/near its +/-4 g rail (raw counts +/-32750..-32764); the filtered overshoot is clipped to int16 by the PL filter_writer"
+      }
+    },
+    "val": {
+      "fir": {
+        "n_recordings": 494,
+        "n_recordings_with_saturation": 32,
+        "n_saturated_samples": 94,
+        "n_protocol_samples": 670656,
+        "n_saturated_by_channel_fir": [
+          0,
+          0,
+          0,
+          76,
+          0,
+          18
+        ],
+        "n_saturated_by_section_channel_iir": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "max_abs_total_error_on_protocol_samples": 1297.8346492908968,
+        "frac_recordings_with_saturation": 0.06477732793522267,
+        "frac_saturated_samples_of_protocol": 0.000140161274930814,
+        "note": "saturation occurs only on accelerometer channels when the raw sensor is already at/near its +/-4 g rail (raw counts +/-32750..-32764); the filtered overshoot is clipped to int16 by the PL filter_writer"
+      },
+      "iir": {
+        "n_recordings": 494,
+        "n_recordings_with_saturation": 30,
+        "n_saturated_samples": 69,
+        "n_protocol_samples": 670656,
+        "n_saturated_by_channel_fir": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n_saturated_by_section_channel_iir": [
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            49,
+            0,
+            14
+          ]
+        ],
+        "max_abs_total_error_on_protocol_samples": 2043.3158822780897,
+        "frac_recordings_with_saturation": 0.06072874493927125,
+        "frac_saturated_samples_of_protocol": 0.000102884340108789,
+        "note": "saturation occurs only on accelerometer channels when the raw sensor is already at/near its +/-4 g rail (raw counts +/-32750..-32764); the filtered overshoot is clipped to int16 by the PL filter_writer"
+      }
+    }
+  },
+  "accumulator_stats": {
+    "fir": {
+      "max_abs_acc": 1176475825,
+      "acc_worst_case": 1886126080,
+      "n_saturated": 317,
+      "n_samples": 2177964,
+      "n_round_ties": 60
+    },
+    "iir": {
+      "max_abs_acc": [
+        537260571,
+        586905859
+      ],
+      "max_abs_s1": [
+        477728383,
+        508898395
+      ],
+      "max_abs_s2": [
+        45685148,
+        226727497
+      ],
+      "n_saturated": [
+        27,
+        226
+      ],
+      "n_samples": 2177964
+    }
+  },
+  "fir_cmodel_check": {
+    "status": "ok",
+    "all_bit_exact": true,
+    "output_width": 17,
+    "tests": {
+      "real_recording": {
+        "bit_exact": true,
+        "n_mismatch": 0,
+        "max_abs_acc": 658498841
+      },
+      "random_int16": {
+        "bit_exact": true,
+        "n_mismatch": 0,
+        "max_abs_acc": 1034124626
+      },
+      "worst_case_overflow": {
+        "bit_exact": true,
+        "n_mismatch": 0,
+        "max_abs_acc": 1886068520
+      },
+      "impulse_response": {
+        "bit_exact": true,
+        "n_mismatch": 0,
+        "max_abs_acc": 360830204
+      },
+      "warm_start_preload": {
+        "bit_exact": true,
+        "n_mismatch": 0,
+        "max_abs_acc": null
+      },
+      "full_precision_vs_accumulator": {
+        "bit_exact": null,
+        "n_mismatch": 0,
+        "max_abs_acc": 498859054
+      },
+      "output_width_16_scaling_diagnostic": {
+        "bit_exact": null,
+        "n_mismatch": null,
+        "max_abs_acc": null
+      }
+    }
+  },
+  "delay_alignment": {
+    "fir": {
+      "n_gesture_recordings": 1164,
+      "lag_samples_mean": 27.0,
+      "lag_samples_median": 27.0,
+      "lag_samples_std": 0.0,
+      "lag_samples_min": 27.0,
+      "lag_samples_max": 27.0,
+      "lag_s_mean": 0.25961538461538464,
+      "lag_s_median": 0.25961538461538464,
+      "theoretical_group_delay_samples": 27.0,
+      "note": "lag = integer shift d minimising RMS(raw[n] - filtered[n+d]) over the gesture active interval (all channels, physical units); residual_rel_rms is the RMS difference at that lag divided by raw RMS"
+    },
+    "iir": {
+      "n_gesture_recordings": 1164,
+      "lag_samples_mean": 3.0,
+      "lag_samples_median": 3.0,
+      "lag_samples_std": 0.0,
+      "lag_samples_min": 3.0,
+      "lag_samples_max": 3.0,
+      "lag_s_mean": 0.028846153846153848,
+      "lag_s_median": 0.028846153846153848,
+      "theoretical_group_delay_samples": 3.741909470533804,
+      "note": "lag = integer shift d minimising RMS(raw[n] - filtered[n+d]) over the gesture active interval (all channels, physical units); residual_rel_rms is the RMS difference at that lag divided by raw RMS"
+    }
+  },
+  "transients": {
+    "init": "warm start (state preloaded to DC steady state of first sample)",
+    "warm_start_memory_ms": {
+      "fir": 519.2307692307693,
+      "iir": 346.15384615384613
+    },
+    "zero_vs_warm_removed_transient_max_abs_accel_counts_val": {
+      "fir": 10565.0,
+      "iir": 9632.0
+    },
+    "zero_vs_warm_samples_gt_1count_median_train": {
+      "fir": 54.0,
+      "iir": 26.0
+    },
+    "step_settling_samples_0.1pct": {
+      "fir": 52,
+      "iir": 21
+    },
+    "zero_vs_warm_removed_transient_max_abs_counts_train": {
+      "fir": 15366.0,
+      "iir": 14009.0
+    },
+    "zero_vs_warm_removed_transient_max_abs_accel_counts_train": {
+      "fir": 13384.0,
+      "iir": 12202.0
+    },
+    "warm_start_memory_samples": {
+      "fir": 54,
+      "iir": 36
+    },
+    "windows_start_in_memory_region_frac_train": {
+      "fir": 0.4419840566873339,
+      "iir": 0.2503690581635666
+    }
+  },
+  "iir_stability": {
+    "max_abs_pole_q14": 0.7327941762101415,
+    "zero_input_tail_max_abs_counts": 1,
+    "bounded_under_full_scale": true
+  },
+  "example_trace_recording": "session_blanka/circle/circle_001",
+  "outputs": [
+    "cost.json",
+    "cutoff_candidates.csv",
+    "design_candidates.csv",
+    "design_summary.json",
+    "distortion.json",
+    "eval_summary.json",
+    "filter_response.png",
+    "fir_cmodel_check.json",
+    "fixed_vs_float.json",
+    "fixed_vs_float_error.png",
+    "iir_stability.json",
+    "noise_attenuation.csv",
+    "noise_attenuation.json",
+    "noise_attenuation_psd.png",
+    "response_metrics.json",
+    "spectrum_and_filters.png",
+    "spectrum_justification.json",
+    "tests.json",
+    "traces_delay_zoom.png",
+    "traces_raw_fir_iir.png",
+    "transient_and_stability.png",
+    "transients.json"
+  ]
+}

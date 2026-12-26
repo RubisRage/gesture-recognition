@@ -1,0 +1,40 @@
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:16:19
+  **** Start of session at: Thu Dec 24 18:30:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/build_iir 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/build_iir/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/build_iir'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config_iir.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=snn_accel.cpp' from hls_config_iir.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/snn_accel.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=tb_snn_accel.cpp' from hls_config_iir.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/tb_snn_accel.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.cflags=-DSNN_COND=2' from hls_config_iir.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'syn.top=snn_accel_iir' from hls_config_iir.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config_iir.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=10' from hls_config_iir.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=27%' from hls_config_iir.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.7ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config_iir.cfg(5)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/rubisrage/Projects/vivado-projects/assignment_final_notancutre/hardware/hls/snn_accel/build_iir/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../tb_snn_accel.cpp in debug mode
+   Compiling ../../../../snn_accel.cpp in debug mode
+   Generating csim.exe
+SNN iir golden: 50/50 vectors, 30000/30000 spike bits, 250/250 logit fields, 50/50 predictions agree, 200/200 activity counters agree, 0 deviations
+SNN iir boundary: 5/5 cases, 0 deviations
+SNN iir back-to-back: 0 deviations
+PASS snn_accel_iir testbench
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 1.31 seconds. Total CPU system time: 0.35 seconds. Total elapsed time: 1.56 seconds; peak allocated memory: 261.738 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 5s

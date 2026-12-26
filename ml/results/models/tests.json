@@ -1,0 +1,86 @@
+{
+  "passed": 16,
+  "n_tests": 16,
+  "tests": [
+    {
+      "name": "test_split_counts_and_order",
+      "passed": true,
+      "detail": "9672 windows (8405 converted + 1267 recorded train-only); val 2273 matches windows.csv order; split counts [498, 541, 641, 139, 454]"
+    },
+    {
+      "name": "test_window_dataset_matches_frozen_protocol",
+      "passed": true,
+      "detail": "raw: exact on session_chris/circle/circle_001,session_chris/circle/circle_002; fir: exact on session_chris/circle/circle_001,session_chris/circle/circle_002; iir: exact on session_chris/circle/circle_001,session_chris/circle/circle_002"
+    },
+    {
+      "name": "test_recorded_train_windows_match_protocol",
+      "passed": true,
+      "detail": "recorded train windows (1267) reconstruct from dataset_recorded via D.recording_path (checked session_aitor/circle/circle_001)"
+    },
+    {
+      "name": "test_condition_filters_differ_and_norm_stats_are_train_only",
+      "passed": true,
+      "detail": "raw/fir/iir tensors differ; per-condition v1.1 train-only stats include recorded users"
+    },
+    {
+      "name": "test_rotation_augmentation_train_only",
+      "passed": true,
+      "detail": "SO(3) rotation deterministic, preserves 3-vector norms, val unchanged"
+    },
+    {
+      "name": "test_no_test_data_in_training_paths",
+      "passed": true,
+      "detail": "validation/candidate artifacts contain validation metrics only (n=2273); test not loaded by training code"
+    },
+    {
+      "name": "test_quantize_input_and_rounding_edges",
+      "passed": true,
+      "detail": "Q8.8 saturation, round-half-even shift/division, Q12.12 clamp/ReLU requant edges OK"
+    },
+    {
+      "name": "test_cnn_models_and_fixed_point_determinism",
+      "passed": true,
+      "detail": "ds_cnn forward shapes/label order OK; Q8.8/Q12.12 fixed logits deterministic; params=3717 MACs=340960"
+    },
+    {
+      "name": "test_frozen_cnn_bundles_and_golden_vectors",
+      "passed": true,
+      "detail": "cnn bundles/golden bit-exact for raw, fir, iir (50 vectors each)"
+    },
+    {
+      "name": "test_snn_encoder_boundaries_and_shapes",
+      "passed": true,
+      "detail": "delta-threshold scale-128 boundaries strict (theta_i=38, default 19), shapes (N,50,12), polarity OK"
+    },
+    {
+      "name": "test_snn_three_layer_lif_structure",
+      "passed": true,
+      "detail": "three FC+LIF layers 12-64-64-5; T=1 LIF equations match; params=5317"
+    },
+    {
+      "name": "test_snn_model_and_fixed_point_determinism",
+      "passed": true,
+      "detail": "snn_64 forward deterministic; scale-128 int16/int32 fixed logits/activity deterministic; params=5317"
+    },
+    {
+      "name": "test_frozen_snn_bundles_and_golden_vectors",
+      "passed": true,
+      "detail": "snn bundles/golden bit-exact for raw, fir, iir (50 vectors each)"
+    },
+    {
+      "name": "test_manifest_completeness_and_hashes",
+      "passed": true,
+      "detail": "6 models frozen; 18 files SHA-256 verified; v1.1 protocol + recorded train hashes match; selection matches validation records"
+    },
+    {
+      "name": "test_final_six_configuration_results",
+      "passed": true,
+      "detail": "six frozen models evaluated once on test (n=2745, incl. idle); summary CSV/JSON consistent; validation-only filter choice = fir"
+    },
+    {
+      "name": "test_final_accuracy_sanity_and_quantization_gap",
+      "passed": true,
+      "detail": "all six test accuracies/F1 in range; fixed/float agreement >0.85 and F1 gap <0.05"
+    }
+  ]
+}

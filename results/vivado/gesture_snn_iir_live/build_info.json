@@ -1,0 +1,101 @@
+{
+  "spec": {
+    "project": "gesture_snn_iir_live",
+    "model": "snn",
+    "filter": "iir",
+    "source": "live",
+    "has_ring1": true,
+    "expected_variant_id": 1196621833,
+    "expected_variant_id_hex": "0x47530009"
+  },
+  "stage": "full",
+  "result_dir": "results/vivado/gesture_snn_iir_live",
+  "log": "results/vivado/logs/gesture_snn_iir_live_full.log",
+  "log_meta": {
+    "log_exists": true,
+    "bd_validated": true,
+    "bd_project": "gesture_snn_iir_live",
+    "bd_model": "snn",
+    "bd_filter": "iir",
+    "bd_source": "live",
+    "bd_has_ring1": true,
+    "build_done_line": {
+      "project": "gesture_snn_iir_live",
+      "wns": "0.470",
+      "whs": "0.015"
+    },
+    "errors": []
+  },
+  "address_map": {
+    "segments": {
+      "/model_core/Data_m_axi_gmem/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_input_bram_ctrl_Mem0": {
+        "offset": "0x40000000",
+        "range": "0x2000"
+      },
+      "/processing_system7_0/Data/SEG_model_core_Reg": {
+        "offset": "0x43C00000",
+        "range": "0x10000"
+      },
+      "/processing_system7_0/Data/SEG_ring0_bram_ctrl_Mem0": {
+        "offset": "0x40004000",
+        "range": "0x4000"
+      },
+      "/processing_system7_0/Data/SEG_ring1_bram_ctrl_Mem0": {
+        "offset": "0x40008000",
+        "range": "0x4000"
+      },
+      "/processing_system7_0/Data/SEG_u_pl_reg0": {
+        "offset": "0x43C10000",
+        "range": "0x1000"
+      }
+    },
+    "check": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "artifacts": {
+    "required": [
+      "gesture_snn_iir_live_address_map.txt",
+      "gesture_snn_iir_live_synth_utilization.rpt",
+      "gesture_snn_iir_live_synth_utilization_hierarchical.rpt",
+      "gesture_snn_iir_live_synth_timing_summary.rpt",
+      "gesture_snn_iir_live.bit",
+      "gesture_snn_iir_live.xsa",
+      "gesture_snn_iir_live_utilization.rpt",
+      "gesture_snn_iir_live_utilization_hierarchical.rpt",
+      "gesture_snn_iir_live_timing_summary.rpt",
+      "gesture_snn_iir_live_timing_setup.rpt",
+      "gesture_snn_iir_live_timing_hold.rpt",
+      "gesture_snn_iir_live_timing_slack.txt",
+      "gesture_snn_iir_live_clock_utilization.rpt",
+      "gesture_snn_iir_live_route_status.rpt",
+      "gesture_snn_iir_live_drc.rpt",
+      "gesture_snn_iir_live_power.rpt"
+    ],
+    "missing": [],
+    "empty": []
+  },
+  "timing": {
+    "wns_ns": 0.47,
+    "whs_ns": 0.015,
+    "timing_met": true
+  },
+  "utilization": {
+    "lut": 12227,
+    "ff": 15478,
+    "bram": 24,
+    "dsp": 85,
+    "io": 7,
+    "bufg": 3
+  },
+  "xsa_entries": 25,
+  "xsa_has_bit": true,
+  "errors": [],
+  "pass": true,
+  "return_code": 0
+}
