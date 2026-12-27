@@ -21,9 +21,11 @@ accuracy and replay parity, still-board live validation, timing distributions,
 accounting campaign and resource/power estimates; active gesture trials and
 energy were not measured (see `docs/09` section 9). Phase 5 is in progress: the
 live demo UI is in place (`host/live_demo.py`, see `docs/08-build-and-run.md`
-section 6.1); the CNN-vs-SNN comparison doc `docs/10`, the demonstration
-video and the final report remain. The per-item report checklist with
-documentation links is `docs/15-report-checklist.md`.
+section 6.1) and the validation-only SNN encoding-threshold trade-off study is
+complete (`docs/05-snn.md` section 12.2, `results/phase5/snn_tradeoff/`); the
+CNN-vs-SNN comparison doc `docs/10`, the demonstration video and the final
+report remain. The per-item report checklist with documentation links is
+`docs/15-report-checklist.md`.
 
 ## System in one line
 
@@ -48,7 +50,7 @@ on identical held-out recordings: CNN and SNN x raw / FIR / IIR.
 | `vitis/` | Vitis 2026.1 embedded workspace: 12 per-variant platform/application component pairs (`gesture_<variant>_{platform,app}`) and the shared bare-metal firmware sources (`vitis/firmware/`). |
 | `host/` | PC-side Python serial client, evaluation and live-demo scripts. |
 | `scripts/` | Build, export and board-programming scripts. |
-| `results/` | Board logs, timing measurements, synthesis/implementation reports; `results/phase4/` holds the Phase 4 measurement campaign evidence and summary. |
+| `results/` | Board logs, timing measurements, synthesis/implementation reports; `results/phase4/` holds the Phase 4 measurement campaign evidence and summary; `results/phase5/snn_tradeoff/` holds the validation-only SNN encoding-threshold trade-off evidence. |
 | `.venv/` | Local Python 3.12 virtual environment (not part of the deliverable sources). |
 
 ### Tool workspaces

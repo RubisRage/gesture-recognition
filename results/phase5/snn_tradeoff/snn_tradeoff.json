@@ -1,0 +1,5014 @@
+{
+  "schema": "phase5-snn-tradeoff-v1",
+  "created_utc": "2026-12-27T20:51:26Z",
+  "study": "SNN encoding-threshold trade-off (validation-only, frozen weights)",
+  "script": {
+    "path": "scripts/phase5_snn_tradeoff.py",
+    "sha256": "10cafafd88ad2bbed95715cbbb8abe27e3c924cdc631432476819260b5391e76"
+  },
+  "frozen_inputs": {
+    "ml/weights/manifest.json": {
+      "role": "frozen_model_manifest",
+      "sha256": "b858a753ecf319cb6b6315566caf0bb1ed0209a953f776cf0f63b198f16ec711"
+    },
+    "ml/results/data/windows.csv": {
+      "role": "protocol_v1.1_windows",
+      "sha256": "96cd39d44df94bbfe7f3dfad7062181b717565666bde2d551dac870f8d533e3b"
+    },
+    "ml/norm_stats.json": {
+      "role": "frozen_normalization_stats",
+      "sha256": "3e11daba3639ab0c440a6b291390b6d6d4d45dae143e5cbc1e0f8c0676f22e5b"
+    },
+    "ml/weights/snn/raw.npz": {
+      "role": "snn_raw_weights",
+      "sha256": "0ebf5b0bc86080b0150c695d9ef94988782e8d606cc039ef989b956bae612796"
+    },
+    "ml/weights/snn/raw.json": {
+      "role": "snn_raw_metadata",
+      "sha256": "4f228c710ea5db6418f2afeb9f9527fc497d8d5f2b30d70a905851531c2bb825"
+    },
+    "ml/results/models/snn/raw/validation.json": {
+      "role": "snn_raw_validation",
+      "sha256": "e4c1f6de39d4f7378e90075b2573fde00a1b8ef325a388c6bd8d3ae0c4fb0ad4"
+    },
+    "ml/weights/snn/fir.npz": {
+      "role": "snn_fir_weights",
+      "sha256": "bfd6ccd5dfb73e563dbc4d6f7e9b260dc2361b8c1e8312bb9922674d5280567b"
+    },
+    "ml/weights/snn/fir.json": {
+      "role": "snn_fir_metadata",
+      "sha256": "1b4489ce15aeb98f5aa1dc5cc1d6e0871979d5e80ed492ecac9a1cd20f6306bc"
+    },
+    "ml/results/models/snn/fir/validation.json": {
+      "role": "snn_fir_validation",
+      "sha256": "49be810fa1126ef50db0fe644571e6be39abb1be0e97192865a7576c073744b5"
+    },
+    "ml/weights/snn/iir.npz": {
+      "role": "snn_iir_weights",
+      "sha256": "0b809e500edd77074b033ff2283b3236dec242b88a7fa6cc68dc4231f78a6598"
+    },
+    "ml/weights/snn/iir.json": {
+      "role": "snn_iir_metadata",
+      "sha256": "a52aaf33e2bbe30ecdf258ab4517927f5ad296bdba3565fab238f5b415ee9db7"
+    },
+    "ml/results/models/snn/iir/validation.json": {
+      "role": "snn_iir_validation",
+      "sha256": "e21c72e0c6f795b5550f67ee9a6fa70c2bcec334ce5ff8da496287fa71ec0eae"
+    }
+  },
+  "split": {
+    "name": "val",
+    "user": "chris",
+    "n_windows": 2273,
+    "class_counts": {
+      "circle": 498,
+      "idle": 541,
+      "square": 641,
+      "stroke": 139,
+      "triangle": 454
+    },
+    "window_source": "ml/results/data/windows.csv",
+    "protocol_version": "1.1"
+  },
+  "encoder": {
+    "mode": "delta",
+    "block": 3,
+    "time_steps": 50,
+    "input_f": 7,
+    "input_scale": 128,
+    "theta_relation": "theta_i = round(theta * 128 * block); theta = theta_i / (128 * block)",
+    "theta_grid_i": [
+      4,
+      8,
+      12,
+      16,
+      19,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "deployed_theta_i": 19,
+    "deployed_theta": 0.049479166666666664,
+    "fixed_axes": "block=3, T=50, beta/beta_out/hidden thresholds/readout unchanged"
+  },
+  "network": {
+    "params_deploy": 5317,
+    "dense_synapses": 5184,
+    "neuron_updates_per_step": 133
+  },
+  "method": "Inference-only sweep: frozen protocol-v1.1 snn_64 weights from ml/weights/manifest.json, validation split only (chris, 2273 windows), re-encoded with encode_spikes_fixed at each theta_i and run through fixed_forward_logits. No retraining, no test data, no recalibration applied to deployed artifacts.",
+  "baseline_reproduction": {
+    "raw": {
+      "condition": "raw",
+      "theta_i": 19,
+      "metrics_equal": true,
+      "activity_equal": true,
+      "sidecar_activity_equal": true,
+      "metrics_max_abs_diff": 0.0,
+      "activity_max_abs_diff": 0.0,
+      "sidecar_activity_max_abs_diff": 0.0,
+      "mismatch_notes": []
+    },
+    "fir": {
+      "condition": "fir",
+      "theta_i": 19,
+      "metrics_equal": true,
+      "activity_equal": true,
+      "sidecar_activity_equal": true,
+      "metrics_max_abs_diff": 0.0,
+      "activity_max_abs_diff": 0.0,
+      "sidecar_activity_max_abs_diff": 0.0,
+      "mismatch_notes": []
+    },
+    "iir": {
+      "condition": "iir",
+      "theta_i": 19,
+      "metrics_equal": true,
+      "activity_equal": true,
+      "sidecar_activity_equal": true,
+      "metrics_max_abs_diff": 0.0,
+      "activity_max_abs_diff": 0.0,
+      "sidecar_activity_max_abs_diff": 0.0,
+      "mismatch_notes": []
+    }
+  },
+  "conditions": {
+    "raw": {
+      "condition": "raw",
+      "weights_file": "ml/weights/snn/raw.npz",
+      "metadata_file": "ml/weights/snn/raw.json",
+      "network": {
+        "config_name": "snn_64",
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "complexity": {
+          "hidden_layers": [
+            64,
+            64
+          ],
+          "params_deploy": 5317,
+          "dense_synapses": 5184,
+          "neuron_updates_per_step": 133,
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        }
+      },
+      "deployed_theta_i": 19,
+      "deployed": {
+        "theta_i": 19,
+        "theta": 0.049479166666666664,
+        "accuracy": 0.7712274527056753,
+        "macro_f1": 0.7195192622033123,
+        "metrics": {
+          "accuracy": 0.7712274527056753,
+          "macro_f1": 0.7195192622033123,
+          "per_class": {
+            "circle": {
+              "precision": 0.8532494758909853,
+              "recall": 0.8172690763052208,
+              "f1": 0.8348717948717949,
+              "support": 498
+            },
+            "idle": {
+              "precision": 0.9783001808318263,
+              "recall": 1.0,
+              "f1": 0.9890310786106032,
+              "support": 541
+            },
+            "square": {
+              "precision": 0.7404458598726115,
+              "recall": 0.7254290171606864,
+              "f1": 0.7328605200945626,
+              "support": 641
+            },
+            "stroke": {
+              "precision": 0.312,
+              "recall": 0.5611510791366906,
+              "f1": 0.40102827763496146,
+              "support": 139
+            },
+            "triangle": {
+              "precision": 0.7178082191780822,
+              "recall": 0.5770925110132159,
+              "f1": 0.6398046398046398,
+              "support": 454
+            }
+          },
+          "confusion_matrix": [
+            [
+              407,
+              6,
+              23,
+              37,
+              25
+            ],
+            [
+              0,
+              541,
+              0,
+              0,
+              0
+            ],
+            [
+              32,
+              6,
+              465,
+              72,
+              66
+            ],
+            [
+              31,
+              0,
+              18,
+              78,
+              12
+            ],
+            [
+              7,
+              0,
+              122,
+              63,
+              262
+            ]
+          ],
+          "n": 2273
+        },
+        "activity": {
+          "n_windows": 2273,
+          "time_steps": 50,
+          "input_channels": 12,
+          "input_spikes_total": 353536,
+          "input_spike_rate": 0.25922862589822554,
+          "input_sparse_fraction": 0.7407713741017745,
+          "mean_spikes_per_window": 155.53717553893532,
+          "std_spikes_per_window": 92.18522524744945,
+          "pos_fraction_of_spikes": 0.5018781679942071,
+          "per_axis_positive_mean": [
+            0.28139023317201933,
+            0.3111834579850418,
+            0.2144918609766828,
+            0.25400791904971404,
+            0.21370875494940608,
+            0.2864320281566212
+          ],
+          "per_axis_negative_mean": [
+            0.2491684997800264,
+            0.32117025956885176,
+            0.23636603607567092,
+            0.2566739991201056,
+            0.2113418389793225,
+            0.27480862296524416
+          ],
+          "hidden1_spikes_per_window": 407.2864056313242,
+          "hidden2_spikes_per_window": 339.54949406071273,
+          "hidden1_firing_rate": 0.12727700175978882,
+          "hidden2_firing_rate": 0.10610921689397272,
+          "hidden1_sparse_fraction": 0.8727229833602905,
+          "hidden2_sparse_fraction": 0.8938907980918884,
+          "hidden1_total_spikes": 925762,
+          "hidden2_total_spikes": 771796,
+          "output_spikes_total": 106498,
+          "output_spikes_per_window": 46.853497580290366,
+          "output_spike_rate": 0.18741399032116146,
+          "synaptic_events_total": 85734052,
+          "synaptic_events_per_window": 37718.456665200174,
+          "dense_synapses": 5184,
+          "neuron_updates_per_window": 6650
+        },
+        "cost": {
+          "time_steps": 50,
+          "dense_macs_per_window": 259200,
+          "neuron_updates_per_window": 6650,
+          "encoder_ops_per_window": 1500,
+          "synaptic_events_per_window": 37718.456665200174,
+          "total_ops_per_window_dense": 267350,
+          "total_ops_per_window_event": 45868
+        }
+      },
+      "validation_best": {
+        "by_macro_f1": {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "macro_f1": 0.7195192622033123,
+          "accuracy": 0.7712274527056753
+        },
+        "by_accuracy": {
+          "theta_i": 12,
+          "theta": 0.03125,
+          "accuracy": 0.7729872415310163,
+          "macro_f1": 0.7169629961477458
+        }
+      },
+      "sweep": [
+        {
+          "theta_i": 4,
+          "theta": 0.010416666666666666,
+          "metrics": {
+            "accuracy": 0.6964364276286845,
+            "macro_f1": 0.6270993755951773,
+            "per_class": {
+              "circle": {
+                "precision": 0.6334991708126037,
+                "recall": 0.7670682730923695,
+                "f1": 0.6939146230699365,
+                "support": 498
+              },
+              "idle": {
+                "precision": 1.0,
+                "recall": 0.866913123844732,
+                "f1": 0.9287128712871288,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6166902404526167,
+                "recall": 0.6801872074882995,
+                "f1": 0.6468842729970327,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3333333333333333,
+                "recall": 0.19424460431654678,
+                "f1": 0.24545454545454545,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6513317191283293,
+                "recall": 0.5925110132158591,
+                "f1": 0.6205305651672434,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                382,
+                0,
+                87,
+                4,
+                25
+              ],
+              [
+                1,
+                469,
+                36,
+                35,
+                0
+              ],
+              [
+                103,
+                0,
+                436,
+                13,
+                89
+              ],
+              [
+                46,
+                0,
+                36,
+                27,
+                30
+              ],
+              [
+                71,
+                0,
+                112,
+                2,
+                269
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 513555,
+            "input_spike_rate": 0.3765618125824901,
+            "input_sparse_fraction": 0.6234381874175099,
+            "mean_spikes_per_window": 225.93708754949407,
+            "std_spikes_per_window": 89.95621950136287,
+            "pos_fraction_of_spikes": 0.5028770044104331,
+            "per_axis_positive_mean": [
+              0.3891333040035196,
+              0.41450945886493623,
+              0.3326352837659481,
+              0.3783633963924329,
+              0.3555917289925209,
+              0.40213814342278925
+            ],
+            "per_axis_negative_mean": [
+              0.35248570171579413,
+              0.4231236251649802,
+              0.35992960844698635,
+              0.37163220413550374,
+              0.3494852617685878,
+              0.3897140343158821
+            ],
+            "hidden1_spikes_per_window": 410.19665640123185,
+            "hidden2_spikes_per_window": 377.21909370875494,
+            "hidden1_firing_rate": 0.12818645512538496,
+            "hidden2_firing_rate": 0.11788096678398592,
+            "hidden1_sparse_fraction": 0.8718135356903076,
+            "hidden2_sparse_fraction": 0.8821190595626831,
+            "hidden1_total_spikes": 932377,
+            "hidden2_total_spikes": 857419,
+            "output_spikes_total": 122533,
+            "output_spikes_per_window": 53.908051033875935,
+            "output_spike_rate": 0.21563220413550374,
+            "synaptic_events_total": 96826743,
+            "synaptic_events_per_window": 42598.655081390236,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 42598.655081390236,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 50748
+          }
+        },
+        {
+          "theta_i": 8,
+          "theta": 0.020833333333333332,
+          "metrics": {
+            "accuracy": 0.7496700395952486,
+            "macro_f1": 0.690375079265909,
+            "per_class": {
+              "circle": {
+                "precision": 0.7395264116575592,
+                "recall": 0.8152610441767069,
+                "f1": 0.775549188156638,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9944547134935305,
+                "recall": 0.9944547134935305,
+                "f1": 0.9944547134935305,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.705574912891986,
+                "recall": 0.6318252730109204,
+                "f1": 0.6666666666666666,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.42452830188679247,
+                "recall": 0.3237410071942446,
+                "f1": 0.3673469387755102,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6163021868787276,
+                "recall": 0.6828193832599119,
+                "f1": 0.6478578892371996,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                406,
+                0,
+                60,
+                9,
+                23
+              ],
+              [
+                0,
+                538,
+                2,
+                1,
+                0
+              ],
+              [
+                75,
+                3,
+                405,
+                26,
+                132
+              ],
+              [
+                40,
+                0,
+                16,
+                45,
+                38
+              ],
+              [
+                28,
+                0,
+                91,
+                25,
+                310
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 452954,
+            "input_spike_rate": 0.332126411497287,
+            "input_sparse_fraction": 0.667873588502713,
+            "mean_spikes_per_window": 199.2758468983722,
+            "std_spikes_per_window": 99.69540951516409,
+            "pos_fraction_of_spikes": 0.5030378360716541,
+            "per_axis_positive_mean": [
+              0.3487901451825781,
+              0.3746414430268368,
+              0.29225692916849977,
+              0.33132424109106906,
+              0.3036603607567092,
+              0.35419269687637484
+            ],
+            "per_axis_negative_mean": [
+              0.3137791465024197,
+              0.3832556093268808,
+              0.31782666080070393,
+              0.3262824461064672,
+              0.2974395072591289,
+              0.3420677518697756
+            ],
+            "hidden1_spikes_per_window": 418.145622525297,
+            "hidden2_spikes_per_window": 370.383194016718,
+            "hidden1_firing_rate": 0.1306705070391553,
+            "hidden2_firing_rate": 0.11574474813022437,
+            "hidden1_sparse_fraction": 0.8693295121192932,
+            "hidden2_sparse_fraction": 0.8842552304267883,
+            "hidden1_total_spikes": 950445,
+            "hidden2_total_spikes": 841881,
+            "output_spikes_total": 118462,
+            "output_spikes_per_window": 52.11702595688517,
+            "output_spike_rate": 0.2084681038275407,
+            "synaptic_events_total": 94026941,
+            "synaptic_events_per_window": 41366.89001319842,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 41366.89001319842,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 49516
+          }
+        },
+        {
+          "theta_i": 12,
+          "theta": 0.03125,
+          "metrics": {
+            "accuracy": 0.7729872415310163,
+            "macro_f1": 0.7169629961477458,
+            "per_class": {
+              "circle": {
+                "precision": 0.8174757281553398,
+                "recall": 0.8453815261044176,
+                "f1": 0.8311944718657454,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9926605504587156,
+                "recall": 1.0,
+                "f1": 0.996316758747698,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7526501766784452,
+                "recall": 0.6645865834633385,
+                "f1": 0.7058823529411765,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3717948717948718,
+                "recall": 0.4172661870503597,
+                "f1": 0.39322033898305087,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6334012219959266,
+                "recall": 0.6850220264317181,
+                "f1": 0.6582010582010582,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                421,
+                0,
+                37,
+                9,
+                31
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                4,
+                426,
+                40,
+                121
+              ],
+              [
+                34,
+                0,
+                19,
+                58,
+                28
+              ],
+              [
+                10,
+                0,
+                84,
+                49,
+                311
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 412122,
+            "input_spike_rate": 0.30218653761548614,
+            "input_sparse_fraction": 0.6978134623845138,
+            "mean_spikes_per_window": 181.31192256929168,
+            "std_spikes_per_window": 98.38392757443,
+            "pos_fraction_of_spikes": 0.5026424214189003,
+            "per_axis_positive_mean": [
+              0.3211350637923449,
+              0.34704795424549056,
+              0.2621997360316762,
+              0.2997448306203256,
+              0.26673999120105585,
+              0.3258336999560053
+            ],
+            "per_axis_negative_mean": [
+              0.28732072151341836,
+              0.3567355917289925,
+              0.28598328200615925,
+              0.29810822701275846,
+              0.26231412230532336,
+              0.31307523097228335
+            ],
+            "hidden1_spikes_per_window": 415.81082270127587,
+            "hidden2_spikes_per_window": 358.32160140783105,
+            "hidden1_firing_rate": 0.1299408820941487,
+            "hidden2_firing_rate": 0.11197550043994721,
+            "hidden1_sparse_fraction": 0.8700591325759888,
+            "hidden2_sparse_fraction": 0.8880245089530945,
+            "hidden1_total_spikes": 945138,
+            "hidden2_total_spikes": 814465,
+            "output_spikes_total": 113779,
+            "output_spikes_per_window": 50.05675318961725,
+            "output_spike_rate": 0.200227012758469,
+            "synaptic_events_total": 90936965,
+            "synaptic_events_per_window": 40007.463704355476,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 40007.463704355476,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 48157
+          }
+        },
+        {
+          "theta_i": 16,
+          "theta": 0.041666666666666664,
+          "metrics": {
+            "accuracy": 0.7699076110866696,
+            "macro_f1": 0.7144845678729921,
+            "per_class": {
+              "circle": {
+                "precision": 0.8213592233009709,
+                "recall": 0.8493975903614458,
+                "f1": 0.8351431391905232,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9890310786106032,
+                "recall": 1.0,
+                "f1": 0.9944852941176471,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7403685092127303,
+                "recall": 0.6895475819032761,
+                "f1": 0.7140549273021002,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3251231527093596,
+                "recall": 0.4748201438848921,
+                "f1": 0.38596491228070173,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6763990267639902,
+                "recall": 0.6123348017621145,
+                "f1": 0.6427745664739885,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                423,
+                2,
+                28,
+                23,
+                22
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                45,
+                4,
+                442,
+                62,
+                88
+              ],
+              [
+                33,
+                0,
+                17,
+                66,
+                23
+              ],
+              [
+                14,
+                0,
+                110,
+                52,
+                278
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 377095,
+            "input_spike_rate": 0.27650315295497874,
+            "input_sparse_fraction": 0.7234968470450213,
+            "mean_spikes_per_window": 165.90189177298726,
+            "std_spikes_per_window": 94.98855633454286,
+            "pos_fraction_of_spikes": 0.5024198146355693,
+            "per_axis_positive_mean": [
+              0.29768587769467664,
+              0.3251649802023757,
+              0.23421029476462824,
+              0.272846458424989,
+              0.23473823141223052,
+              0.30240211174659043
+            ],
+            "per_axis_negative_mean": [
+              0.26432028156621207,
+              0.3354421469423669,
+              0.25588209414870217,
+              0.2732864056313242,
+              0.23143862736471624,
+              0.2906203255609327
+            ],
+            "hidden1_spikes_per_window": 410.8213814342279,
+            "hidden2_spikes_per_window": 347.0822701275847,
+            "hidden1_firing_rate": 0.12838168169819622,
+            "hidden2_firing_rate": 0.10846320941487021,
+            "hidden1_sparse_fraction": 0.8716183304786682,
+            "hidden2_sparse_fraction": 0.8915367722511292,
+            "hidden1_total_spikes": 933797,
+            "hidden2_total_spikes": 788918,
+            "output_spikes_total": 109609,
+            "output_spikes_per_window": 48.222173339199294,
+            "output_spike_rate": 0.19288869335679718,
+            "synaptic_events_total": 87841678,
+            "synaptic_events_per_window": 38645.70083589969,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 38645.70083589969,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 46795
+          }
+        },
+        {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "metrics": {
+            "accuracy": 0.7712274527056753,
+            "macro_f1": 0.7195192622033123,
+            "per_class": {
+              "circle": {
+                "precision": 0.8532494758909853,
+                "recall": 0.8172690763052208,
+                "f1": 0.8348717948717949,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9783001808318263,
+                "recall": 1.0,
+                "f1": 0.9890310786106032,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7404458598726115,
+                "recall": 0.7254290171606864,
+                "f1": 0.7328605200945626,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.312,
+                "recall": 0.5611510791366906,
+                "f1": 0.40102827763496146,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7178082191780822,
+                "recall": 0.5770925110132159,
+                "f1": 0.6398046398046398,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                407,
+                6,
+                23,
+                37,
+                25
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                6,
+                465,
+                72,
+                66
+              ],
+              [
+                31,
+                0,
+                18,
+                78,
+                12
+              ],
+              [
+                7,
+                0,
+                122,
+                63,
+                262
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 353536,
+            "input_spike_rate": 0.25922862589822554,
+            "input_sparse_fraction": 0.7407713741017745,
+            "mean_spikes_per_window": 155.53717553893532,
+            "std_spikes_per_window": 92.18522524744945,
+            "pos_fraction_of_spikes": 0.5018781679942071,
+            "per_axis_positive_mean": [
+              0.28139023317201933,
+              0.3111834579850418,
+              0.2144918609766828,
+              0.25400791904971404,
+              0.21370875494940608,
+              0.2864320281566212
+            ],
+            "per_axis_negative_mean": [
+              0.2491684997800264,
+              0.32117025956885176,
+              0.23636603607567092,
+              0.2566739991201056,
+              0.2113418389793225,
+              0.27480862296524416
+            ],
+            "hidden1_spikes_per_window": 407.2864056313242,
+            "hidden2_spikes_per_window": 339.54949406071273,
+            "hidden1_firing_rate": 0.12727700175978882,
+            "hidden2_firing_rate": 0.10610921689397272,
+            "hidden1_sparse_fraction": 0.8727229833602905,
+            "hidden2_sparse_fraction": 0.8938907980918884,
+            "hidden1_total_spikes": 925762,
+            "hidden2_total_spikes": 771796,
+            "output_spikes_total": 106498,
+            "output_spikes_per_window": 46.853497580290366,
+            "output_spike_rate": 0.18741399032116146,
+            "synaptic_events_total": 85734052,
+            "synaptic_events_per_window": 37718.456665200174,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 37718.456665200174,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 45868
+          },
+          "baseline_reproduction": {
+            "condition": "raw",
+            "theta_i": 19,
+            "metrics_equal": true,
+            "activity_equal": true,
+            "sidecar_activity_equal": true,
+            "metrics_max_abs_diff": 0.0,
+            "activity_max_abs_diff": 0.0,
+            "sidecar_activity_max_abs_diff": 0.0,
+            "mismatch_notes": []
+          }
+        },
+        {
+          "theta_i": 24,
+          "theta": 0.0625,
+          "metrics": {
+            "accuracy": 0.750549934007919,
+            "macro_f1": 0.6998525632014648,
+            "per_class": {
+              "circle": {
+                "precision": 0.8671328671328671,
+                "recall": 0.7469879518072289,
+                "f1": 0.8025889967637541,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9185059422750425,
+                "recall": 1.0,
+                "f1": 0.9575221238938053,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7420382165605095,
+                "recall": 0.7269890795631825,
+                "f1": 0.7344365642237982,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.27631578947368424,
+                "recall": 0.60431654676259,
+                "f1": 0.3792325056433409,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7523219814241486,
+                "recall": 0.5352422907488987,
+                "f1": 0.6254826254826255,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                372,
+                19,
+                22,
+                63,
+                22
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                21,
+                18,
+                466,
+                87,
+                49
+              ],
+              [
+                27,
+                1,
+                18,
+                84,
+                9
+              ],
+              [
+                9,
+                10,
+                122,
+                70,
+                243
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 318443,
+            "input_spike_rate": 0.23349684704502127,
+            "input_sparse_fraction": 0.7665031529549787,
+            "mean_spikes_per_window": 140.09810822701274,
+            "std_spikes_per_window": 87.79577029644955,
+            "pos_fraction_of_spikes": 0.5005636801562603,
+            "per_axis_positive_mean": [
+              0.2548702155741311,
+              0.29103387593488783,
+              0.18473383194016718,
+              0.2259128904531456,
+              0.1841970963484382,
+              0.2618125824901012
+            ],
+            "per_axis_negative_mean": [
+              0.22523537175538935,
+              0.3009062912450506,
+              0.2073471183457985,
+              0.23140343158820942,
+              0.18350197976242852,
+              0.2510074791025077
+            ],
+            "hidden1_spikes_per_window": 402.52133743950725,
+            "hidden2_spikes_per_window": 330.23889133304004,
+            "hidden1_firing_rate": 0.125787917949846,
+            "hidden2_firing_rate": 0.10319965354157501,
+            "hidden1_sparse_fraction": 0.8742120862007141,
+            "hidden2_sparse_fraction": 0.8968003392219543,
+            "hidden1_total_spikes": 914931,
+            "hidden2_total_spikes": 750633,
+            "output_spikes_total": 102739,
+            "output_spikes_per_window": 45.199736031676196,
+            "output_spike_rate": 0.1807989441267048,
+            "synaptic_events_total": 82689101,
+            "synaptic_events_per_window": 36378.83897932248,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 36378.83897932248,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 44528
+          }
+        },
+        {
+          "theta_i": 32,
+          "theta": 0.08333333333333333,
+          "metrics": {
+            "accuracy": 0.7105147382314122,
+            "macro_f1": 0.6631089495795924,
+            "per_class": {
+              "circle": {
+                "precision": 0.9040697674418605,
+                "recall": 0.6244979919678715,
+                "f1": 0.7387173396674585,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.7840579710144927,
+                "recall": 1.0,
+                "f1": 0.8789601949634444,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7487765089722676,
+                "recall": 0.7160686427457098,
+                "f1": 0.7320574162679426,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.26063829787234044,
+                "recall": 0.7050359712230215,
+                "f1": 0.38058252427184464,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.824,
+                "recall": 0.45374449339207046,
+                "f1": 0.5852272727272727,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                311,
+                69,
+                18,
+                85,
+                15
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                35,
+                459,
+                109,
+                26
+              ],
+              [
+                15,
+                12,
+                11,
+                98,
+                3
+              ],
+              [
+                6,
+                33,
+                125,
+                84,
+                206
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 271909,
+            "input_spike_rate": 0.19937600821234785,
+            "input_sparse_fraction": 0.8006239917876521,
+            "mean_spikes_per_window": 119.62560492740872,
+            "std_spikes_per_window": 81.50598667831272,
+            "pos_fraction_of_spikes": 0.49878819752196507,
+            "per_axis_positive_mean": [
+              0.2184865816102068,
+              0.26527056753189615,
+              0.14912450505939287,
+              0.1858864936207655,
+              0.14703915530136383,
+              0.2275494940607127
+            ],
+            "per_axis_negative_mean": [
+              0.1926704795424549,
+              0.2735151781786186,
+              0.16938847338319402,
+              0.19824021117465904,
+              0.14739111306643202,
+              0.21794984601847778
+            ],
+            "hidden1_spikes_per_window": 396.89177298724155,
+            "hidden2_spikes_per_window": 321.4333479982402,
+            "hidden1_firing_rate": 0.12402867905851298,
+            "hidden2_firing_rate": 0.10044792124945007,
+            "hidden1_sparse_fraction": 0.8759713172912598,
+            "hidden2_sparse_fraction": 0.8995521068572998,
+            "hidden1_total_spikes": 902135,
+            "hidden2_total_spikes": 730618,
+            "output_spikes_total": 98289,
+            "output_spikes_per_window": 43.241970963484384,
+            "output_spike_rate": 0.17296788385393752,
+            "synaptic_events_total": 78791906,
+            "synaptic_events_per_window": 34664.278926528816,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 34664.278926528816,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 42814
+          }
+        },
+        {
+          "theta_i": 48,
+          "theta": 0.125,
+          "metrics": {
+            "accuracy": 0.559612846458425,
+            "macro_f1": 0.5102232784200619,
+            "per_class": {
+              "circle": {
+                "precision": 0.9255813953488372,
+                "recall": 0.39959839357429716,
+                "f1": 0.5582047685834503,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.5046641791044776,
+                "recall": 1.0,
+                "f1": 0.6707997520148791,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6957446808510638,
+                "recall": 0.5101404056162246,
+                "f1": 0.5886588658865887,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2346368715083799,
+                "recall": 0.60431654676259,
+                "f1": 0.3380281690140845,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7658227848101266,
+                "recall": 0.2665198237885463,
+                "f1": 0.3954248366013072,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                199,
+                227,
+                3,
+                64,
+                5
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                146,
+                327,
+                130,
+                32
+              ],
+              [
+                5,
+                44,
+                6,
+                84,
+                0
+              ],
+              [
+                5,
+                114,
+                134,
+                80,
+                121
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 202842,
+            "input_spike_rate": 0.1487329520457545,
+            "input_sparse_fraction": 0.8512670479542455,
+            "mean_spikes_per_window": 89.2397712274527,
+            "std_spikes_per_window": 71.25726651434172,
+            "pos_fraction_of_spikes": 0.4953116218534623,
+            "per_axis_positive_mean": [
+              0.15948086229652442,
+              0.22032556093268807,
+              0.10184777826660801,
+              0.13188737351517818,
+              0.0990849098108227,
+              0.17140343158820942
+            ],
+            "per_axis_negative_mean": [
+              0.14134623845138583,
+              0.22792784865816101,
+              0.11831940167179938,
+              0.1463968323801144,
+              0.10016717993840739,
+              0.1666080070391553
+            ],
+            "hidden1_spikes_per_window": 393.998680158381,
+            "hidden2_spikes_per_window": 316.1869775626925,
+            "hidden1_firing_rate": 0.12312458754949406,
+            "hidden2_firing_rate": 0.0988084304883414,
+            "hidden1_sparse_fraction": 0.8768754005432129,
+            "hidden2_sparse_fraction": 0.9011915922164917,
+            "hidden1_total_spikes": 895559,
+            "hidden2_total_spikes": 718693,
+            "output_spikes_total": 93996,
+            "output_spikes_per_window": 41.3532776066872,
+            "output_spike_rate": 0.16541311042674878,
+            "synaptic_events_total": 73891129,
+            "synaptic_events_per_window": 32508.19577650682,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 32508.19577650682,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 40658
+          }
+        },
+        {
+          "theta_i": 64,
+          "theta": 0.16666666666666666,
+          "metrics": {
+            "accuracy": 0.4518257809062912,
+            "macro_f1": 0.3887766503472324,
+            "per_class": {
+              "circle": {
+                "precision": 0.9477124183006536,
+                "recall": 0.29116465863453816,
+                "f1": 0.445468509984639,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.39720998531571217,
+                "recall": 1.0,
+                "f1": 0.5685759327377824,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.5868421052631579,
+                "recall": 0.34789391575663026,
+                "f1": 0.43682664054848186,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2041522491349481,
+                "recall": 0.4244604316546763,
+                "f1": 0.2757009345794392,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6629213483146067,
+                "recall": 0.1299559471365639,
+                "f1": 0.21731123388581952,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                145,
+                291,
+                3,
+                57,
+                2
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                289,
+                223,
+                98,
+                27
+              ],
+              [
+                3,
+                75,
+                1,
+                59,
+                1
+              ],
+              [
+                1,
+                166,
+                153,
+                75,
+                59
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 155686,
+            "input_spike_rate": 0.11415603460918024,
+            "input_sparse_fraction": 0.8858439653908198,
+            "mean_spikes_per_window": 68.49362076550814,
+            "std_spikes_per_window": 62.66265296276024,
+            "pos_fraction_of_spikes": 0.4931850005780867,
+            "per_axis_positive_mean": [
+              0.11977122745270567,
+              0.18474263088429388,
+              0.0728288605367356,
+              0.09560932688077431,
+              0.07201935767707875,
+              0.1306291245050594
+            ],
+            "per_axis_negative_mean": [
+              0.10760228772547294,
+              0.18945006599208095,
+              0.0833172019357677,
+              0.11197536295644522,
+              0.07223053233611966,
+              0.12969643642762868
+            ],
+            "hidden1_spikes_per_window": 398.8429388473383,
+            "hidden2_spikes_per_window": 317.49274087109546,
+            "hidden1_firing_rate": 0.12463841838979323,
+            "hidden2_firing_rate": 0.09921648152221733,
+            "hidden1_sparse_fraction": 0.8753615617752075,
+            "hidden2_sparse_fraction": 0.9007835388183594,
+            "hidden1_total_spikes": 906570,
+            "hidden2_total_spikes": 721661,
+            "output_spikes_total": 93108,
+            "output_spikes_per_window": 40.962604487461505,
+            "output_spike_rate": 0.163850417949846,
+            "synaptic_events_total": 71592689,
+            "synaptic_events_per_window": 31497.00351957765,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 31497.00351957765,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 39647
+          }
+        },
+        {
+          "theta_i": 96,
+          "theta": 0.25,
+          "metrics": {
+            "accuracy": 0.3471183457985042,
+            "macro_f1": 0.24853443299721545,
+            "per_class": {
+              "circle": {
+                "precision": 0.9736842105263158,
+                "recall": 0.14859437751004015,
+                "f1": 0.2578397212543554,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.3044456949915588,
+                "recall": 1.0,
+                "f1": 0.46678170836928384,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.5775862068965517,
+                "recall": 0.20904836193447737,
+                "f1": 0.30698739977090495,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.11042944785276074,
+                "recall": 0.12949640287769784,
+                "f1": 0.11920529801324503,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.88,
+                "recall": 0.048458149779735685,
+                "f1": 0.0918580375782881,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                74,
+                337,
+                6,
+                81,
+                0
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                488,
+                134,
+                16,
+                3
+              ],
+              [
+                0,
+                121,
+                0,
+                18,
+                0
+              ],
+              [
+                2,
+                290,
+                92,
+                48,
+                22
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 98055,
+            "input_spike_rate": 0.07189837219533655,
+            "input_sparse_fraction": 0.9281016278046634,
+            "mean_spikes_per_window": 43.13902331720194,
+            "std_spikes_per_window": 49.055523408406835,
+            "pos_fraction_of_spikes": 0.48891948396308194,
+            "per_axis_positive_mean": [
+              0.07145622525296964,
+              0.12964364276286847,
+              0.04114386273647162,
+              0.05480862296524417,
+              0.04272767267927849,
+              0.08205015398152221
+            ],
+            "per_axis_negative_mean": [
+              0.06539375274967003,
+              0.1335767707875055,
+              0.04559612846458425,
+              0.0710162780466344,
+              0.04234931808183018,
+              0.08301803783545975
+            ],
+            "hidden1_spikes_per_window": 412.1649802023757,
+            "hidden2_spikes_per_window": 324.9797624285086,
+            "hidden1_firing_rate": 0.12880155631324242,
+            "hidden2_firing_rate": 0.10155617575890893,
+            "hidden1_sparse_fraction": 0.8711984157562256,
+            "hidden2_sparse_fraction": 0.8984438180923462,
+            "hidden1_total_spikes": 936851,
+            "hidden2_total_spikes": 738679,
+            "output_spikes_total": 93685,
+            "output_spikes_per_window": 41.21645402551694,
+            "output_spike_rate": 0.16486581610206774,
+            "synaptic_events_total": 69927379,
+            "synaptic_events_per_window": 30764.35503739551,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 30764.35503739551,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 38914
+          }
+        },
+        {
+          "theta_i": 128,
+          "theta": 0.3333333333333333,
+          "metrics": {
+            "accuracy": 0.2978442586889573,
+            "macro_f1": 0.1639436664356565,
+            "per_class": {
+              "circle": {
+                "precision": 0.95,
+                "recall": 0.03815261044176707,
+                "f1": 0.07335907335907337,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.26996007984031933,
+                "recall": 1.0,
+                "f1": 0.425147347740668,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7676056338028169,
+                "recall": 0.17004680187207488,
+                "f1": 0.2784163473818646,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.02040816326530612,
+                "recall": 0.014388489208633094,
+                "f1": 0.016877637130801686,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6666666666666666,
+                "recall": 0.013215859030837005,
+                "f1": 0.02591792656587473,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                19,
+                413,
+                1,
+                65,
+                0
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                522,
+                109,
+                7,
+                3
+              ],
+              [
+                0,
+                137,
+                0,
+                2,
+                0
+              ],
+              [
+                1,
+                391,
+                32,
+                24,
+                6
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 66691,
+            "input_spike_rate": 0.04890086522950579,
+            "input_sparse_fraction": 0.9510991347704942,
+            "mean_spikes_per_window": 29.340519137703474,
+            "std_spikes_per_window": 39.03906488342193,
+            "pos_fraction_of_spikes": 0.4849230031038671,
+            "per_axis_positive_mean": [
+              0.04608007039155301,
+              0.09330400351957766,
+              0.02537615486141663,
+              0.034791025076990764,
+              0.029142102947646284,
+              0.055864496260448746
+            ],
+            "per_axis_negative_mean": [
+              0.043730752309722835,
+              0.09568851737791464,
+              0.027866256049274087,
+              0.048851737791465025,
+              0.02864056313242411,
+              0.057474703035635726
+            ],
+            "hidden1_spikes_per_window": 424.47910250769905,
+            "hidden2_spikes_per_window": 330.7558293004839,
+            "hidden1_firing_rate": 0.13264971953365595,
+            "hidden2_firing_rate": 0.10336119665640123,
+            "hidden1_sparse_fraction": 0.8673502802848816,
+            "hidden2_sparse_fraction": 0.896638810634613,
+            "hidden1_total_spikes": 964841,
+            "hidden2_total_spikes": 751808,
+            "output_spikes_total": 94718,
+            "output_spikes_per_window": 41.67091948966124,
+            "output_spike_rate": 0.16668367795864497,
+            "synaptic_events_total": 69777088,
+            "synaptic_events_per_window": 30698.234931808183,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 30698.234931808183,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 38848
+          }
+        }
+      ],
+      "latency": {
+        "time_steps": 50,
+        "depends_on_theta": false,
+        "note": "The frozen SNN core runs a fixed T=50 synchronous loop over the 12->64->64->5 layers; theta changes only the input spike encoder comparisons. Cycle count and PL latency are therefore invariant across theta_i."
+      }
+    },
+    "fir": {
+      "condition": "fir",
+      "weights_file": "ml/weights/snn/fir.npz",
+      "metadata_file": "ml/weights/snn/fir.json",
+      "network": {
+        "config_name": "snn_64",
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "complexity": {
+          "hidden_layers": [
+            64,
+            64
+          ],
+          "params_deploy": 5317,
+          "dense_synapses": 5184,
+          "neuron_updates_per_step": 133,
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        }
+      },
+      "deployed_theta_i": 19,
+      "deployed": {
+        "theta_i": 19,
+        "theta": 0.049479166666666664,
+        "accuracy": 0.7668279806423229,
+        "macro_f1": 0.7127217083015839,
+        "metrics": {
+          "accuracy": 0.7668279806423229,
+          "macro_f1": 0.7127217083015839,
+          "per_class": {
+            "circle": {
+              "precision": 0.8717391304347826,
+              "recall": 0.8052208835341366,
+              "f1": 0.837160751565762,
+              "support": 498
+            },
+            "idle": {
+              "precision": 0.9854280510018215,
+              "recall": 1.0,
+              "f1": 0.9926605504587156,
+              "support": 541
+            },
+            "square": {
+              "precision": 0.7332339791356185,
+              "recall": 0.7675507020280812,
+              "f1": 0.75,
+              "support": 641
+            },
+            "stroke": {
+              "precision": 0.311284046692607,
+              "recall": 0.5755395683453237,
+              "f1": 0.40404040404040403,
+              "support": 139
+            },
+            "triangle": {
+              "precision": 0.6815476190476191,
+              "recall": 0.5044052863436124,
+              "f1": 0.579746835443038,
+              "support": 454
+            }
+          },
+          "confusion_matrix": [
+            [
+              401,
+              1,
+              42,
+              29,
+              25
+            ],
+            [
+              0,
+              541,
+              0,
+              0,
+              0
+            ],
+            [
+              22,
+              6,
+              492,
+              63,
+              58
+            ],
+            [
+              22,
+              0,
+              13,
+              80,
+              24
+            ],
+            [
+              15,
+              1,
+              124,
+              85,
+              229
+            ]
+          ],
+          "n": 2273
+        },
+        "activity": {
+          "n_windows": 2273,
+          "time_steps": 50,
+          "input_channels": 12,
+          "input_spikes_total": 342431,
+          "input_spike_rate": 0.25108593635430415,
+          "input_sparse_fraction": 0.7489140636456959,
+          "mean_spikes_per_window": 150.6515618125825,
+          "std_spikes_per_window": 89.43003773041043,
+          "pos_fraction_of_spikes": 0.501341876173594,
+          "per_axis_positive_mean": [
+            0.2745270567531896,
+            0.2984161900571931,
+            0.20674879014518258,
+            0.24543774747030356,
+            0.20743510778706556,
+            0.2779938407391113
+          ],
+          "per_axis_negative_mean": [
+            0.23861856577210735,
+            0.3175626924769028,
+            0.231385833699956,
+            0.2498812142542895,
+            0.19899692036955566,
+            0.26602727672679277
+          ],
+          "hidden1_spikes_per_window": 358.55741311042675,
+          "hidden2_spikes_per_window": 398.4417069951606,
+          "hidden1_firing_rate": 0.11204919159700837,
+          "hidden2_firing_rate": 0.12451303343598769,
+          "hidden1_sparse_fraction": 0.8879507780075073,
+          "hidden2_sparse_fraction": 0.8754869699478149,
+          "hidden1_total_spikes": 815001,
+          "hidden2_total_spikes": 905658,
+          "output_spikes_total": 147102,
+          "output_spikes_per_window": 64.71711394632644,
+          "output_spike_rate": 0.25886845578530576,
+          "synaptic_events_total": 78603938,
+          "synaptic_events_per_window": 34581.5829300484,
+          "dense_synapses": 5184,
+          "neuron_updates_per_window": 6650
+        },
+        "cost": {
+          "time_steps": 50,
+          "dense_macs_per_window": 259200,
+          "neuron_updates_per_window": 6650,
+          "encoder_ops_per_window": 1500,
+          "synaptic_events_per_window": 34581.5829300484,
+          "total_ops_per_window_dense": 267350,
+          "total_ops_per_window_event": 42731
+        }
+      },
+      "validation_best": {
+        "by_macro_f1": {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "macro_f1": 0.7127217083015839,
+          "accuracy": 0.7668279806423229
+        },
+        "by_accuracy": {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "accuracy": 0.7668279806423229,
+          "macro_f1": 0.7127217083015839
+        }
+      },
+      "sweep": [
+        {
+          "theta_i": 4,
+          "theta": 0.010416666666666666,
+          "metrics": {
+            "accuracy": 0.6652001759788825,
+            "macro_f1": 0.5894473535764119,
+            "per_class": {
+              "circle": {
+                "precision": 0.8896103896103896,
+                "recall": 0.5502008032128514,
+                "f1": 0.6799007444168734,
+                "support": 498
+              },
+              "idle": {
+                "precision": 1.0,
+                "recall": 0.9260628465804066,
+                "f1": 0.9616122840690979,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.5237068965517241,
+                "recall": 0.7581903276131046,
+                "f1": 0.6195028680688337,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.36,
+                "recall": 0.12949640287769784,
+                "f1": 0.19047619047619047,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.4794238683127572,
+                "recall": 0.513215859030837,
+                "f1": 0.4957446808510638,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                274,
+                0,
+                148,
+                0,
+                76
+              ],
+              [
+                1,
+                501,
+                26,
+                13,
+                0
+              ],
+              [
+                12,
+                0,
+                486,
+                14,
+                129
+              ],
+              [
+                14,
+                0,
+                59,
+                18,
+                48
+              ],
+              [
+                7,
+                0,
+                209,
+                5,
+                233
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 504061,
+            "input_spike_rate": 0.3696003812875788,
+            "input_sparse_fraction": 0.6303996187124212,
+            "mean_spikes_per_window": 221.7602287725473,
+            "std_spikes_per_window": 88.92363225473221,
+            "pos_fraction_of_spikes": 0.5029946772315256,
+            "per_axis_positive_mean": [
+              0.3851737791465024,
+              0.4032732072151342,
+              0.3244258688957325,
+              0.3698636163660361,
+              0.3526528816542015,
+              0.39549494060712714
+            ],
+            "per_axis_negative_mean": [
+              0.34451385833699955,
+              0.4207655081390233,
+              0.3554509458864936,
+              0.36691597008358995,
+              0.33403431588209415,
+              0.38263968323801145
+            ],
+            "hidden1_spikes_per_window": 375.9815222173339,
+            "hidden2_spikes_per_window": 435.9815222173339,
+            "hidden1_firing_rate": 0.11749422569291686,
+            "hidden2_firing_rate": 0.13624422569291686,
+            "hidden1_sparse_fraction": 0.8825057744979858,
+            "hidden2_sparse_fraction": 0.8637557625770569,
+            "hidden1_total_spikes": 854606,
+            "hidden2_total_spikes": 990986,
+            "output_spikes_total": 155893,
+            "output_spikes_per_window": 68.58468983721953,
+            "output_spike_rate": 0.27433875934887814,
+            "synaptic_events_total": 91909618,
+            "synaptic_events_per_window": 40435.379674439064,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 40435.379674439064,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 48585
+          }
+        },
+        {
+          "theta_i": 8,
+          "theta": 0.020833333333333332,
+          "metrics": {
+            "accuracy": 0.7232732072151342,
+            "macro_f1": 0.6618947893981867,
+            "per_class": {
+              "circle": {
+                "precision": 0.8644501278772379,
+                "recall": 0.678714859437751,
+                "f1": 0.7604049493813273,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.996309963099631,
+                "recall": 0.9981515711645101,
+                "f1": 0.997229916897507,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6236559139784946,
+                "recall": 0.7238689547581904,
+                "f1": 0.6700361010830325,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.35964912280701755,
+                "recall": 0.2949640287769784,
+                "f1": 0.3241106719367589,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.5414937759336099,
+                "recall": 0.5748898678414097,
+                "f1": 0.5576923076923077,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                338,
+                0,
+                102,
+                6,
+                52
+              ],
+              [
+                0,
+                540,
+                1,
+                0,
+                0
+              ],
+              [
+                23,
+                2,
+                464,
+                34,
+                118
+              ],
+              [
+                16,
+                0,
+                31,
+                41,
+                51
+              ],
+              [
+                14,
+                0,
+                146,
+                33,
+                261
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 442007,
+            "input_spike_rate": 0.32409957471770057,
+            "input_sparse_fraction": 0.6759004252822994,
+            "mean_spikes_per_window": 194.45974483062034,
+            "std_spikes_per_window": 97.89509852535542,
+            "pos_fraction_of_spikes": 0.5032114876008751,
+            "per_axis_positive_mean": [
+              0.3435283765948086,
+              0.36322041355037393,
+              0.28337879454465464,
+              0.3225956885173779,
+              0.2977562692476903,
+              0.3466080070391553
+            ],
+            "per_axis_negative_mean": [
+              0.3035899692036956,
+              0.37975362956445224,
+              0.3131808183018038,
+              0.32062472503299605,
+              0.28168939727232734,
+              0.3332688077430708
+            ],
+            "hidden1_spikes_per_window": 377.3915530136384,
+            "hidden2_spikes_per_window": 425.2182138143423,
+            "hidden1_firing_rate": 0.117934860316762,
+            "hidden2_firing_rate": 0.13288069181698195,
+            "hidden1_sparse_fraction": 0.8820651173591614,
+            "hidden2_sparse_fraction": 0.867119312286377,
+            "hidden1_total_spikes": 857811,
+            "hidden2_total_spikes": 966521,
+            "output_spikes_total": 157205,
+            "output_spikes_per_window": 69.16190057193137,
+            "output_spike_rate": 0.27664760228772545,
+            "synaptic_events_total": 88020957,
+            "synaptic_events_per_window": 38724.574131104266,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 38724.574131104266,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 46874
+          }
+        },
+        {
+          "theta_i": 12,
+          "theta": 0.03125,
+          "metrics": {
+            "accuracy": 0.7408710954685438,
+            "macro_f1": 0.6818144294511111,
+            "per_class": {
+              "circle": {
+                "precision": 0.8306997742663657,
+                "recall": 0.7389558232931727,
+                "f1": 0.7821466524973433,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9926605504587156,
+                "recall": 1.0,
+                "f1": 0.996316758747698,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6981981981981982,
+                "recall": 0.7254290171606864,
+                "f1": 0.7115531752104055,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3076923076923077,
+                "recall": 0.4028776978417266,
+                "f1": 0.34890965732087226,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.5812356979405034,
+                "recall": 0.5594713656387665,
+                "f1": 0.5701459034792368,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                368,
+                0,
+                76,
+                10,
+                44
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                27,
+                4,
+                465,
+                48,
+                97
+              ],
+              [
+                29,
+                0,
+                12,
+                56,
+                42
+              ],
+              [
+                19,
+                0,
+                113,
+                68,
+                254
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 400506,
+            "input_spike_rate": 0.2936691597008359,
+            "input_sparse_fraction": 0.7063308402991642,
+            "mean_spikes_per_window": 176.20149582050155,
+            "std_spikes_per_window": 96.01557954613607,
+            "pos_fraction_of_spikes": 0.5026491488267342,
+            "per_axis_positive_mean": [
+              0.31538055433348,
+              0.3348702155741311,
+              0.25329520457545096,
+              0.29110426748790147,
+              0.25954245490541134,
+              0.31715794104707434
+            ],
+            "per_axis_negative_mean": [
+              0.27716673999120106,
+              0.3526440827100748,
+              0.2801935767707875,
+              0.29102507699076113,
+              0.24783106027276727,
+              0.3038187417509899
+            ],
+            "hidden1_spikes_per_window": 370.9982402111747,
+            "hidden2_spikes_per_window": 414.6414430268368,
+            "hidden1_firing_rate": 0.11593695006599208,
+            "hidden2_firing_rate": 0.1295754509458865,
+            "hidden1_sparse_fraction": 0.8840630650520325,
+            "hidden2_sparse_fraction": 0.8704245686531067,
+            "hidden1_total_spikes": 843279,
+            "hidden2_total_spikes": 942480,
+            "output_spikes_total": 154034,
+            "output_spikes_per_window": 67.76682798064232,
+            "output_spike_rate": 0.2710673119225693,
+            "synaptic_events_total": 84314640,
+            "synaptic_events_per_window": 37093.99032116146,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 37093.99032116146,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 45243
+          }
+        },
+        {
+          "theta_i": 16,
+          "theta": 0.041666666666666664,
+          "metrics": {
+            "accuracy": 0.7540695116586009,
+            "macro_f1": 0.6989071870247985,
+            "per_class": {
+              "circle": {
+                "precision": 0.8562091503267973,
+                "recall": 0.7891566265060241,
+                "f1": 0.8213166144200627,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9908424908424909,
+                "recall": 1.0,
+                "f1": 0.9954001839926403,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7090103397341211,
+                "recall": 0.748829953198128,
+                "f1": 0.7283763277693475,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3183856502242152,
+                "recall": 0.5107913669064749,
+                "f1": 0.39226519337016574,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6222826086956522,
+                "recall": 0.5044052863436124,
+                "f1": 0.5571776155717761,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                393,
+                0,
+                58,
+                13,
+                34
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                26,
+                5,
+                480,
+                56,
+                74
+              ],
+              [
+                26,
+                0,
+                11,
+                71,
+                31
+              ],
+              [
+                14,
+                0,
+                128,
+                83,
+                229
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 365842,
+            "input_spike_rate": 0.2682519431001613,
+            "input_sparse_fraction": 0.7317480568998387,
+            "mean_spikes_per_window": 160.95116586009678,
+            "std_spikes_per_window": 92.32063043049607,
+            "pos_fraction_of_spikes": 0.50217853608935,
+            "per_axis_positive_mean": [
+              0.2916586009678839,
+              0.31277606687197534,
+              0.2260360756709195,
+              0.26432028156621207,
+              0.2282710074791025,
+              0.2934623845138583
+            ],
+            "per_axis_negative_mean": [
+              0.2541750989881214,
+              0.3313770347558293,
+              0.2506643202815662,
+              0.2667839859216894,
+              0.21883853937527498,
+              0.28065992080950286
+            ],
+            "hidden1_spikes_per_window": 363.9718433787945,
+            "hidden2_spikes_per_window": 405.06335239771226,
+            "hidden1_firing_rate": 0.11374120105587329,
+            "hidden2_firing_rate": 0.12658229762428508,
+            "hidden1_sparse_fraction": 0.8862587809562683,
+            "hidden2_sparse_fraction": 0.8734177350997925,
+            "hidden1_total_spikes": 827308,
+            "hidden2_total_spikes": 920709,
+            "output_spikes_total": 150003,
+            "output_spikes_per_window": 65.99340079190497,
+            "output_spike_rate": 0.26397360316761986,
+            "synaptic_events_total": 80965145,
+            "synaptic_events_per_window": 35620.389353277606,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 35620.389353277606,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 43770
+          }
+        },
+        {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "metrics": {
+            "accuracy": 0.7668279806423229,
+            "macro_f1": 0.7127217083015839,
+            "per_class": {
+              "circle": {
+                "precision": 0.8717391304347826,
+                "recall": 0.8052208835341366,
+                "f1": 0.837160751565762,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9854280510018215,
+                "recall": 1.0,
+                "f1": 0.9926605504587156,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7332339791356185,
+                "recall": 0.7675507020280812,
+                "f1": 0.75,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.311284046692607,
+                "recall": 0.5755395683453237,
+                "f1": 0.40404040404040403,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6815476190476191,
+                "recall": 0.5044052863436124,
+                "f1": 0.579746835443038,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                401,
+                1,
+                42,
+                29,
+                25
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                22,
+                6,
+                492,
+                63,
+                58
+              ],
+              [
+                22,
+                0,
+                13,
+                80,
+                24
+              ],
+              [
+                15,
+                1,
+                124,
+                85,
+                229
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 342431,
+            "input_spike_rate": 0.25108593635430415,
+            "input_sparse_fraction": 0.7489140636456959,
+            "mean_spikes_per_window": 150.6515618125825,
+            "std_spikes_per_window": 89.43003773041043,
+            "pos_fraction_of_spikes": 0.501341876173594,
+            "per_axis_positive_mean": [
+              0.2745270567531896,
+              0.2984161900571931,
+              0.20674879014518258,
+              0.24543774747030356,
+              0.20743510778706556,
+              0.2779938407391113
+            ],
+            "per_axis_negative_mean": [
+              0.23861856577210735,
+              0.3175626924769028,
+              0.231385833699956,
+              0.2498812142542895,
+              0.19899692036955566,
+              0.26602727672679277
+            ],
+            "hidden1_spikes_per_window": 358.55741311042675,
+            "hidden2_spikes_per_window": 398.4417069951606,
+            "hidden1_firing_rate": 0.11204919159700837,
+            "hidden2_firing_rate": 0.12451303343598769,
+            "hidden1_sparse_fraction": 0.8879507780075073,
+            "hidden2_sparse_fraction": 0.8754869699478149,
+            "hidden1_total_spikes": 815001,
+            "hidden2_total_spikes": 905658,
+            "output_spikes_total": 147102,
+            "output_spikes_per_window": 64.71711394632644,
+            "output_spike_rate": 0.25886845578530576,
+            "synaptic_events_total": 78603938,
+            "synaptic_events_per_window": 34581.5829300484,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 34581.5829300484,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 42731
+          },
+          "baseline_reproduction": {
+            "condition": "fir",
+            "theta_i": 19,
+            "metrics_equal": true,
+            "activity_equal": true,
+            "sidecar_activity_equal": true,
+            "metrics_max_abs_diff": 0.0,
+            "activity_max_abs_diff": 0.0,
+            "sidecar_activity_max_abs_diff": 0.0,
+            "mismatch_notes": []
+          }
+        },
+        {
+          "theta_i": 24,
+          "theta": 0.0625,
+          "metrics": {
+            "accuracy": 0.7567091948966124,
+            "macro_f1": 0.7086435012367975,
+            "per_class": {
+              "circle": {
+                "precision": 0.8934624697336562,
+                "recall": 0.7409638554216867,
+                "f1": 0.8100987925356751,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9153976311336718,
+                "recall": 1.0,
+                "f1": 0.9558303886925795,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7338235294117647,
+                "recall": 0.7784711388455539,
+                "f1": 0.7554882664647994,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.3257328990228013,
+                "recall": 0.7194244604316546,
+                "f1": 0.4484304932735426,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.74822695035461,
+                "recall": 0.4647577092511013,
+                "f1": 0.5733695652173914,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                369,
+                22,
+                40,
+                51,
+                16
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                16,
+                19,
+                499,
+                67,
+                40
+              ],
+              [
+                10,
+                1,
+                13,
+                100,
+                15
+              ],
+              [
+                18,
+                8,
+                128,
+                89,
+                211
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 307851,
+            "input_spike_rate": 0.2257303123625165,
+            "input_sparse_fraction": 0.7742696876374835,
+            "mean_spikes_per_window": 135.4381874175099,
+            "std_spikes_per_window": 84.85882161798726,
+            "pos_fraction_of_spikes": 0.4995176237855326,
+            "per_axis_positive_mean": [
+              0.24837659480862295,
+              0.2778178618565772,
+              0.17850417949846017,
+              0.21751869775626925,
+              0.17736031676198857,
+              0.2534975802903652
+            ],
+            "per_axis_negative_mean": [
+              0.21519577650681918,
+              0.2967355917289925,
+              0.20302683677958644,
+              0.226229652441707,
+              0.1719401671799384,
+              0.2425604927408711
+            ],
+            "hidden1_spikes_per_window": 349.71447426308845,
+            "hidden2_spikes_per_window": 386.66036075670917,
+            "hidden1_firing_rate": 0.10928577320721514,
+            "hidden2_firing_rate": 0.12083136273647162,
+            "hidden1_sparse_fraction": 0.8907142281532288,
+            "hidden2_sparse_fraction": 0.8791686296463013,
+            "hidden1_total_spikes": 794901,
+            "hidden2_total_spikes": 878879,
+            "output_spikes_total": 142543,
+            "output_spikes_per_window": 62.71139463264408,
+            "output_spike_rate": 0.2508455785305763,
+            "synaptic_events_total": 74970523,
+            "synaptic_events_per_window": 32983.07215134184,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 32983.07215134184,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 41133
+          }
+        },
+        {
+          "theta_i": 32,
+          "theta": 0.08333333333333333,
+          "metrics": {
+            "accuracy": 0.7074351077870655,
+            "macro_f1": 0.6542058899985905,
+            "per_class": {
+              "circle": {
+                "precision": 0.8948863636363636,
+                "recall": 0.6325301204819277,
+                "f1": 0.7411764705882353,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.7739628040057225,
+                "recall": 1.0,
+                "f1": 0.8725806451612903,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7571884984025559,
+                "recall": 0.7394695787831513,
+                "f1": 0.7482241515390686,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2569060773480663,
+                "recall": 0.6690647482014388,
+                "f1": 0.3712574850299401,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7905982905982906,
+                "recall": 0.40748898678414097,
+                "f1": 0.5377906976744186,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                315,
+                65,
+                28,
+                78,
+                12
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                15,
+                37,
+                474,
+                87,
+                28
+              ],
+              [
+                6,
+                21,
+                10,
+                93,
+                9
+              ],
+              [
+                16,
+                35,
+                114,
+                104,
+                185
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 262109,
+            "input_spike_rate": 0.19219020384220561,
+            "input_sparse_fraction": 0.8078097961577944,
+            "mean_spikes_per_window": 115.31412230532337,
+            "std_spikes_per_window": 78.27972706554505,
+            "pos_fraction_of_spikes": 0.49744190394072696,
+            "per_axis_positive_mean": [
+              0.2121161460624725,
+              0.2510250769907611,
+              0.14429388473383195,
+              0.17970083589969205,
+              0.14073031236251649,
+              0.21937527496700396
+            ],
+            "per_axis_negative_mean": [
+              0.18362516498020237,
+              0.2686933567971843,
+              0.1662120545534536,
+              0.19271447426308844,
+              0.138539375274967,
+              0.20925648922129345
+            ],
+            "hidden1_spikes_per_window": 337.8992520897492,
+            "hidden2_spikes_per_window": 371.221733391993,
+            "hidden1_firing_rate": 0.10559351627804664,
+            "hidden2_firing_rate": 0.1160067916849978,
+            "hidden1_sparse_fraction": 0.8944064974784851,
+            "hidden2_sparse_fraction": 0.8839932084083557,
+            "hidden1_total_spikes": 768045,
+            "hidden2_total_spikes": 843787,
+            "output_spikes_total": 137256,
+            "output_spikes_per_window": 60.38539375274967,
+            "output_spike_rate": 0.24154157501099868,
+            "synaptic_events_total": 70148791,
+            "synaptic_events_per_window": 30861.76462824461,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 30861.76462824461,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 39011
+          }
+        },
+        {
+          "theta_i": 48,
+          "theta": 0.125,
+          "metrics": {
+            "accuracy": 0.5807303123625165,
+            "macro_f1": 0.5232814987172313,
+            "per_class": {
+              "circle": {
+                "precision": 0.9360730593607306,
+                "recall": 0.41164658634538154,
+                "f1": 0.5718270571827058,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.507029053420806,
+                "recall": 1.0,
+                "f1": 0.6728855721393034,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.754,
+                "recall": 0.5881435257410297,
+                "f1": 0.6608238387379491,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.20615384615384616,
+                "recall": 0.48201438848920863,
+                "f1": 0.28879310344827586,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.8024691358024691,
+                "recall": 0.28634361233480177,
+                "f1": 0.42207792207792205,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                205,
+                198,
+                14,
+                72,
+                9
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                9,
+                149,
+                377,
+                87,
+                19
+              ],
+              [
+                1,
+                60,
+                7,
+                67,
+                4
+              ],
+              [
+                4,
+                119,
+                102,
+                99,
+                130
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 195000,
+            "input_spike_rate": 0.14298284205895292,
+            "input_sparse_fraction": 0.857017157941047,
+            "mean_spikes_per_window": 85.78970523537176,
+            "std_spikes_per_window": 67.96662530497201,
+            "pos_fraction_of_spikes": 0.49424615384615384,
+            "per_axis_positive_mean": [
+              0.15494940607127144,
+              0.20878134623845138,
+              0.09820501539815223,
+              0.1269863616366036,
+              0.09390233172019358,
+              0.16520017597888254
+            ],
+            "per_axis_negative_mean": [
+              0.13521337439507258,
+              0.2212758468983722,
+              0.11569731632204136,
+              0.14213814342278927,
+              0.0941223053233612,
+              0.15932248130224372
+            ],
+            "hidden1_spikes_per_window": 323.3295204575451,
+            "hidden2_spikes_per_window": 351.17289925208974,
+            "hidden1_firing_rate": 0.10104047514298284,
+            "hidden2_firing_rate": 0.10974153101627805,
+            "hidden1_sparse_fraction": 0.8989595174789429,
+            "hidden2_sparse_fraction": 0.8902584910392761,
+            "hidden1_total_spikes": 734928,
+            "hidden2_total_spikes": 798216,
+            "output_spikes_total": 133138,
+            "output_spikes_per_window": 58.573691157061155,
+            "output_spike_rate": 0.2342947646282446,
+            "synaptic_events_total": 63506472,
+            "synaptic_events_per_window": 27939.49494060713,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 27939.49494060713,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 36089
+          }
+        },
+        {
+          "theta_i": 64,
+          "theta": 0.16666666666666666,
+          "metrics": {
+            "accuracy": 0.47338319401671797,
+            "macro_f1": 0.40764565854222773,
+            "per_class": {
+              "circle": {
+                "precision": 0.961038961038961,
+                "recall": 0.2971887550200803,
+                "f1": 0.4539877300613497,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.38837042354630297,
+                "recall": 1.0,
+                "f1": 0.5594622543950362,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7305555555555555,
+                "recall": 0.41029641185647425,
+                "f1": 0.5254745254745254,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.14772727272727273,
+                "recall": 0.2805755395683453,
+                "f1": 0.1935483870967742,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.8333333333333334,
+                "recall": 0.18722466960352424,
+                "f1": 0.3057553956834532,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                148,
+                291,
+                2,
+                54,
+                3
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                283,
+                263,
+                79,
+                13
+              ],
+              [
+                0,
+                99,
+                0,
+                39,
+                1
+              ],
+              [
+                3,
+                179,
+                95,
+                92,
+                85
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 149464,
+            "input_spike_rate": 0.1095937820794838,
+            "input_sparse_fraction": 0.8904062179205162,
+            "mean_spikes_per_window": 65.75626924769028,
+            "std_spikes_per_window": 59.47660323380909,
+            "pos_fraction_of_spikes": 0.4914494460204464,
+            "per_axis_positive_mean": [
+              0.11634843818741751,
+              0.17422789265288166,
+              0.07084909810822701,
+              0.09213374395072592,
+              0.06702155741311043,
+              0.12573691157061154
+            ],
+            "per_axis_negative_mean": [
+              0.10232292124945007,
+              0.18489221293444785,
+              0.08106467223933128,
+              0.10901011878574571,
+              0.06809502859656841,
+              0.12342278926528817
+            ],
+            "hidden1_spikes_per_window": 317.6410030796304,
+            "hidden2_spikes_per_window": 343.65464144302683,
+            "hidden1_firing_rate": 0.09926281346238451,
+            "hidden2_firing_rate": 0.10739207545094588,
+            "hidden1_sparse_fraction": 0.9007371664047241,
+            "hidden2_sparse_fraction": 0.8926079273223877,
+            "hidden1_total_spikes": 721998,
+            "hidden2_total_spikes": 781127,
+            "output_spikes_total": 134468,
+            "output_spikes_per_window": 59.15882094148702,
+            "output_spike_rate": 0.23663528376594808,
+            "synaptic_events_total": 59679203,
+            "synaptic_events_per_window": 26255.69863616366,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 26255.69863616366,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 34405
+          }
+        },
+        {
+          "theta_i": 96,
+          "theta": 0.25,
+          "metrics": {
+            "accuracy": 0.3405191377034756,
+            "macro_f1": 0.23748407716028258,
+            "per_class": {
+              "circle": {
+                "precision": 0.9878048780487805,
+                "recall": 0.16265060240963855,
+                "f1": 0.2793103448275862,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.2980716253443526,
+                "recall": 1.0,
+                "f1": 0.4592529711375212,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7450980392156863,
+                "recall": 0.17784711388455537,
+                "f1": 0.2871536523929471,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.0223463687150838,
+                "recall": 0.02877697841726619,
+                "f1": 0.025157232704402517,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7727272727272727,
+                "recall": 0.07488986784140969,
+                "f1": 0.13654618473895583,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                81,
+                345,
+                5,
+                66,
+                1
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                489,
+                114,
+                29,
+                9
+              ],
+              [
+                0,
+                135,
+                0,
+                4,
+                0
+              ],
+              [
+                1,
+                305,
+                34,
+                80,
+                34
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 93678,
+            "input_spike_rate": 0.06868895732512098,
+            "input_sparse_fraction": 0.931311042674879,
+            "mean_spikes_per_window": 41.21337439507259,
+            "std_spikes_per_window": 46.35064767615757,
+            "pos_fraction_of_spikes": 0.48684856636563545,
+            "per_axis_positive_mean": [
+              0.06997800263968323,
+              0.12173339199296085,
+              0.03947206335239771,
+              0.052424109106907174,
+              0.03939287285525737,
+              0.07829300483941927
+            ],
+            "per_axis_negative_mean": [
+              0.061698196216454025,
+              0.12906291245050594,
+              0.044285085789705234,
+              0.06872855257369116,
+              0.04023757149142103,
+              0.07896172459304883
+            ],
+            "hidden1_spikes_per_window": 316.9674439067312,
+            "hidden2_spikes_per_window": 345.1196656401232,
+            "hidden1_firing_rate": 0.0990523262208535,
+            "hidden2_firing_rate": 0.1078498955125385,
+            "hidden1_sparse_fraction": 0.9009476900100708,
+            "hidden2_sparse_fraction": 0.8921501040458679,
+            "hidden1_total_spikes": 720467,
+            "hidden2_total_spikes": 784457,
+            "output_spikes_total": 142120,
+            "output_spikes_per_window": 62.52529696436427,
+            "output_spike_rate": 0.2501011878574571,
+            "synaptic_events_total": 56027565,
+            "synaptic_events_per_window": 24649.170699516057,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 24649.170699516057,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 32799
+          }
+        },
+        {
+          "theta_i": 128,
+          "theta": 0.3333333333333333,
+          "metrics": {
+            "accuracy": 0.28596568411790585,
+            "macro_f1": 0.15196198436896063,
+            "per_class": {
+              "circle": {
+                "precision": 1.0,
+                "recall": 0.04819277108433735,
+                "f1": 0.09195402298850575,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.266240157480315,
+                "recall": 1.0,
+                "f1": 0.4205207928488146,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.8735632183908046,
+                "recall": 0.11856474258970359,
+                "f1": 0.2087912087912088,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6923076923076923,
+                "recall": 0.019823788546255508,
+                "f1": 0.03854389721627409,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                24,
+                410,
+                1,
+                63,
+                0
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                540,
+                76,
+                21,
+                4
+              ],
+              [
+                0,
+                139,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                402,
+                10,
+                33,
+                9
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 63433,
+            "input_spike_rate": 0.04651195189910544,
+            "input_sparse_fraction": 0.9534880481008946,
+            "mean_spikes_per_window": 27.907171139463266,
+            "std_spikes_per_window": 36.92108451536565,
+            "pos_fraction_of_spikes": 0.4826825154099601,
+            "per_axis_positive_mean": [
+              0.04484821821381434,
+              0.0869599648042235,
+              0.024232292124945008,
+              0.03381434227892653,
+              0.027039155301363835,
+              0.05251209854817422
+            ],
+            "per_axis_negative_mean": [
+              0.04084469863616366,
+              0.0928376594808623,
+              0.026581610206775186,
+              0.04756709194896613,
+              0.02688077430708315,
+              0.05402551693796744
+            ],
+            "hidden1_spikes_per_window": 320.9137703475583,
+            "hidden2_spikes_per_window": 351.63484381874173,
+            "hidden1_firing_rate": 0.10028555323361196,
+            "hidden2_firing_rate": 0.1098858886933568,
+            "hidden1_sparse_fraction": 0.899714469909668,
+            "hidden2_sparse_fraction": 0.8901141285896301,
+            "hidden1_total_spikes": 729437,
+            "hidden2_total_spikes": 799266,
+            "output_spikes_total": 149307,
+            "output_spikes_per_window": 65.68719753629564,
+            "output_spike_rate": 0.2627487901451826,
+            "synaptic_events_total": 54740010,
+            "synaptic_events_per_window": 24082.714474263088,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 24082.714474263088,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 32232
+          }
+        }
+      ],
+      "latency": {
+        "time_steps": 50,
+        "depends_on_theta": false,
+        "note": "The frozen SNN core runs a fixed T=50 synchronous loop over the 12->64->64->5 layers; theta changes only the input spike encoder comparisons. Cycle count and PL latency are therefore invariant across theta_i."
+      }
+    },
+    "iir": {
+      "condition": "iir",
+      "weights_file": "ml/weights/snn/iir.npz",
+      "metadata_file": "ml/weights/snn/iir.json",
+      "network": {
+        "config_name": "snn_64",
+        "config": {
+          "hidden": [
+            64,
+            64
+          ],
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        },
+        "complexity": {
+          "hidden_layers": [
+            64,
+            64
+          ],
+          "params_deploy": 5317,
+          "dense_synapses": 5184,
+          "neuron_updates_per_step": 133,
+          "beta": 0.9,
+          "beta_out": 1.0,
+          "threshold": 0.3,
+          "reset": "subtract",
+          "readout": "spike_count",
+          "readout_threshold": 1.0
+        }
+      },
+      "deployed_theta_i": 19,
+      "deployed": {
+        "theta_i": 19,
+        "theta": 0.049479166666666664,
+        "accuracy": 0.7540695116586009,
+        "macro_f1": 0.7055421124284799,
+        "metrics": {
+          "accuracy": 0.7540695116586009,
+          "macro_f1": 0.7055421124284799,
+          "per_class": {
+            "circle": {
+              "precision": 0.865909090909091,
+              "recall": 0.7650602409638554,
+              "f1": 0.8123667377398721,
+              "support": 498
+            },
+            "idle": {
+              "precision": 0.9872262773722628,
+              "recall": 1.0,
+              "f1": 0.9935720844811754,
+              "support": 541
+            },
+            "square": {
+              "precision": 0.7615658362989324,
+              "recall": 0.6677067082683308,
+              "f1": 0.7115544472152951,
+              "support": 641
+            },
+            "stroke": {
+              "precision": 0.296875,
+              "recall": 0.5467625899280576,
+              "f1": 0.3848101265822785,
+              "support": 139
+            },
+            "triangle": {
+              "precision": 0.6167023554603854,
+              "recall": 0.6343612334801763,
+              "f1": 0.6254071661237784,
+              "support": 454
+            }
+          },
+          "confusion_matrix": [
+            [
+              381,
+              2,
+              39,
+              32,
+              44
+            ],
+            [
+              0,
+              541,
+              0,
+              0,
+              0
+            ],
+            [
+              24,
+              5,
+              428,
+              71,
+              113
+            ],
+            [
+              30,
+              0,
+              11,
+              76,
+              22
+            ],
+            [
+              5,
+              0,
+              84,
+              77,
+              288
+            ]
+          ],
+          "n": 2273
+        },
+        "activity": {
+          "n_windows": 2273,
+          "time_steps": 50,
+          "input_channels": 12,
+          "input_spikes_total": 350549,
+          "input_spike_rate": 0.25703842205601996,
+          "input_sparse_fraction": 0.74296157794398,
+          "mean_spikes_per_window": 154.22305323361198,
+          "std_spikes_per_window": 92.22526867004993,
+          "pos_fraction_of_spikes": 0.5006546873618238,
+          "per_axis_positive_mean": [
+            0.28063352397712277,
+            0.3085525736911571,
+            0.21237131544214694,
+            0.2497228332600088,
+            0.2093796744390673,
+            0.28358996920369556
+          ],
+          "per_axis_negative_mean": [
+            0.24823581170259568,
+            0.3181786185657721,
+            0.23647162340519137,
+            0.2553893532776067,
+            0.20840299164100307,
+            0.273532776066872
+          ],
+          "hidden1_spikes_per_window": 429.72107347118344,
+          "hidden2_spikes_per_window": 366.2969643642763,
+          "hidden1_firing_rate": 0.13428783545974482,
+          "hidden2_firing_rate": 0.11446780136383634,
+          "hidden1_sparse_fraction": 0.8657121658325195,
+          "hidden2_sparse_fraction": 0.8855322003364563,
+          "hidden1_total_spikes": 976756,
+          "hidden2_total_spikes": 832593,
+          "output_spikes_total": 110403,
+          "output_spikes_per_window": 48.57149142102948,
+          "output_spike_rate": 0.1942859656841179,
+          "synaptic_events_total": 89110485,
+          "synaptic_events_per_window": 39203.908930928286,
+          "dense_synapses": 5184,
+          "neuron_updates_per_window": 6650
+        },
+        "cost": {
+          "time_steps": 50,
+          "dense_macs_per_window": 259200,
+          "neuron_updates_per_window": 6650,
+          "encoder_ops_per_window": 1500,
+          "synaptic_events_per_window": 39203.908930928286,
+          "total_ops_per_window_dense": 267350,
+          "total_ops_per_window_event": 47353
+        }
+      },
+      "validation_best": {
+        "by_macro_f1": {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "macro_f1": 0.7055421124284799,
+          "accuracy": 0.7540695116586009
+        },
+        "by_accuracy": {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "accuracy": 0.7540695116586009,
+          "macro_f1": 0.7055421124284799
+        }
+      },
+      "sweep": [
+        {
+          "theta_i": 4,
+          "theta": 0.010416666666666666,
+          "metrics": {
+            "accuracy": 0.6863176418829741,
+            "macro_f1": 0.6278623582310594,
+            "per_class": {
+              "circle": {
+                "precision": 0.848,
+                "recall": 0.6385542168674698,
+                "f1": 0.7285223367697594,
+                "support": 498
+              },
+              "idle": {
+                "precision": 1.0,
+                "recall": 0.8817005545286506,
+                "f1": 0.93713163064833,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.5997067448680352,
+                "recall": 0.6380655226209049,
+                "f1": 0.618291761148904,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2909090909090909,
+                "recall": 0.2302158273381295,
+                "f1": 0.2570281124497992,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.5151033386327504,
+                "recall": 0.7136563876651982,
+                "f1": 0.5983379501385041,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                318,
+                0,
+                113,
+                0,
+                67
+              ],
+              [
+                2,
+                477,
+                23,
+                39,
+                0
+              ],
+              [
+                29,
+                0,
+                409,
+                27,
+                176
+              ],
+              [
+                17,
+                0,
+                28,
+                32,
+                62
+              ],
+              [
+                9,
+                0,
+                109,
+                12,
+                324
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 510882,
+            "input_spike_rate": 0.3746018477782666,
+            "input_sparse_fraction": 0.6253981522217333,
+            "mean_spikes_per_window": 224.76110866695996,
+            "std_spikes_per_window": 91.66337274623014,
+            "pos_fraction_of_spikes": 0.5019828453537216,
+            "per_axis_positive_mean": [
+              0.3879102507699076,
+              0.4113770347558293,
+              0.33201055873295204,
+              0.37458864936207653,
+              0.3517289925208975,
+              0.3989089309282886
+            ],
+            "per_axis_negative_mean": [
+              0.35331280246370433,
+              0.4205455345358557,
+              0.35959524857017156,
+              0.3717201935767708,
+              0.3453321601407831,
+              0.38819181698196215
+            ],
+            "hidden1_spikes_per_window": 440.5358556973163,
+            "hidden2_spikes_per_window": 402.3286405631324,
+            "hidden1_firing_rate": 0.13766745490541135,
+            "hidden2_firing_rate": 0.1257277001759789,
+            "hidden1_sparse_fraction": 0.8623325228691101,
+            "hidden2_sparse_fraction": 0.8742722868919373,
+            "hidden1_total_spikes": 1001338,
+            "hidden2_total_spikes": 914493,
+            "output_spikes_total": 126566,
+            "output_spikes_per_window": 55.682358117025956,
+            "output_spike_rate": 0.22272943246810384,
+            "synaptic_events_total": 101354545,
+            "synaptic_events_per_window": 44590.648922129345,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 44590.648922129345,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 52740
+          }
+        },
+        {
+          "theta_i": 8,
+          "theta": 0.020833333333333332,
+          "metrics": {
+            "accuracy": 0.7285525736911571,
+            "macro_f1": 0.6697213540472735,
+            "per_class": {
+              "circle": {
+                "precision": 0.8708860759493671,
+                "recall": 0.6907630522088354,
+                "f1": 0.7704367301231803,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9944547134935305,
+                "recall": 0.9944547134935305,
+                "f1": 0.9944547134935305,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6797945205479452,
+                "recall": 0.6193447737909517,
+                "f1": 0.6481632653061224,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.328125,
+                "recall": 0.302158273381295,
+                "f1": 0.3146067415730337,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.536,
+                "recall": 0.737885462555066,
+                "f1": 0.6209453197405005,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                344,
+                0,
+                87,
+                5,
+                62
+              ],
+              [
+                0,
+                538,
+                2,
+                1,
+                0
+              ],
+              [
+                21,
+                3,
+                397,
+                45,
+                175
+              ],
+              [
+                24,
+                0,
+                20,
+                42,
+                53
+              ],
+              [
+                6,
+                0,
+                78,
+                35,
+                335
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 450147,
+            "input_spike_rate": 0.33006819181698194,
+            "input_sparse_fraction": 0.6699318081830181,
+            "mean_spikes_per_window": 198.04091509018917,
+            "std_spikes_per_window": 100.49713908743243,
+            "pos_fraction_of_spikes": 0.5024558644176236,
+            "per_axis_positive_mean": [
+              0.34891333040035194,
+              0.3713242410910691,
+              0.2916322041355037,
+              0.3275670919489661,
+              0.29914650241970964,
+              0.3515530136383634
+            ],
+            "per_axis_negative_mean": [
+              0.31311042674879014,
+              0.3801583809942807,
+              0.3177826660800704,
+              0.3264232292124945,
+              0.2943246810382754,
+              0.3388825340959085
+            ],
+            "hidden1_spikes_per_window": 444.1399032116146,
+            "hidden2_spikes_per_window": 390.3466783985922,
+            "hidden1_firing_rate": 0.13879371975362956,
+            "hidden2_firing_rate": 0.12198333699956006,
+            "hidden1_sparse_fraction": 0.8612062931060791,
+            "hidden2_sparse_fraction": 0.8780166506767273,
+            "hidden1_total_spikes": 1009530,
+            "hidden2_total_spikes": 887258,
+            "output_spikes_total": 122336,
+            "output_spikes_per_window": 53.821381434227895,
+            "output_spike_rate": 0.21528552573691156,
+            "synaptic_events_total": 97855618,
+            "synaptic_events_per_window": 43051.3057633084,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 43051.3057633084,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 51201
+          }
+        },
+        {
+          "theta_i": 12,
+          "theta": 0.03125,
+          "metrics": {
+            "accuracy": 0.7369115706115266,
+            "macro_f1": 0.683801978646788,
+            "per_class": {
+              "circle": {
+                "precision": 0.8531468531468531,
+                "recall": 0.7349397590361446,
+                "f1": 0.7896440129449838,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9926605504587156,
+                "recall": 1.0,
+                "f1": 0.996316758747698,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7322097378277154,
+                "recall": 0.609984399375975,
+                "f1": 0.6655319148936171,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.30601092896174864,
+                "recall": 0.4028776978417266,
+                "f1": 0.34782608695652173,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.5515463917525774,
+                "recall": 0.7070484581497798,
+                "f1": 0.6196911196911197,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                366,
+                0,
+                66,
+                11,
+                55
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                27,
+                4,
+                391,
+                55,
+                164
+              ],
+              [
+                27,
+                0,
+                14,
+                56,
+                42
+              ],
+              [
+                9,
+                0,
+                63,
+                61,
+                321
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 409140,
+            "input_spike_rate": 0.3,
+            "input_sparse_fraction": 0.7,
+            "mean_spikes_per_window": 180.0,
+            "std_spikes_per_window": 98.70110238030105,
+            "pos_fraction_of_spikes": 0.5025345847387203,
+            "per_axis_positive_mean": [
+              0.3216014078310603,
+              0.3440211174659041,
+              0.26043114826220853,
+              0.29604927408710957,
+              0.26343158820941487,
+              0.32358996920369554
+            ],
+            "per_axis_negative_mean": [
+              0.28684557853057635,
+              0.3526352837659481,
+              0.28559612846458426,
+              0.29645402551693795,
+              0.2583457985041795,
+              0.310998680158381
+            ],
+            "hidden1_spikes_per_window": 440.4131104267488,
+            "hidden2_spikes_per_window": 381.6278046634404,
+            "hidden1_firing_rate": 0.13762909700835899,
+            "hidden2_firing_rate": 0.11925868895732512,
+            "hidden1_sparse_fraction": 0.8623709082603455,
+            "hidden2_sparse_fraction": 0.8807412981987,
+            "hidden1_total_spikes": 1001059,
+            "hidden2_total_spikes": 867440,
+            "output_spikes_total": 118133,
+            "output_spikes_per_window": 51.97228332600088,
+            "output_spike_rate": 0.20788913330400352,
+            "synaptic_events_total": 94589936,
+            "synaptic_events_per_window": 41614.578090629126,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 41614.578090629126,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 49764
+          }
+        },
+        {
+          "theta_i": 16,
+          "theta": 0.041666666666666664,
+          "metrics": {
+            "accuracy": 0.7531896172459305,
+            "macro_f1": 0.6986098118473365,
+            "per_class": {
+              "circle": {
+                "precision": 0.8543478260869565,
+                "recall": 0.7891566265060241,
+                "f1": 0.8204592901878914,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9926605504587156,
+                "recall": 1.0,
+                "f1": 0.996316758747698,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7406749555950266,
+                "recall": 0.6505460218408736,
+                "f1": 0.6926910299003323,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2975609756097561,
+                "recall": 0.43884892086330934,
+                "f1": 0.3546511627906977,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6,
+                "recall": 0.6607929515418502,
+                "f1": 0.6289308176100629,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                393,
+                0,
+                50,
+                15,
+                40
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                22,
+                4,
+                417,
+                70,
+                128
+              ],
+              [
+                34,
+                0,
+                12,
+                61,
+                32
+              ],
+              [
+                11,
+                0,
+                84,
+                59,
+                300
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 373935,
+            "input_spike_rate": 0.2741860976682798,
+            "input_sparse_fraction": 0.7258139023317203,
+            "mean_spikes_per_window": 164.51165860096788,
+            "std_spikes_per_window": 95.02407118813682,
+            "pos_fraction_of_spikes": 0.5018786687525907,
+            "per_axis_positive_mean": [
+              0.297765068191817,
+              0.3225692916849978,
+              0.23212494500659922,
+              0.2693444786625605,
+              0.2302683677958645,
+              0.29922569291685
+            ],
+            "per_axis_negative_mean": [
+              0.26379234491860976,
+              0.3310250769907611,
+              0.2555829300483942,
+              0.2720809502859657,
+              0.22819181698196217,
+              0.2882622085349758
+            ],
+            "hidden1_spikes_per_window": 434.0844698636164,
+            "hidden2_spikes_per_window": 372.9964804223493,
+            "hidden1_firing_rate": 0.13565139683238012,
+            "hidden2_firing_rate": 0.11656140013198416,
+            "hidden1_sparse_fraction": 0.8643485903739929,
+            "hidden2_sparse_fraction": 0.8834385871887207,
+            "hidden1_total_spikes": 986674,
+            "hidden2_total_spikes": 847821,
+            "output_spikes_total": 113660,
+            "output_spikes_per_window": 50.004399472063355,
+            "output_spike_rate": 0.2000175978882534,
+            "synaptic_events_total": 91318081,
+            "synaptic_events_per_window": 40175.13462384514,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 40175.13462384514,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 48325
+          }
+        },
+        {
+          "theta_i": 19,
+          "theta": 0.049479166666666664,
+          "metrics": {
+            "accuracy": 0.7540695116586009,
+            "macro_f1": 0.7055421124284799,
+            "per_class": {
+              "circle": {
+                "precision": 0.865909090909091,
+                "recall": 0.7650602409638554,
+                "f1": 0.8123667377398721,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9872262773722628,
+                "recall": 1.0,
+                "f1": 0.9935720844811754,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7615658362989324,
+                "recall": 0.6677067082683308,
+                "f1": 0.7115544472152951,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.296875,
+                "recall": 0.5467625899280576,
+                "f1": 0.3848101265822785,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6167023554603854,
+                "recall": 0.6343612334801763,
+                "f1": 0.6254071661237784,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                381,
+                2,
+                39,
+                32,
+                44
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                24,
+                5,
+                428,
+                71,
+                113
+              ],
+              [
+                30,
+                0,
+                11,
+                76,
+                22
+              ],
+              [
+                5,
+                0,
+                84,
+                77,
+                288
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 350549,
+            "input_spike_rate": 0.25703842205601996,
+            "input_sparse_fraction": 0.74296157794398,
+            "mean_spikes_per_window": 154.22305323361198,
+            "std_spikes_per_window": 92.22526867004993,
+            "pos_fraction_of_spikes": 0.5006546873618238,
+            "per_axis_positive_mean": [
+              0.28063352397712277,
+              0.3085525736911571,
+              0.21237131544214694,
+              0.2497228332600088,
+              0.2093796744390673,
+              0.28358996920369556
+            ],
+            "per_axis_negative_mean": [
+              0.24823581170259568,
+              0.3181786185657721,
+              0.23647162340519137,
+              0.2553893532776067,
+              0.20840299164100307,
+              0.273532776066872
+            ],
+            "hidden1_spikes_per_window": 429.72107347118344,
+            "hidden2_spikes_per_window": 366.2969643642763,
+            "hidden1_firing_rate": 0.13428783545974482,
+            "hidden2_firing_rate": 0.11446780136383634,
+            "hidden1_sparse_fraction": 0.8657121658325195,
+            "hidden2_sparse_fraction": 0.8855322003364563,
+            "hidden1_total_spikes": 976756,
+            "hidden2_total_spikes": 832593,
+            "output_spikes_total": 110403,
+            "output_spikes_per_window": 48.57149142102948,
+            "output_spike_rate": 0.1942859656841179,
+            "synaptic_events_total": 89110485,
+            "synaptic_events_per_window": 39203.908930928286,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 39203.908930928286,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 47353
+          },
+          "baseline_reproduction": {
+            "condition": "iir",
+            "theta_i": 19,
+            "metrics_equal": true,
+            "activity_equal": true,
+            "sidecar_activity_equal": true,
+            "metrics_max_abs_diff": 0.0,
+            "activity_max_abs_diff": 0.0,
+            "sidecar_activity_max_abs_diff": 0.0,
+            "mismatch_notes": []
+          }
+        },
+        {
+          "theta_i": 24,
+          "theta": 0.0625,
+          "metrics": {
+            "accuracy": 0.7435107787065552,
+            "macro_f1": 0.6953500123952816,
+            "per_class": {
+              "circle": {
+                "precision": 0.8623188405797102,
+                "recall": 0.7168674698795181,
+                "f1": 0.7828947368421053,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.9327586206896552,
+                "recall": 1.0,
+                "f1": 0.9652096342551294,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7777777777777778,
+                "recall": 0.6989079563182528,
+                "f1": 0.7362366474938373,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.26047904191616766,
+                "recall": 0.6258992805755396,
+                "f1": 0.3678646934460888,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6964769647696477,
+                "recall": 0.566079295154185,
+                "f1": 0.6245443499392467,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                357,
+                17,
+                28,
+                73,
+                23
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                23,
+                17,
+                448,
+                82,
+                71
+              ],
+              [
+                24,
+                0,
+                10,
+                87,
+                18
+              ],
+              [
+                10,
+                5,
+                90,
+                92,
+                257
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 315243,
+            "input_spike_rate": 0.23115046194456665,
+            "input_sparse_fraction": 0.7688495380554333,
+            "mean_spikes_per_window": 138.69027716674,
+            "std_spikes_per_window": 87.70677649314237,
+            "pos_fraction_of_spikes": 0.499405220734481,
+            "per_axis_positive_mean": [
+              0.2542806863176419,
+              0.2877166739991201,
+              0.18415310162780466,
+              0.22069511658600968,
+              0.18001759788825342,
+              0.25838979322481304
+            ],
+            "per_axis_negative_mean": [
+              0.22407391113066433,
+              0.2989177298724153,
+              0.20709194896612407,
+              0.22941487021557413,
+              0.1796304443466784,
+              0.24942366915970082
+            ],
+            "hidden1_spikes_per_window": 422.73515178178616,
+            "hidden2_spikes_per_window": 355.9925208974923,
+            "hidden1_firing_rate": 0.1321047349318082,
+            "hidden2_firing_rate": 0.11124766278046634,
+            "hidden1_sparse_fraction": 0.867895245552063,
+            "hidden2_sparse_fraction": 0.8887523412704468,
+            "hidden1_total_spikes": 960877,
+            "hidden2_total_spikes": 809171,
+            "output_spikes_total": 105802,
+            "output_spikes_per_window": 46.54729432468104,
+            "output_spike_rate": 0.18618917729872414,
+            "synaptic_events_total": 85717535,
+            "synaptic_events_per_window": 37711.19005719314,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 37711.19005719314,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 45861
+          }
+        },
+        {
+          "theta_i": 32,
+          "theta": 0.08333333333333333,
+          "metrics": {
+            "accuracy": 0.6959964804223493,
+            "macro_f1": 0.650102925728745,
+            "per_class": {
+              "circle": {
+                "precision": 0.850828729281768,
+                "recall": 0.6184738955823293,
+                "f1": 0.7162790697674418,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.7897810218978102,
+                "recall": 1.0,
+                "f1": 0.8825448613376835,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.8023032629558541,
+                "recall": 0.6521060842433697,
+                "f1": 0.7194492254733219,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.23039215686274508,
+                "recall": 0.6762589928057554,
+                "f1": 0.3436928702010969,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7441077441077442,
+                "recall": 0.486784140969163,
+                "f1": 0.5885486018641811,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                308,
+                71,
+                7,
+                89,
+                23
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                26,
+                33,
+                418,
+                116,
+                48
+              ],
+              [
+                18,
+                12,
+                10,
+                94,
+                5
+              ],
+              [
+                10,
+                28,
+                86,
+                109,
+                221
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 268057,
+            "input_spike_rate": 0.19655154714767561,
+            "input_sparse_fraction": 0.8034484528523244,
+            "mean_spikes_per_window": 117.93092828860537,
+            "std_spikes_per_window": 81.2253987412687,
+            "pos_fraction_of_spikes": 0.49734571378475473,
+            "per_axis_positive_mean": [
+              0.21699956005279367,
+              0.2614958205015398,
+              0.14726792784865816,
+              0.1816805983282006,
+              0.1423933128024637,
+              0.22321161460624725
+            ],
+            "per_axis_negative_mean": [
+              0.19121865376154862,
+              0.27020677518697755,
+              0.16911570611526616,
+              0.19552133743950725,
+              0.14344918609766827,
+              0.21605807303123625
+            ],
+            "hidden1_spikes_per_window": 413.4733831940167,
+            "hidden2_spikes_per_window": 341.90805103387595,
+            "hidden1_firing_rate": 0.12921043224813022,
+            "hidden2_firing_rate": 0.10684626594808623,
+            "hidden1_sparse_fraction": 0.8707895874977112,
+            "hidden2_sparse_fraction": 0.893153727054596,
+            "hidden1_total_spikes": 939825,
+            "hidden2_total_spikes": 777157,
+            "output_spikes_total": 99407,
+            "output_spikes_per_window": 43.73383194016718,
+            "output_spike_rate": 0.17493532776066872,
+            "synaptic_events_total": 81190233,
+            "synaptic_events_per_window": 35719.41619005719,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 35719.41619005719,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 43869
+          }
+        },
+        {
+          "theta_i": 48,
+          "theta": 0.125,
+          "metrics": {
+            "accuracy": 0.5574131104267488,
+            "macro_f1": 0.5108166240302965,
+            "per_class": {
+              "circle": {
+                "precision": 0.842741935483871,
+                "recall": 0.41967871485943775,
+                "f1": 0.5603217158176944,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.5152380952380953,
+                "recall": 1.0,
+                "f1": 0.6800754242614707,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.739240506329114,
+                "recall": 0.45553822152886114,
+                "f1": 0.5637065637065637,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.2,
+                "recall": 0.5539568345323741,
+                "f1": 0.29389312977099236,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.7589743589743589,
+                "recall": 0.32599118942731276,
+                "f1": 0.4560862865947612,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                209,
+                221,
+                2,
+                59,
+                7
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                26,
+                131,
+                292,
+                154,
+                38
+              ],
+              [
+                9,
+                48,
+                3,
+                77,
+                2
+              ],
+              [
+                4,
+                109,
+                98,
+                95,
+                148
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 199268,
+            "input_spike_rate": 0.14611233318668426,
+            "input_sparse_fraction": 0.8538876668133157,
+            "mean_spikes_per_window": 87.66739991201055,
+            "std_spikes_per_window": 70.93805677461751,
+            "pos_fraction_of_spikes": 0.4937772246421904,
+            "per_axis_positive_mean": [
+              0.15801143862736472,
+              0.21662120545534536,
+              0.10067751869775626,
+              0.12762868455785306,
+              0.09534535855697317,
+              0.16747910250769907
+            ],
+            "per_axis_negative_mean": [
+              0.14082710074791024,
+              0.22408271007479102,
+              0.11748350197976243,
+              0.1445754509458865,
+              0.09635723713154422,
+              0.16425868895732512
+            ],
+            "hidden1_spikes_per_window": 404.6735591728993,
+            "hidden2_spikes_per_window": 323.81566212054554,
+            "hidden1_firing_rate": 0.12646048724153103,
+            "hidden2_firing_rate": 0.10119239441267049,
+            "hidden1_sparse_fraction": 0.8735395073890686,
+            "hidden2_sparse_fraction": 0.8988075852394104,
+            "hidden1_total_spikes": 919823,
+            "hidden2_total_spikes": 736033,
+            "output_spikes_total": 91877,
+            "output_spikes_per_window": 40.42102947646283,
+            "output_spike_rate": 0.1616841179058513,
+            "synaptic_events_total": 75301989,
+            "synaptic_events_per_window": 33128.899692036954,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 33128.899692036954,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 41278
+          }
+        },
+        {
+          "theta_i": 64,
+          "theta": 0.16666666666666666,
+          "metrics": {
+            "accuracy": 0.45446546414430267,
+            "macro_f1": 0.39361974369454666,
+            "per_class": {
+              "circle": {
+                "precision": 0.8578947368421053,
+                "recall": 0.3273092369477912,
+                "f1": 0.4738372093023256,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.40585146286571644,
+                "recall": 1.0,
+                "f1": 0.5773745997865528,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6211180124223602,
+                "recall": 0.31201248049922,
+                "f1": 0.4153686396677051,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.16772151898734178,
+                "recall": 0.381294964028777,
+                "f1": 0.23296703296703297,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.6785714285714286,
+                "recall": 0.16740088105726872,
+                "f1": 0.26855123674911663,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                163,
+                288,
+                0,
+                43,
+                4
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                21,
+                259,
+                200,
+                131,
+                30
+              ],
+              [
+                1,
+                81,
+                2,
+                53,
+                2
+              ],
+              [
+                5,
+                164,
+                120,
+                89,
+                76
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 152313,
+            "input_spike_rate": 0.11168279806423229,
+            "input_sparse_fraction": 0.8883172019357677,
+            "mean_spikes_per_window": 67.00967883853937,
+            "std_spikes_per_window": 62.18586798017431,
+            "pos_fraction_of_spikes": 0.49174397457866365,
+            "per_axis_positive_mean": [
+              0.11844258688957325,
+              0.1798064232292125,
+              0.07233611966564012,
+              0.09237131544214694,
+              0.0688077430708315,
+              0.12726792784865817
+            ],
+            "per_axis_negative_mean": [
+              0.10620325560932688,
+              0.18544654641443026,
+              0.08279806423229212,
+              0.11019797624285085,
+              0.06933567971843378,
+              0.1271799384073911
+            ],
+            "hidden1_spikes_per_window": 404.88209414870215,
+            "hidden2_spikes_per_window": 314.57765068191816,
+            "hidden1_firing_rate": 0.12652565442146943,
+            "hidden2_firing_rate": 0.09830551583809943,
+            "hidden1_sparse_fraction": 0.8734743595123291,
+            "hidden2_sparse_fraction": 0.9016944766044617,
+            "hidden1_total_spikes": 920297,
+            "hidden2_total_spikes": 715035,
+            "output_spikes_total": 88647,
+            "output_spikes_per_window": 39.0,
+            "output_spike_rate": 0.156,
+            "synaptic_events_total": 72222215,
+            "synaptic_events_per_window": 31773.96172459305,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 31773.96172459305,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 39923
+          }
+        },
+        {
+          "theta_i": 96,
+          "theta": 0.25,
+          "metrics": {
+            "accuracy": 0.3515178178618566,
+            "macro_f1": 0.25485425058458994,
+            "per_class": {
+              "circle": {
+                "precision": 0.954954954954955,
+                "recall": 0.21285140562248997,
+                "f1": 0.34811165845648606,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.30223463687150837,
+                "recall": 1.0,
+                "f1": 0.4641784641784642,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.6379310344827587,
+                "recall": 0.1731669266770671,
+                "f1": 0.2723926380368098,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.0625,
+                "recall": 0.06474820143884892,
+                "f1": 0.0636042402826855,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.5925925925925926,
+                "recall": 0.07048458149779736,
+                "f1": 0.12598425196850394,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                106,
+                340,
+                0,
+                51,
+                1
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                486,
+                111,
+                21,
+                21
+              ],
+              [
+                0,
+                130,
+                0,
+                9,
+                0
+              ],
+              [
+                3,
+                293,
+                63,
+                63,
+                32
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 95619,
+            "input_spike_rate": 0.07011218653761549,
+            "input_sparse_fraction": 0.9298878134623845,
+            "mean_spikes_per_window": 42.06731192256929,
+            "std_spikes_per_window": 48.56238000748248,
+            "pos_fraction_of_spikes": 0.4889613988851588,
+            "per_axis_positive_mean": [
+              0.07143862736471623,
+              0.12507699076110868,
+              0.04104707435107787,
+              0.052855257369115706,
+              0.04115266168059833,
+              0.0798152221733392
+            ],
+            "per_axis_negative_mean": [
+              0.06487461504619446,
+              0.12940607127144743,
+              0.045147382314122304,
+              0.06854377474703036,
+              0.04106467223933128,
+              0.080923889133304
+            ],
+            "hidden1_spikes_per_window": 412.0602727672679,
+            "hidden2_spikes_per_window": 310.8077430708315,
+            "hidden1_firing_rate": 0.12876883523977123,
+            "hidden2_firing_rate": 0.09712741970963484,
+            "hidden1_sparse_fraction": 0.871231198310852,
+            "hidden2_sparse_fraction": 0.9028725624084473,
+            "hidden1_total_spikes": 936613,
+            "hidden2_total_spikes": 706466,
+            "output_spikes_total": 86406,
+            "output_spikes_per_window": 38.01407831060273,
+            "output_spike_rate": 0.15205631324241092,
+            "synaptic_events_total": 69595178,
+            "synaptic_events_per_window": 30618.20413550374,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 30618.20413550374,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 38768
+          }
+        },
+        {
+          "theta_i": 128,
+          "theta": 0.3333333333333333,
+          "metrics": {
+            "accuracy": 0.3044434667839859,
+            "macro_f1": 0.17873850056870377,
+            "per_class": {
+              "circle": {
+                "precision": 0.95,
+                "recall": 0.07630522088353414,
+                "f1": 0.1412639405204461,
+                "support": 498
+              },
+              "idle": {
+                "precision": 0.2717227523857358,
+                "recall": 1.0,
+                "f1": 0.4273301737756714,
+                "support": 541
+              },
+              "square": {
+                "precision": 0.7734375,
+                "recall": 0.1544461778471139,
+                "f1": 0.2574772431729519,
+                "support": 641
+              },
+              "stroke": {
+                "precision": 0.022727272727272728,
+                "recall": 0.014388489208633094,
+                "f1": 0.01762114537444934,
+                "support": 139
+              },
+              "triangle": {
+                "precision": 0.46153846153846156,
+                "recall": 0.02643171806167401,
+                "f1": 0.05,
+                "support": 454
+              }
+            },
+            "confusion_matrix": [
+              [
+                38,
+                407,
+                0,
+                53,
+                0
+              ],
+              [
+                0,
+                541,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                521,
+                99,
+                7,
+                14
+              ],
+              [
+                0,
+                137,
+                0,
+                2,
+                0
+              ],
+              [
+                2,
+                385,
+                29,
+                26,
+                12
+              ]
+            ],
+            "n": 2273
+          },
+          "activity": {
+            "n_windows": 2273,
+            "time_steps": 50,
+            "input_channels": 12,
+            "input_spikes_total": 64921,
+            "input_spike_rate": 0.04760302097081683,
+            "input_sparse_fraction": 0.9523969790291832,
+            "mean_spikes_per_window": 28.561812582490102,
+            "std_spikes_per_window": 38.628247070887625,
+            "pos_fraction_of_spikes": 0.48503565872367954,
+            "per_axis_positive_mean": [
+              0.045895292564892214,
+              0.08951165860096788,
+              0.025490541135063792,
+              0.03381434227892653,
+              0.028446986361636603,
+              0.05391113066432028
+            ],
+            "per_axis_negative_mean": [
+              0.042648482182138146,
+              0.09251209854817422,
+              0.027461504619445666,
+              0.047919049714034316,
+              0.027531896172459304,
+              0.05609326880774307
+            ],
+            "hidden1_spikes_per_window": 420.59216893972723,
+            "hidden2_spikes_per_window": 312.1333040035196,
+            "hidden1_firing_rate": 0.13143505279366477,
+            "hidden2_firing_rate": 0.09754165750109987,
+            "hidden1_sparse_fraction": 0.8685649633407593,
+            "hidden2_sparse_fraction": 0.9024583101272583,
+            "hidden1_total_spikes": 956006,
+            "hidden2_total_spikes": 709479,
+            "output_spikes_total": 86272,
+            "output_spikes_per_window": 37.9551253849538,
+            "output_spike_rate": 0.15182050153981522,
+            "synaptic_events_total": 68886723,
+            "synaptic_events_per_window": 30306.521337439506,
+            "dense_synapses": 5184,
+            "neuron_updates_per_window": 6650
+          },
+          "cost": {
+            "time_steps": 50,
+            "dense_macs_per_window": 259200,
+            "neuron_updates_per_window": 6650,
+            "encoder_ops_per_window": 1500,
+            "synaptic_events_per_window": 30306.521337439506,
+            "total_ops_per_window_dense": 267350,
+            "total_ops_per_window_event": 38456
+          }
+        }
+      ],
+      "latency": {
+        "time_steps": 50,
+        "depends_on_theta": false,
+        "note": "The frozen SNN core runs a fixed T=50 synchronous loop over the 12->64->64->5 layers; theta changes only the input spike encoder comparisons. Cycle count and PL latency are therefore invariant across theta_i."
+      }
+    }
+  },
+  "latency_basis": {
+    "time_steps": 50,
+    "depends_on_theta": false,
+    "explanation": "The frozen SNN core runs a fixed T=50 synchronous loop over the 12->64->64->5 layers; theta changes only the input spike encoder comparisons. Cycle count and PL latency are therefore invariant across theta_i.",
+    "phase4_core_exec_us_median": 2628.0,
+    "phase4_reference": "results/phase4/phase4_summary.md (direct SNN replay builds, core_exec median 2628 us)",
+    "energy_measured": false,
+    "energy_note": "Event-op count decreases with theta, but the frozen synchronous PL datapath does not skip zero-spike work; no energy advantage is claimed."
+  },
+  "limitations": [
+    "Frozen snn_64 weights were trained at theta_i=19 (theta=0.05); thresholds other than 19 are post-freeze recalibration of a fixed model, not retrained optima.",
+    "Only the encoding threshold varies; block=3, T=50, architecture, readout, beta and thresholds are fixed; no architecture, seed or encoder ablation is claimed.",
+    "Validation split only (chris, 2273 windows); the test split was not loaded for this study; frozen test metrics remain the protocol-v1.1 values at theta_i=19.",
+    "No recalibration was applied to deployed artifacts (HLS/firmware/bitstreams/ELF/Phase 4 frozen at theta_i=19); changing theta would require rebuilding and re-running Phase 4, out of scope.",
+    "PL latency is invariant to theta because T=50 is fixed; event-op count is not measured energy and no energy advantage is claimed."
+  ],
+  "reproduction": {
+    "command": ".venv/bin/python scripts/phase5_snn_tradeoff.py",
+    "check_command": ".venv/bin/python scripts/phase5_snn_tradeoff.py --check"
+  }
+}

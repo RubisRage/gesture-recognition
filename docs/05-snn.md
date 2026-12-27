@@ -77,7 +77,8 @@ operations):
 
 The frozen baseline uses only this delta-threshold encoder (`block=3`,
 `theta=0.05`, `theta_i=19`, `T=50`), fixed identically for all three input
-conditions.
+conditions. A Phase 5 inference-only sweep of `theta_i` on the frozen weights
+(validation split, no retraining) is reported in section 12.2.
 
 > **Report note:** the delta-threshold block-sum encoder is a project-specific
 > design, not a technique from Lecture 8 or the teacher's `SNN_guest_lecture`
@@ -126,7 +127,9 @@ comparison).
 
 The simplified workflow trains one fixed baseline configuration (`snn_64`,
 `block=3`, `T=50`, `theta=0.05`) per condition and one seed (seed 0); there are
-no per-condition architecture or encoder sweeps.
+no per-condition architecture or encoder sweeps during training. The only
+encoder sweep is the Phase 5 inference-only threshold recalibration of the
+frozen weights (section 12.2), which does not retrain the model.
 
 - Optimizer: AdamW, learning rate `3e-3`, weight decay `0.01`, cosine annealing
   to 2% of the initial LR over 150 epochs, batch size 64, gradient-norm clip 5.
@@ -419,6 +422,7 @@ for all conditions.
 | `ml/train_snn.py` -> `ml/results/models/snn/<cond>/` | training CLI | `model.pt`, `fixed.npz`, `fixed.json`, `validation.json` for the fixed `snn_64` baseline. |
 | `ml/freeze_models.py` -> `ml/weights/` and `ml/results/models/final/` | freeze CLI | `snn/<cond>.npz/.json`, `golden/snn_<cond>.npz`, `manifest.json`, `test_snn_<cond>.json`, confusion figures `snn_<cond>_confusion.png`, `summary.json/.csv`, `filter_selection.json`. |
 | `ml/test_models.py` -> `ml/results/models/tests.json` | tests | Standalone dataset, CNN/SNN fixed-point, export, golden-vector and leakage tests. |
+| `scripts/phase5_snn_tradeoff.py` -> `results/phase5/snn_tradeoff/` | Phase 5 study | Validation-only encoding-threshold (`theta_i`) sweep on frozen `snn_64` weights: `snn_tradeoff.json`, `snn_tradeoff.csv`, `snn_tradeoff.png`. |
 
 Commands (from repository root, `.venv` active; `raw|fir|iir` may be run in
 parallel):
@@ -432,6 +436,9 @@ parallel):
 .venv/bin/python ml/freeze_models.py
 # verification
 .venv/bin/python ml/test_models.py
+# Phase 5 validation-only SNN encoding-threshold trade-off (frozen weights)
+.venv/bin/python scripts/phase5_snn_tradeoff.py
+.venv/bin/python scripts/phase5_snn_tradeoff.py --check
 ```
 
 Fixed recipe: 150 epochs, patience 40, AdamW lr `3e-3`, weight decay `0.01`,
@@ -492,7 +499,9 @@ from validation split metrics as documented above.
   addressed explicitly in the report.
 - The frozen SNN is a single configuration trained with seed 0 per condition
   after the protocol-v1.1 data and quantization update; no seed sweep or
-  architecture ablation is claimed.
+  architecture ablation is claimed. The Phase 5 threshold sweep in section 12.2
+  is an inference-only recalibration study on these frozen weights, not a
+  retraining or architecture sweep.
 - Fixed-point inference is a software reference (exact integer arithmetic with
   explicit int32 current clamps). Phase 2 HLS must preserve rounding, saturation,
   threshold and reset semantics and prove its narrower datapath widths do not
@@ -540,3 +549,103 @@ comparison because no alternative encoder was trained or evaluated after the
 Phase 1 freeze. The taught components (FC+LIF structure, LIF update/reset,
 surrogate-gradient BPTT, scale-128 quantization and HLS contract) should be
 presented separately from these project-specific additions.
+
+### 12.2 Encoding-threshold trade-off (validation-only, Phase 5)
+
+This is the report's trade-off investigation required by `MiniProject.pdf`
+Task 4 ("encoding threshold or time steps versus accuracy and inference
+cost"). It sweeps the integer encoder threshold `theta_i` on the **frozen**
+protocol-v1.1 `snn_64` weights, with `block=3` (`T=50`), network, readout,
+beta and hidden thresholds fixed. No retraining is performed: the weights were
+trained at `theta_i=19` (`theta=0.05`), so thresholds other than 19 are
+post-freeze recalibration of a fixed model, not retrained optima.
+
+- **Method:** `scripts/phase5_snn_tradeoff.py` loads the frozen weights through
+  `ml/weights/manifest.json` (SHA-256 verified), asserts that the validation
+  split matches the `val` rows of `ml/results/data/windows.csv` (user `chris`,
+  2,273 windows: circle 498, idle 541, square 641, stroke 139, triangle 454),
+  re-encodes with `snn.encode_spikes_fixed` and runs
+  `snn.fixed_forward_logits`; metrics use `model_utils.compute_metrics`. The
+  test split is never loaded.
+- **Grid:** `theta_i` in `[4, 8, 12, 16, 19, 24, 32, 48, 64, 96, 128]`
+  (`theta = theta_i / (128 * 3)`), 11 thresholds x 3 conditions = 33 points.
+- **Baseline gate:** at `theta_i=19` the run reproduces
+  `ml/results/models/snn/<cond>/validation.json` `val_metrics_fixed`,
+  `activity` and the `validation_activity` sidecar in
+  `ml/weights/snn/<cond>.json` exactly (max absolute difference 0.0 for all
+  three conditions); any mismatch exits non-zero before writing outputs.
+
+Validation accuracy and macro-F1 (frozen weights, 2,273 windows):
+
+| `theta_i` | `theta` | RAW acc | RAW F1 | FIR acc | FIR F1 | IIR acc | IIR F1 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 0.0104 | 0.6964 | 0.6271 | 0.6652 | 0.5894 | 0.6863 | 0.6279 |
+| 8 | 0.0208 | 0.7497 | 0.6904 | 0.7233 | 0.6619 | 0.7286 | 0.6697 |
+| 12 | 0.0312 | 0.7730 | 0.7170 | 0.7409 | 0.6818 | 0.7369 | 0.6838 |
+| 16 | 0.0417 | 0.7699 | 0.7145 | 0.7541 | 0.6989 | 0.7532 | 0.6986 |
+| 19 | 0.0495 | 0.7712 | 0.7195 | 0.7668 | 0.7127 | 0.7541 | 0.7055 |
+| 24 | 0.0625 | 0.7505 | 0.6999 | 0.7567 | 0.7086 | 0.7435 | 0.6954 |
+| 32 | 0.0833 | 0.7105 | 0.6631 | 0.7074 | 0.6542 | 0.6960 | 0.6501 |
+| 48 | 0.1250 | 0.5596 | 0.5102 | 0.5807 | 0.5233 | 0.5574 | 0.5108 |
+| 64 | 0.1667 | 0.4518 | 0.3888 | 0.4734 | 0.4076 | 0.4545 | 0.3936 |
+| 96 | 0.2500 | 0.3471 | 0.2485 | 0.3405 | 0.2375 | 0.3515 | 0.2549 |
+| 128 | 0.3333 | 0.2978 | 0.1639 | 0.2860 | 0.1520 | 0.3044 | 0.1787 |
+
+Activity and event-based cost (frozen weights, 2,273 windows):
+
+| `theta_i` | RAW in spk/win | RAW events/win | FIR in spk/win | FIR events/win | IIR in spk/win | IIR events/win |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 225.9 | 42599 | 221.8 | 40435 | 224.8 | 44591 |
+| 8 | 199.3 | 41367 | 194.5 | 38725 | 198.0 | 43051 |
+| 12 | 181.3 | 40007 | 176.2 | 37094 | 180.0 | 41615 |
+| 16 | 165.9 | 38646 | 161.0 | 35620 | 164.5 | 40175 |
+| 19 | 155.5 | 37718 | 150.7 | 34582 | 154.2 | 39204 |
+| 24 | 140.1 | 36379 | 135.4 | 32983 | 138.7 | 37711 |
+| 32 | 119.6 | 34664 | 115.3 | 30862 | 117.9 | 35719 |
+| 48 | 89.2 | 32508 | 85.8 | 27939 | 87.7 | 33129 |
+| 64 | 68.5 | 31497 | 65.8 | 26256 | 67.0 | 31774 |
+| 96 | 43.1 | 30764 | 41.2 | 24649 | 42.1 | 30618 |
+| 128 | 29.3 | 30698 | 27.9 | 24083 | 28.6 | 30307 |
+
+Dense cost is constant across `theta_i`: 259,200 dense MACs/window, 6,650
+neuron updates/window, 1,500 encoder ops/window and 267,350 total dense
+ops/window. Event-based ops replace dense MACs by measured synaptic events
+(`encoder ops + synaptic events + neuron updates`): at `theta_i=19` that is
+45,868 (RAW), 42,731 (FIR), 47,353 (IIR) ops/window, matching section 7.
+
+Observations:
+- **Activity:** input spikes/window fall monotonically with `theta_i` (RAW
+  225.9 at `theta_i=4` to 29.3 at 128; input rate 0.3766 to 0.0489); synaptic
+  events/window fall from 42,599 to 30,698 RAW (-27.9 %), 40,435 to 24,083 FIR
+  (-40.4 %) and 44,591 to 30,307 IIR (-32.0 %). Hidden firing rates stay in a
+  narrow band (RAW hidden1 0.128-0.133, hidden2 0.118-0.103; similar in FIR/IIR)
+  because the dense readout still drives spikes.
+- **Accuracy:** the deployed `theta_i=19` is the validation macro-F1 optimum for
+  all three conditions (RAW 0.7195, FIR 0.7127, IIR 0.7055). RAW accuracy is
+  marginally higher at `theta_i=12` (0.7730 vs 0.7712 at 19, but macro-F1
+  0.7170 vs 0.7195); FIR and IIR are best at 19 on both metrics. Below 19 the
+  extra spikes do not improve macro-F1; above 24 accuracy degrades steeply (`theta_i`
+  48: 0.5596/0.5807/0.5574; 128: 0.2978/0.2860/0.3044 accuracy and
+  0.1639/0.1520/0.1787 macro-F1: accuracy approaches the 0.238 idle-majority
+  baseline and macro-F1 approaches the 0.20 uniform-chance level).
+- **Latency and energy:** the PL SNN core runs a fixed `T=50` synchronous
+  loop, so the datapath, cycle count and PL latency do not depend on `theta_i`;
+  Phase 4 measured direct SNN replay `core_exec` median 2,628 us
+  (`results/phase4/phase4_summary.md`). Event-based ops are a model-side
+  count, not measured energy; the synchronous PL datapath does not skip
+  zero-spike work, so no energy advantage is claimed. See
+  `results/phase5/snn_tradeoff/snn_tradeoff.png` for the plots.
+
+**Encoding-recalibration disclosure.** The encoder parameters (`block=3`,
+`T=50`, `theta=0.05`/`theta_i=19`) were frozen identically across raw/FIR/IIR
+and the sweep in this section was selected on validation data only, after the
+freeze, without retraining. No recalibration was deployed: changing `theta_i`
+would require rebuilding the frozen HLS/firmware/bitstreams/ELFs and re-running
+Phase 4, which is out of scope; the deployed and frozen test results remain at
+`theta_i=19` (section 8). The threshold of 19 is therefore both the trained
+operating point and the validation-selected setting in this frozen-weight
+study; the apparent invariance of the optimum does not rule out a different
+optimum if models were retrained per threshold. The study varies only
+`theta_i` (no `T`/block, architecture, readout or seed sweep), uses validation
+only (`chris`, 2,273 windows), and the validation-to-test gap in section 12
+remains unchanged.

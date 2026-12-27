@@ -178,7 +178,8 @@ No other top-level source folders duplicate these components.
   - [x] 4.6 Aggregation: `scripts/phase4_collect.py`, `results/phase4/phase4_summary.{json,md}`; 171/171 evidence files validated, `--check` PASS.
   - [x] 4.7 Docs: `docs/09-verification-and-results.md`, docs/00, docs/06 sections 7.2/11.5, docs/08 section 8, README; numbers match summary, limitations stated.
 - [ ] Phase 5: live demonstration and documentation completion.
-  - [x] 5.0 Report checklist (`docs/15-report-checklist.md`, 2026-12-26): every report item required by `MiniProject.pdf` ranked 1-5 with links into `docs/`, evidence status and open gaps (SNN trade-off 5.4.2, active live demonstration 7.2.1, board screenshots, `docs/10` comparison, video, code link).
+  - [x] 5.0 Report checklist (`docs/15-report-checklist.md`, 2026-12-26): every report item required by `MiniProject.pdf` ranked 1-5 with links into `docs/`, evidence status and open gaps (active live demonstration 7.2.1, board screenshots, `docs/10` comparison, video, code link).
+  - [x] 5.1 SNN encoding-threshold trade-off study (`scripts/phase5_snn_tradeoff.py`, `results/phase5/snn_tradeoff/`, `docs/05` §12.2, 2026-12-27): validation-only inference-only sweep of `theta_i` (11 values x raw/FIR/IIR) on frozen `snn_64` weights with block=3/T=50 fixed; exact baseline reproduction at `theta_i=19`, activity/accuracy/event-op/latency results and recalibration disclosure; closes checklist item 5.4.2.
 
 ## 7. Phase 0 verification results (2026-12-22)
 
